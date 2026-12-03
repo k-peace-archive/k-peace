@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>동북아평화&amp;우키시마호희생자추모협회 | K-PEACE DIGITAL ARCHIVE</title>
+  <style>
+    :root {
+      --navy-dark: #0f1c2e;
+      --navy-mid: #1f3a5f;
+      --gold: #c59b27;
+      --gold-light: #f4ebd0;
+      --bg-light: #f7f8fa;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans JP", "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    .top-bar {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .lang-switcher { display: flex; gap: 6px; }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy-dark); }
+    .brand-mark {
+      width: 42px; height: 42px; background: var(--navy-dark); color: var(--gold);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-text span { font-size: 0.78rem; color: var(--text-muted); display: block; }
+    nav ul { list-style: none; display: flex; gap: 28px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none; color: var(--navy-dark); font-weight: 600; font-size: 0.98rem;
+      padding: 6px 2px; border-bottom: 2px solid transparent; transition: all 0.2s;
+    }
+    nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 28, 46, 0.94), rgba(31, 58, 95, 0.88)),
+                  radial-gradient(circle at 80% 20%, rgba(197, 155, 39, 0.25), transparent 50%);
+      color: var(--white); padding: 90px 5% 80px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(197, 155, 39, 0.2); border: 1px solid var(--gold);
+      color: #fde68a; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .hero h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 800; line-height: 1.3; max-width: 900px; margin: 0 auto 20px; }
+    .hero p { font-size: 1.08rem; color: #cbd5e1; max-width: 740px; margin: 0 auto 36px; }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy-dark); padding: 13px 26px;
+      border-radius: 6px; font-weight: 700; text-decoration: none;
+    }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.45); color: var(--white);
+      padding: 13px 26px; border-radius: 6px; font-weight: 600; text-decoration: none;
+    }
+    .stats-strip {
+      background: var(--navy-dark); color: var(--white);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; padding: 28px 5%; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;
+    }
+    .stat-item strong { display: block; font-size: 1.75rem; color: var(--gold); font-weight: 800; }
+    .stat-item span { font-size: 0.88rem; color: #cbd5e1; }
+    section { padding: 72px 5%; }
+    section:nth-of-type(even) { background: var(--bg-light); }
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .section-tag { color: var(--gold); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; display: block; margin-bottom: 8px; }
+    .section-header h3 { font-size: 1.9rem; color: var(--navy-dark); font-weight: 800; margin-bottom: 12px; }
+    .section-header p { color: var(--text-muted); font-size: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+      padding: 28px; box-shadow: 0 4px 16px rgba(15, 28, 46, 0.04);
+    }
+    .card-num {
+      display: inline-block; background: var(--gold-light); color: var(--navy-dark);
+      font-weight: 800; font-size: 0.82rem; padding: 4px 10px; border-radius: 4px; margin-bottom: 14px;
+    }
+    .card h4 { font-size: 1.22rem; color: var(--navy-dark); margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+    .timeline { max-width: 960px; margin: 0 auto; border-left: 3px solid var(--navy-mid); padding-left: 28px; }
+    .tl-item { position: relative; margin-bottom: 28px; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -36px; top: 6px; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--gold); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--navy-mid);
+    }
+    .tl-date { font-weight: 800; color: var(--navy-mid); font-size: 0.95rem; }
+    .tl-title { font-weight: 700; font-size: 1.1rem; margin: 4px 0; }
+    .archive-box {
+      max-width: 1200px; margin: 0 auto; background: var(--white);
+      border: 1px solid var(--border); border-radius: 10px; padding: 24px; overflow-x: auto;
+    }
+    .archive-controls { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .archive-controls input, .archive-controls select {
+      padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem;
+    }
+    .archive-controls input { flex: 1; min-width: 240px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--navy-dark); color: var(--white); font-weight: 600; }
+    .badge-cat { background: #e2e8f0; color: var(--navy-dark); padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; }
+    footer { background: var(--navy-dark); color: #94a3b8; padding: 48px 5% 32px; font-size: 0.9rem; }
+    .footer-grid { max-width: 1200px; margin: 0 auto 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    footer h5 { color: var(--white); font-size: 1.05rem; margin-bottom: 12px; }
+    .copyright { max-width: 1200px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span data-i18n="topNotice">K-PEACE DIGITAL ARCHIVE V3.5 · 역사의 진실과 동북아 평화를 잇는 디지털 기록관</span>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang(event, 'ko')">한국어</button>
+      <button class="lang-btn" onclick="setLang(event, 'ja')">日本語</button>
+      <button class="lang-btn" onclick="setLang(event, 'en')">English</button>
+    </div>
+  </div>
+
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-mark">K-PEACE</div>
+      <div class="brand-text">
+        <h1 data-i18n="orgName">동북아평화&amp;우키시마호희생자추모협회</h1>
+        <span data-i18n="orgSub">Northeast Asia Peace &amp; Ukishima-maru Victims Memorial Association</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#about" data-i18n="nav1">1. 협회소개</a></li>
+        <li><a href="#history" data-i18n="nav2">2. 우키시마호 역사</a></li>
+        <li><a href="#memorial" data-i18n="nav3">3. 추모사업</a></li>
+        <li><a href="#conference" data-i18n="nav4">4. 국제컨퍼런스</a></li>
+        <li><a href="#archive" data-i18n="nav5">5. 언론보도·자료실</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-badge" data-i18n="heroBadge">1945. 08. 24. 마이즈루만 폭침 비극을 넘어 평화로</div>
+    <h2 data-i18n="heroTitle">기억하지 않는 역사는 되풀이됩니다.<br>진상규명과 유해봉환, 동북아의 항구적 평화를 향한 기록</h2>
+    <p data-i18n="heroDesc">
+      동북아평화&amp;우키시마호희생자추모협회는 광복 직후 귀국길에 희생된 수천 명 영령의 넋을 기리고,
+      한·일 시민연대와 학술 연구, 특별법 제정을 통해 역사의 정의를 바로 세웁니다.
+    </p>
+    <div class="hero-actions">
+      <a href="#archive" class="btn-primary" data-i18n="heroBtn1">디지털 아카이브 자료실 열람</a>
+      <a href="#history" class="btn-outline" data-i18n="heroBtn2">우키시마호 사건 연표 보기</a>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-item">
+      <strong>1945.08.24</strong>
+      <span data-i18n="stat1">교토부 마이즈루만 침몰 비극</span>
+    </div>
+    <div class="stat-item">
+      <strong>1998 ~ 2026</strong>
+      <span data-i18n="stat2">부산·마이즈루 한일 합동 추모 여정</span>
+    </div>
+    <div class="stat-item">
+      <strong data-i18n="stat3Val">제5회 개최</strong>
+      <span data-i18n="stat3">동북아평화국제컨퍼런스</span>
+    </div>
+    <div class="stat-item">
+      <strong>5건 등재</strong>
+      <span data-i18n="stat4">실시간 AI 표준 아카이브 DB</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-header">
+      <span class="section-tag">01. ABOUT ASSOCIATION</span>
+      <h3 data-i18n="sec1Title">협회소개 및 설립 목적</h3>
+      <p data-i18n="sec1Desc">김영주 회장과 김문길 고문을 비롯한 국내외 학자, 유족, 7대 주관단체 및 부산 90여 시민사회단체가 연대하여 우키시마호 진상규명과 사자인권 확립을 이끌고 있습니다.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-num">MISSION 01</span>
+        <h4 data-i18n="card1_1T">진상규명 및 사자인권 특별법</h4>
+        <p data-i18n="card1_1D">승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者)인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">MISSION 02</span>
+        <h4 data-i18n="card1_2T">마이즈루 유해 발굴 및 조국 봉환</h4>
+        <p data-i18n="card1_2D">일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">MISSION 03</span>
+        <h4 data-i18n="card1_3T">K-Peace 파트너즈 및 AI 기록보존</h4>
+        <p data-i18n="card1_3D">마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="section-header">
+      <span class="section-tag">02. UKISHIMA-MARU HISTORY</span>
+      <h3 data-i18n="sec2Title">우키시마호 사건과 협회 핵심 연표</h3>
+      <p data-i18n="sec2Desc">1945년 8월 24일 마이즈루만 폭침 비극부터 1998년 위령제 봉행, 2010년 협회 창립, 2026년 디지털 아카이브 구축까지의 발자취입니다.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">1945. 08. 24</div>
+        <div class="tl-title">오미나토항 출항 귀국선 우키시마호 교토부 마이즈루만 폭침</div>
+        <p>광복 직후 귀국하던 강제동원 조선인 노동자와 가족 수천 명을 태운 우키시마호가 마이즈루만 입항 중 선체 폭발로 침몰.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">1978. 08. 24 / 1998. 08. 24</div>
+        <div class="tl-title">마이즈루 '순난의 비' 건립 및 한국 내 위령제 봉행 시작</div>
+        <p>1978년 일본 마이즈루 시민·재일동포 성금으로 순난의 비 건립, 1998년부터 김문길 고문 교수 주관으로 매년 위령제 봉행.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2010. 08. 24 / 2011. 12. 29</div>
+        <div class="tl-title">우키시마호희생자추모협회 창립 및 비영리단체 공식 등록</div>
+        <p>부산시민단체 대표단 마이즈루 추도회 참배 및 제1회 합동위령제(해군군악대 참여) 거행 후 비영리단체 공식 등록.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021. 10. 13 ~ 2023. 04. 06</div>
+        <div class="tl-title">'동북아평화&amp;우키시마호희생자추모협회' 출범 및 마이즈루 서광사 현장답사</div>
+        <p>K-Peace 평화운동 로드맵 선포, 제1~2회 국제컨퍼런스 개최, 2023년 4월 KBS 취재팀과 마이즈루 서광사 유골 매장지 확인.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2024 ~ 2026</div>
+        <div class="tl-title">제5회 동북아평화국제컨퍼런스 및 AI 디지털 아카이브 구축</div>
+        <p>승선자 명부 검증 대응, 한·일 언론인(후세 유진 등)·학자 초청 국제학술회의 개최 및 K-PEACE 디지털 기록관 구축.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="memorial">
+    <div class="section-header">
+      <span class="section-tag">03. MEMORIAL &amp; 04. INTERNATIONAL CONFERENCE</span>
+      <h3 data-i18n="sec3Title">주요 추모사업 및 동북아평화국제컨퍼런스</h3>
+      <p data-i18n="sec3Desc">현장 답사, 합동 위령제, 그리고 제1회부터 제5회까지 이어진 국제학술 컨퍼런스의 주요 성과입니다.</p>
+    </div>
+    <div class="grid-3" id="conference">
+      <div class="card">
+        <span class="card-num">MEMORIAL</span>
+        <h4>한·일 합동위령제 및 마이즈루 현지답사</h4>
+        <p>매년 8월 24일 전후 부산과 마이즈루 현지를 오가며 유족과 한·일 시민이 함께하는 헌화·추모시 낭송·위령제를 개최합니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">CONFERENCE</span>
+        <h4>제1~5회 동북아평화국제컨퍼런스</h4>
+        <p>한국과 일본의 역사학자, 법학자, 탐사보도 언론인이 참여해 일본 정부 보관 승선자 명부 검증과 사자인권 법제화를 논의합니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-num">K-PEACE PROJECT</span>
+        <h4>부산추모평화공원 및 유네스코 기록유산 추진</h4>
+        <p>부산항 제1부두 근대역사유적지 평화공원 조성, 마이즈루 역사평화관 건립 및 우키시마호 기록물의 유네스코 세계기록유산 등재를 추진합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="section-header">
+      <span class="section-tag">05. PRESS &amp; DIGITAL ARCHIVE</span>
+      <h3 data-i18n="sec5Title">언론보도 및 디지털 아카이브 자료실</h3>
+      <p data-i18n="sec5Desc">AI 자동 입고 파이프라인(V3.5)으로 분류·검수되어 마스터 장부(전체자료통합목록.csv)에 실제 등록된 공식 기록물 목록입니다.</p>
+    </div>
+    <div class="archive-box">
+      <div class="archive-controls">
+        <input type="text" id="searchInput" onkeyup="filterArchive()" placeholder="자료ID, 자료명, 요약, 출처 검색..." />
+        <select id="catFilter" onchange="filterArchive()">
+          <option value="ALL">전체 분류 (ALL)</option>
+          <option value="ORG">협회조직 (ORG)</option>
+          <option value="MEM">추모기록 (MEM)</option>
+          <option value="CONF">국제컨퍼런스 (CONF)</option>
+          <option value="SPEC">특별법·정책 (SPEC)</option>
+          <option value="MEDIA">언론·블로그·영상 (MEDIA)</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>자료ID</th>
+            <th>분류</th>
+            <th>자료명 및 AI 요약</th>
+            <th>작성/게시일</th>
+            <th>출처</th>
+            <th>언어</th>
+          </tr>
+        </thead>
+        <tbody id="archiveTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h5 data-i18n="orgName">동북아평화&amp;우키시마호희생자추모협회</h5>
+        <p>부산광역시 강서구 대저 일원 · 강서AI시스템센터 디지털 아카이브 구축단</p>
+      </div>
+      <div>
+        <h5>5대 핵심 사이트맵</h5>
+        <p>01. 협회소개 · 02. 우키시마호 역사 · 03. 추모사업 · 04. 국제컨퍼런스 · 05. 언론보도·자료실</p>
+      </div>
+      <div>
+        <h5>디지털 아카이브 표준</h5>
+        <p>K-PEACE Archive System V3.5 (CSV Master DB &amp; Multilingual Ready)</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 동북아평화&amp;우키시마호희생자추모협회 (K-PEACE). All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const archiveRecords = [
+  {
+    "id": "2023-MEDIA-001",
+    "cat": "MEDIA",
+    "title": "우키시마호희생자추모협회매장지현장답사",
+    "summary": "추모협회 일행이 교토부 마이즈루를 방문하여 희생자 매장지인 서광사를 최초로 공개받고 현장 답사를 진행함.",
+    "date": "2023-04-12",
+    "source": "유튜브(박헌중)",
+    "lang": "KO",
+    "url": "https://www.youtube.com/watch?v=4xmTpDXFM8g"
+  },
+  {
+    "id": "2023-MEDIA-002",
+    "cat": "MEDIA",
+    "title": "공식블로그추모협회소개글",
+    "summary": "동북아평화와우키시마호희생자추모협회의 설립 배경, 연혁, K-Peace 프로젝트 및 블로그 운영 목적을 소개하는 글",
+    "date": "2023-10-16",
+    "source": "협회공식블로그",
+    "lang": "KO",
+    "url": ""
+  },
+  {
+    "id": "2023-MEDIA-003",
+    "cat": "MEDIA",
+    "title": "부산마이즈루민간평화교류",
+    "summary": "부산과 마이즈루 간의 민간 평화 교류 활동 및 유골 현장답사 관련 협회 블로그 게시물.",
+    "date": "2023-10-17",
+    "source": "협회공식블로그",
+    "lang": "KO",
+    "url": ""
+  },
+  {
+    "id": "2023-MEDIA-004",
+    "cat": "MEDIA",
+    "title": "부산일보이승훈기자언론상수상",
+    "summary": "우키시마호 마지막 항해 한일 취재팀의 안종필자유언론상 특별상 수상을 축하하는 협회 블로그 게시물",
+    "date": "2023-10-17",
+    "source": "협회공식블로그",
+    "lang": "KO",
+    "url": ""
+  },
+  {
+    "id": "2023-MEDIA-005",
+    "cat": "MEDIA",
+    "title": "우키시마호비극기억재조명교육사설",
+    "summary": "우키시마호 비극의 기억과 재조명, 그리고 한국사 교과서 수록을 촉구하는 부산일보 사설 내용",
+    "date": "2023-10-17",
+    "source": "협회공식블로그",
+    "lang": "KO",
+    "url": ""
+  }
+];
+
+    function renderArchive(list) {
+      const tbody = document.getElementById("archiveTableBody");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px;">검색 조건에 일치하는 아카이브 자료가 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(item => {
+        const titleHtml = item.url
+          ? `<a href="${item.url}" target="_blank" style="color:#0f1c2e;font-weight:700;text-decoration:underline;">${item.title} ↗</a>`
+          : `<strong>${item.title}</strong>`;
+        const summaryHtml = item.summary
+          ? `<div style="font-size:0.83rem;color:#475569;margin-top:4px;">${item.summary}</div>`
+          : "";
+        return `
+          <tr>
+            <td style="white-space:nowrap;"><strong>${item.id}</strong></td>
+            <td><span class="badge-cat">${item.cat}</span></td>
+            <td>${titleHtml}${summaryHtml}</td>
+            <td style="white-space:nowrap;">${item.date}</td>
+            <td>${item.source}</td>
+            <td>${item.lang}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function filterArchive() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("catFilter").value;
+      const filtered = archiveRecords.filter(r => {
+        const matchCat = (cat === "ALL" || r.cat === cat);
+        const matchText = (r.title + " " + r.summary + " " + r.source + " " + r.id).toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      renderArchive(filtered);
+    }
+
+    const i18n = {
+      ko: {
+        topNotice: "K-PEACE DIGITAL ARCHIVE V3.5 · 역사의 진실과 동북아 평화를 잇는 디지털 기록관",
+        orgName: "동북아평화&우키시마호희생자추모협회",
+        nav1: "1. 협회소개", nav2: "2. 우키시마호 역사", nav3: "3. 추모사업", nav4: "4. 국제컨퍼런스", nav5: "5. 언론보도·자료실",
+        heroBadge: "1945. 08. 24. 마이즈루만 폭침 비극을 넘어 평화로",
+        heroTitle: "기억하지 않는 역사는 되풀이됩니다.<br>진상규명과 유해봉환, 동북아의 항구적 평화를 향한 기록",
+        heroDesc: "동북아평화&우키시마호희생자추모협회는 광복 직후 귀국길에 희생된 수천 명 영령의 넋을 기리고, 한·일 시민연대와 학술 연구, 특별법 제정을 통해 역사의 정의를 바로 세웁니다.",
+        heroBtn1: "디지털 아카이브 자료실 열람", heroBtn2: "우키시마호 사건 연표 보기",
+        sec1Title: "협회소개 및 설립 목적", sec2Title: "우키시마호 사건과 협회 핵심 연표",
+        sec3Title: "주요 추모사업 및 동북아평화국제컨퍼런스", sec5Title: "언론보도 및 디지털 아카이브 자료실"
+      },
+      ja: {
+        topNotice: "K-PEACE DIGITAL ARCHIVE V3.5 · 歴史の真実と北東アジアの平和をつなぐデジタル記録館",
+        orgName: "北東アジア平和＆浮島丸犠牲者追悼協会",
+        nav1: "1. 協会紹介", nav2: "2. 浮島丸の歴史", nav3: "3. 追悼事業", nav4: "4. 国際カンファレンス", nav5: "5. 報道・資料室",
+        heroBadge: "1945. 08. 24. 舞鶴湾爆沈の悲劇を越えて平和へ",
+        heroTitle: "記憶されない歴史は繰り返されます。<br>真相究明と遺骨奉還、北東アジアの恒久平和に向けた記録",
+        heroDesc: "北東アジア平和＆浮島丸犠牲者追悼協会は、解放直後の帰国途上で犠牲となった数千名の御霊を慰霊し、韓日市民連帯と学術研究、特別法制定を通じて歴史の正義を確立します。",
+        heroBtn1: "デジタルアーカイブ資料室へ", heroBtn2: "浮島丸事件の年表を見る",
+        sec1Title: "協会紹介および設立目的", sec2Title: "浮島丸事件と協会主要年表",
+        sec3Title: "主要追悼事業および国際カンファレンス", sec5Title: "報道資料およびデジタルアーカイブ資料室"
+      },
+      en: {
+        topNotice: "K-PEACE DIGITAL ARCHIVE V3.5 · Connecting Historical Truth and Northeast Asian Peace",
+        orgName: "Northeast Asia Peace & Ukishima-maru Victims Memorial Association",
+        nav1: "1. About Us", nav2: "2. History", nav3: "3. Memorials", nav4: "4. Conferences", nav5: "5. Press & Archive",
+        heroBadge: "Beyond the August 24, 1945 Maizuru Bay Tragedy Toward Peace",
+        heroTitle: "History Forgotten Is Repeated.<br>Documenting Truth, Repatriation, and Lasting Peace in Northeast Asia",
+        heroDesc: "We honor the thousands of souls lost aboard the repatriation vessel Ukishima-maru in 1945, advancing truth-finding, Korea-Japan civic solidarity, academic research, and special legislation.",
+        heroBtn1: "Explore Digital Archive", heroBtn2: "View Historical Timeline",
+        sec1Title: "About the Association & Core Mission", sec2Title: "The Ukishima-maru Tragedy & Timeline",
+        sec3Title: "Memorial Programs & International Conferences", sec5Title: "Press Coverage & Digital Archive Repository"
+      }
+    };
+
+    function setLang(e, lang) {
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+      e.target.classList.add("active");
+      const dict = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    renderArchive(archiveRecords);
+  </script>
+</body>
+</html>
