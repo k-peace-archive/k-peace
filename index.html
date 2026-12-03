@@ -62,6 +62,14 @@
   .tl-item::before { content: ''; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; position: absolute; left: -30px; top: 18px; border: 2px solid #fff; }
   .tl-date { font-weight: 700; color: var(--navy); font-size: 0.96rem; margin-bottom: 4px; }
 
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .photo-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.15s; }
+  .photo-card:hover { transform: translateY(-3px); }
+  .photo-card img { width: 100%; height: 185px; object-fit: cover; display: block; background: #e2e8f0; }
+  .photo-cap { padding: 12px 14px; }
+  .photo-cap strong { display: block; color: var(--navy); font-size: 0.95rem; margin-bottom: 4px; }
+  .photo-cap span { font-size: 0.82rem; color: var(--muted); }
+
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
   .toolbar input, .toolbar select { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #fff; }
   .toolbar input { flex: 1; min-width: 240px; }
@@ -76,7 +84,6 @@
   .btn-read { display: inline-block; background: var(--navy); color: #fff; font-size: 0.76rem; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
   .doc-sum { color: #475569; font-size: 0.88rem; }
 
-  /* 원문 열람 모달 팝업 */
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); z-index: 999; align-items: center; justify-content: center; padding: 18px; }
   .modal-backdrop.open { display: flex; }
   .modal-box { background: #fff; width: 100%; max-width: 840px; max-height: 88vh; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,0.3); }
@@ -171,6 +178,12 @@
     <div class="card"><span class="tag">CONFERENCE 02 · 승선자 명부 검증</span><h3 data-i18n="conf2_t">일본 정부 보관 승선자 명부 정밀 분석</h3><p data-i18n="conf2_d">일본 후생노동성 공개 승선자 명부의 누락·왜곡 실태를 한·일 연구자 및 탐사보도 언론인(후세 유진 등)과 함께 학술적으로 검증합니다.</p></div>
     <div class="card"><span class="tag">CONFERENCE 03 · 사자인권 법제화</span><h3 data-i18n="conf3_t">사자(死者)인권 특별법 및 유해봉환</h3><p data-i18n="conf3_d">미수습 희생자 유해의 국가 주도 조사·발굴과 조국 봉환을 위한 「우키시마호 희생자 진상규명 및 사자인권 특별법」 제정 방안을 도출합니다.</p></div>
   </div>
+</section>
+
+<section id="gallery">
+  <div class="sec-head"><small>PHOTO ARCHIVE</small><h2>현장 답사 및 추모 기록 사진첩 (클릭 시 확대)</h2></div>
+  <p class="sec-desc">GitHub 저장소의 <code>assets/gallery/</code> 폴더에 이미지를 업로드하면 아래 사진첩에 자동 표시됩니다. (예: <code>maizuru_01.jpg</code>, <code>memorial_01.jpg</code>, <code>conf_01.jpg</code>)</p>
+  <div class="gallery-grid" id="galleryGrid"></div>
 </section>
 
 <section id="archive">
@@ -333,7 +346,7 @@ const ARCHIVE_DATA = [{"id": "2023-MEDIA-001", "cat": "MEDIA", "title": "우키�
 let currentDoc = null;
 
 function esc(str) {
-  return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[s]);
+  return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 }
 
 function renderTable() {
@@ -353,19 +366,58 @@ function renderTable() {
     return;
   }
 
-  tbody.innerHTML = filtered.map(item => `
-    <tr class="doc-row" onclick="openModal('${esc(item.id)}')">
-      <td><strong>${esc(item.id)}</strong></td>
-      <td><span class="badge-cat">${esc(item.cat)}</span></td>
-      <td>
-        <div class="doc-title">${esc(item.title)} <span class="btn-read">원문 열람</span></div>
-        <div class="doc-sum">${esc(item.summary)}</div>
-      </td>
-      <td>${esc(item.date)}</td>
-      <td>${esc(item.source)}</td>
-      <td>${esc(item.lang)}</td>
-    </tr>
+  tbody.innerHTML = filtered.map(item => {
+    const urlBtn = item.url
+      ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; background:${/youtu\.?be/i.test(item.url) ? '#dc2626' : '#0284c7'}; color:#fff; font-size:0.76rem; padding:2px 9px; border-radius:4px; text-decoration:none; font-weight:600;">${/youtu\.?be/i.test(item.url) ? '▶ 유튜브 바로보기 ↗' : '원문 링크 ↗'}</a>`
+      : '';
+    return `
+      <tr class="doc-row" onclick="openModal('${esc(item.id)}')">
+        <td><strong>${esc(item.id)}</strong></td>
+        <td><span class="badge-cat">${esc(item.cat)}</span></td>
+        <td>
+          <div class="doc-title">
+            <span>${esc(item.title)}</span>
+            <span class="btn-read">원문 열람</span>
+            ${urlBtn}
+          </div>
+          <div class="doc-sum">${esc(item.summary)}</div>
+        </td>
+        <td>${esc(item.date)}</td>
+        <td>${esc(item.source)}</td>
+        <td>${esc(item.lang)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+const GALLERY_ITEMS = [
+  { src: "assets/gallery/maizuru_01.jpg", title: "마이즈루 서광사 현장 답사", cap: "교토부 마이즈루 희생자 유골 매장지 조사 및 참배 기록" },
+  { src: "assets/gallery/memorial_01.jpg", title: "우키시마호 희생자 합동위령제", cap: "부산 일제강제동원역사관 추모관 위령제 및 추모 행사" },
+  { src: "assets/gallery/conf_01.jpg", title: "동북아평화국제컨퍼런스", cap: "한·일 학자·유족·언론인 참여 학술대회 및 평화 연대" }
+];
+
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  grid.innerHTML = GALLERY_ITEMS.map(p => `
+    <div class="photo-card" onclick="openPhotoModal('${esc(p.src)}', '${esc(p.title)}', '${esc(p.cap)}')">
+      <img src="${esc(p.src)}" alt="${esc(p.title)}" onerror="this.style.display='none'; this.nextElementSibling.insertAdjacentHTML('afterbegin', '<div style=\\'padding:26px 12px;text-align:center;background:#f1f5f9;color:#64748b;font-size:0.82rem;margin-bottom:8px;border-radius:6px;\\'>이미지 준비중: ' + this.getAttribute('src') + '</div>');">
+      <div class="photo-cap">
+        <strong>${esc(p.title)}</strong>
+        <span>${esc(p.cap)}</span>
+      </div>
+    </div>
   `).join('');
+}
+
+function openPhotoModal(src, title, cap) {
+  currentDoc = null;
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mMeta').textContent = '현장 기록 사진첩 | ' + src;
+  document.getElementById('mSummary').innerHTML = '<strong>설명:</strong> ' + esc(cap);
+  document.getElementById('mText').innerHTML = `<div style="text-align:center;"><img src="${esc(src)}" alt="${esc(title)}" style="max-width:100%; max-height:60vh; border-radius:6px;"></div>`;
+  document.getElementById('mLinkWrap').innerHTML = '';
+  document.getElementById('docModal').classList.add('open');
 }
 
 function openModal(id) {
@@ -379,7 +431,8 @@ function openModal(id) {
 
   const linkWrap = document.getElementById('mLinkWrap');
   if (item.url && item.url.startsWith('http')) {
-    linkWrap.innerHTML = `<a class="btn-action" href="${esc(item.url)}" target="_blank" rel="noopener">외부 원문 링크 열기 ↗</a>`;
+    const isYt = /youtu\.?be/i.test(item.url);
+    linkWrap.innerHTML = `<a class="btn-action" style="${isYt ? 'background:#dc2626;color:#fff;border-color:#dc2626;' : ''}" href="${esc(item.url)}" target="_blank" rel="noopener">${isYt ? '▶ 유튜브 영상 바로 열기 ↗' : '외부 원문 링크 열기 ↗'}</a>`;
   } else {
     linkWrap.innerHTML = '';
   }
@@ -399,6 +452,7 @@ function copyFullText() {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 renderTable();
+renderGallery();
 </script>
 </body>
 </html>
