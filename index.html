@@ -9,6 +9,7 @@
     --navy: #0f2342;
     --navy-light: #1b365d;
     --gold: #b8860b;
+    --gold-bright: #fbbf24;
     --bg: #f6f8fb;
     --card: #ffffff;
     --text: #1e293b;
@@ -16,114 +17,164 @@
     --border: #e2e8f0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-  header { background: var(--navy); color: #fff; padding: 18px 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-  .nav-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-  .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.3px; }
-  .brand span { color: #fbbf24; font-size: 0.85rem; display: block; font-weight: 400; }
-  nav a { color: #e2e8f0; text-decoration: none; margin-left: 16px; font-size: 0.92rem; }
-  nav a:hover { color: #fbbf24; }
-  .hero { background: linear-gradient(135deg, #0b192c 0%, #1e3a5f 100%); color: #fff; padding: 64px 24px; text-align: center; }
-  .hero .badge { display: inline-block; background: rgba(251,191,36,0.18); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; margin-bottom: 14px; }
-  .hero h1 { font-size: 2rem; margin-bottom: 14px; line-height: 1.35; }
-  .hero p { max-width: 740px; margin: 0 auto 28px; color: #cbd5e1; font-size: 1rem; }
-  .stats { max-width: 1000px; margin: -28px auto 32px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header { background: var(--navy); color: #fff; padding: 14px 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+  .nav-wrap { max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.3px; }
+  .brand span { color: var(--gold-bright); font-size: 0.78rem; display: block; font-weight: 500; }
+  .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  nav a { color: #e2e8f0; text-decoration: none; margin-left: 14px; font-size: 0.9rem; font-weight: 500; }
+  nav a:hover { color: var(--gold-bright); }
+  .lang-switch { display: inline-flex; background: rgba(255,255,255,0.1); border-radius: 6px; padding: 3px; border: 1px solid rgba(255,255,255,0.2); }
+  .lang-btn { background: transparent; border: none; color: #cbd5e1; padding: 4px 10px; font-size: 0.8rem; border-radius: 4px; cursor: pointer; font-weight: 600; }
+  .lang-btn.active { background: var(--gold-bright); color: #0f2342; }
+
+  .hero { background: linear-gradient(135deg, #091526 0%, #1a365d 100%); color: #fff; padding: 66px 24px 76px; text-align: center; }
+  .hero .badge { display: inline-block; background: rgba(251,191,36,0.16); color: var(--gold-bright); border: 1px solid rgba(251,191,36,0.45); padding: 5px 14px; border-radius: 20px; font-size: 0.84rem; margin-bottom: 16px; }
+  .hero h1 { font-size: 2.05rem; margin-bottom: 14px; line-height: 1.35; }
+  .hero p { max-width: 760px; margin: 0 auto 28px; color: #cbd5e1; font-size: 1rem; }
+  .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn-hero { padding: 11px 22px; border-radius: 8px; font-weight: 700; font-size: 0.94rem; text-decoration: none; transition: 0.2s; }
+  .btn-hero.primary { background: var(--gold-bright); color: #0f2342; }
+  .btn-hero.secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+  .stats { max-width: 1080px; margin: -34px auto 40px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
   .stat-card { background: var(--card); border-radius: 10px; padding: 18px; text-align: center; box-shadow: 0 4px 14px rgba(15,35,66,0.08); border-top: 3px solid var(--navy); }
-  .stat-card strong { display: block; font-size: 1.35rem; color: var(--navy); margin-bottom: 4px; }
+  .stat-card strong { display: block; font-size: 1.32rem; color: var(--navy); margin-bottom: 4px; }
   .stat-card span { font-size: 0.85rem; color: var(--muted); }
-  section { max-width: 1180px; margin: 0 auto 48px; padding: 0 20px; }
+
+  section { max-width: 1200px; margin: 0 auto 52px; padding: 0 20px; scroll-margin-top: 76px; }
   .sec-head { margin-bottom: 20px; border-bottom: 2px solid var(--navy); padding-bottom: 10px; }
-  .sec-head small { color: var(--gold); font-weight: 700; letter-spacing: 1px; display: block; }
-  .sec-head h2 { font-size: 1.45rem; color: var(--navy); }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
-  .card h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 8px; }
-  .card p { font-size: 0.92rem; color: #334155; }
-  .timeline { border-left: 3px solid var(--navy); padding-left: 20px; margin-left: 8px; }
-  .tl-item { margin-bottom: 18px; position: relative; }
-  .tl-item::before { content: ''; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; position: absolute; left: -27px; top: 6px; }
-  .tl-date { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+  .sec-head small { color: var(--gold); font-weight: 700; letter-spacing: 1px; display: block; font-size: 0.8rem; }
+  .sec-head h2 { font-size: 1.48rem; color: var(--navy); }
+  .sec-desc { color: #475569; font-size: 0.95rem; margin-bottom: 18px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .card .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; letter-spacing: 0.5px; }
+  .card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 10px; }
+  .card p { font-size: 0.93rem; color: #334155; }
+
+  .timeline { border-left: 3px solid var(--navy); padding-left: 22px; margin-left: 8px; }
+  .tl-item { margin-bottom: 20px; position: relative; background: #fff; padding: 14px 18px; border-radius: 8px; border: 1px solid var(--border); }
+  .tl-item::before { content: ''; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; position: absolute; left: -30px; top: 18px; border: 2px solid #fff; }
+  .tl-date { font-weight: 700; color: var(--navy); font-size: 0.96rem; margin-bottom: 4px; }
+
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
   .toolbar input, .toolbar select { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #fff; }
   .toolbar input { flex: 1; min-width: 240px; }
   .table-wrap { background: #fff; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  table { width: 100%; border-collapse: collapse; min-width: 740px; }
   th { background: var(--navy); color: #fff; text-align: left; padding: 12px 14px; font-size: 0.88rem; }
   td { padding: 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.92rem; }
   tr.doc-row { cursor: pointer; transition: background 0.15s; }
   tr.doc-row:hover { background: #f1f5f9; }
   .badge-cat { display: inline-block; background: #e0e7ff; color: #1e3a8a; font-weight: 700; font-size: 0.76rem; padding: 2px 8px; border-radius: 4px; }
-  .doc-title { font-weight: 700; color: #0f2342; font-size: 1rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .doc-title { font-weight: 700; color: #0f2342; font-size: 1rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .btn-read { display: inline-block; background: var(--navy); color: #fff; font-size: 0.76rem; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
   .doc-sum { color: #475569; font-size: 0.88rem; }
 
   /* 원문 열람 모달 팝업 */
   .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); z-index: 999; align-items: center; justify-content: center; padding: 18px; }
   .modal-backdrop.open { display: flex; }
-  .modal-box { background: #fff; width: 100%; max-width: 820px; max-height: 88vh; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,0.3); }
+  .modal-box { background: #fff; width: 100%; max-width: 840px; max-height: 88vh; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 45px rgba(0,0,0,0.3); }
   .modal-header { background: var(--navy); color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .modal-header h3 { font-size: 1.15rem; line-height: 1.4; }
   .modal-meta { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
   .modal-close { background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 1.2rem; width: 34px; height: 34px; border-radius: 6px; cursor: pointer; flex-shrink: 0; }
-  .modal-close:hover { background: rgba(255,255,255,0.3); }
   .modal-body { padding: 22px; overflow-y: auto; flex: 1; background: #fafafa; }
   .modal-summary { background: #eef2ff; border-left: 4px solid var(--navy); padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem; color: #1e293b; }
-  .modal-text { white-space: pre-wrap; word-break: keep-all; font-size: 0.96rem; line-height: 1.78; color: #111827; background: #fff; padding: 18px; border: 1px solid var(--border); border-radius: 8px; }
+  .modal-text { white-space: pre-wrap; word-break: keep-all; font-size: 0.96rem; line-height: 1.8; color: #111827; background: #fff; padding: 18px; border: 1px solid var(--border); border-radius: 8px; }
   .modal-footer { padding: 12px 22px; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
   .btn-action { padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 0.88rem; text-decoration: none; color: var(--navy); font-weight: 600; }
   .btn-action.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
-  footer { background: #0b192c; color: #94a3b8; text-align: center; padding: 28px 20px; font-size: 0.85rem; }
+  footer { background: #091526; color: #94a3b8; text-align: center; padding: 32px 20px; font-size: 0.86rem; line-height: 1.7; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav-wrap">
-    <div class="brand">동북아평화&amp;우키시마호희생자추모협회<span>K-PEACE DIGITAL ARCHIVE V3.6</span></div>
-    <nav>
-      <a href="#about">1. 협회소개</a>
-      <a href="#history">2. 우키시마호 역사</a>
-      <a href="#memorial">3. 추모·컨퍼런스</a>
-      <a href="#archive">4. 디지털 자료실</a>
-    </nav>
+    <div class="brand">
+      <div data-i18n="brand_name">동북아평화&amp;우키시마호희생자추모협회</div>
+      <span>K-PEACE DIGITAL ARCHIVE V3.7 · Northeast Asia Peace &amp; Ukishima-maru Memorial</span>
+    </div>
+    <div class="nav-right">
+      <nav>
+        <a href="#about" data-i18n="nav_1">1. 협회소개</a>
+        <a href="#history" data-i18n="nav_2">2. 우키시마호 역사</a>
+        <a href="#memorial" data-i18n="nav_3">3. 추모사업</a>
+        <a href="#conference" data-i18n="nav_4">4. 국제컨퍼런스</a>
+        <a href="#archive" data-i18n="nav_5">5. 언론보도 자료실</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language Switcher">
+        <button class="lang-btn active" onclick="setLang('ko', this)">한국어</button>
+        <button class="lang-btn" onclick="setLang('ja', this)">日本語</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <div class="hero">
-  <div class="badge">역사의 진실과 동북아 평화를 잇는 디지털 기록관</div>
-  <h1>1945. 08. 24. 마이즈루만 폭침 비극을 넘어 평화로</h1>
-  <p>기억하지 않는 역사는 되풀이됩니다. 진상규명과 유해봉환, 동북아의 항구적 평화를 향한 30여 년의 연구와 추모 기록을 영구 보존합니다.</p>
+  <div class="badge" data-i18n="hero_badge">역사의 진실과 동북아 평화를 잇는 디지털 기록관</div>
+  <h1 data-i18n="hero_title">1945. 08. 24. 마이즈루만 폭침 비극을 넘어 평화로</h1>
+  <p data-i18n="hero_desc">기억하지 않는 역사는 되풀이됩니다. 진상규명과 유해봉환, 동북아의 항구적 평화를 향한 기록 — 광복 직후 귀국길에 희생된 수천 명 영령의 넋을 기리고 한·일 시민연대와 특별법 제정을 통해 역사의 정의를 바로 세웁니다.</p>
+  <div class="hero-btns">
+    <a href="#archive" class="btn-hero primary" data-i18n="hero_btn1">디지털 아카이브 자료실 열람</a>
+    <a href="#history" class="btn-hero secondary" data-i18n="hero_btn2">우키시마호 사건 연표 보기</a>
+  </div>
 </div>
 
 <div class="stats">
-  <div class="stat-card"><strong>1945.08.24</strong><span>교토부 마이즈루만 침몰 비극</span></div>
-  <div class="stat-card"><strong>1998~2026</strong><span>부산·마이즈루 한일 합동 추모 여정</span></div>
-  <div class="stat-card"><strong>제5회 개최</strong><span>동북아평화국제컨퍼런스</span></div>
-  <div class="stat-card"><strong>8건 등재</strong><span>실시간 AI 표준 아카이브 DB (전문 열람 지원)</span></div>
+  <div class="stat-card"><strong>1945.08.24</strong><span data-i18n="stat_1">교토부 마이즈루만 침몰 비극</span></div>
+  <div class="stat-card"><strong>1998~2026</strong><span data-i18n="stat_2">부산·마이즈루 한일 합동 추모 여정</span></div>
+  <div class="stat-card"><strong data-i18n="stat_3_val">제5회 개최</strong><span data-i18n="stat_3">동북아평화국제컨퍼런스</span></div>
+  <div class="stat-card"><strong>8건 등재</strong><span data-i18n="stat_4">실시간 AI 표준 아카이브 DB</span></div>
 </div>
 
 <section id="about">
-  <div class="sec-head"><small>01. ABOUT ASSOCIATION</small><h2>협회소개 및 설립 목적</h2></div>
+  <div class="sec-head"><small>01. ABOUT ASSOCIATION</small><h2 data-i18n="sec1_title">협회소개 및 설립 목적</h2></div>
+  <p class="sec-desc" data-i18n="sec1_desc">김영주 회장과 김문길 고문을 비롯한 국내외 학자, 유족, 7대 주관단체 및 부산 90여 시민사회단체가 연대하여 우키시마호 진상규명과 사자인권 확립을 이끌고 있습니다.</p>
   <div class="grid-3">
-    <div class="card"><h3>진상규명 및 사자인권 특별법</h3><p>승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.</p></div>
-    <div class="card"><h3>마이즈루 유해 발굴 및 조국 봉환</h3><p>일본 교토부 마이즈루 서광사(瑞光寺) 및 유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.</p></div>
-    <div class="card"><h3>K-Peace 파트너즈 및 AI 기록보존</h3><p>마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.</p></div>
+    <div class="card"><span class="tag">MISSION 01</span><h3 data-i18n="m1_t">진상규명 및 사자인권 특별법</h3><p data-i18n="m1_d">승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.</p></div>
+    <div class="card"><span class="tag">MISSION 02</span><h3 data-i18n="m2_t">마이즈루 유해 발굴 및 조국 봉환</h3><p data-i18n="m2_d">일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.</p></div>
+    <div class="card"><span class="tag">MISSION 03</span><h3 data-i18n="m3_t">K-Peace 파트너즈 및 AI 기록보존</h3><p data-i18n="m3_d">마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.</p></div>
   </div>
 </section>
 
 <section id="history">
-  <div class="sec-head"><small>02. UKISHIMA-MARU HISTORY</small><h2>우키시마호 사건과 협회 핵심 연표</h2></div>
+  <div class="sec-head"><small>02. UKISHIMA-MARU HISTORY</small><h2 data-i18n="sec2_title">우키시마호 사건과 협회 핵심 연표</h2></div>
   <div class="timeline">
-    <div class="tl-item"><div class="tl-date">1945. 08. 24</div><div>오미나토항 출항 귀국선 우키시마호 교토부 마이즈루만 폭침</div></div>
-    <div class="tl-item"><div class="tl-date">1978. 08. 24 / 1998. 08. 24</div><div>마이즈루 '순난의 비' 건립 및 한국 내 위령제 봉행 시작</div></div>
-    <div class="tl-item"><div class="tl-date">2010. 08. 24 / 2011. 12. 29</div><div>우키시마호희생자추모협회 창립 및 비영리단체 공식 등록</div></div>
-    <div class="tl-item"><div class="tl-date">2021. 10. 13 ~ 2023. 04. 06</div><div>'동북아평화&amp;우키시마호희생자추모협회' 출범 및 마이즈루 서광사 유골 매장지 현장답사</div></div>
-    <div class="tl-item"><div class="tl-date">2024 ~ 2026</div><div>제5회 동북아평화국제컨퍼런스 개최 및 K-PEACE AI 디지털 아카이브 구축</div></div>
+    <div class="tl-item"><div class="tl-date">1945. 08. 24</div><div data-i18n="tl_1">오미나토항 출항 귀국선 우키시마호 교토부 마이즈루만 폭침 — 강제동원 조선인 노동자와 가족 수천 명 희생</div></div>
+    <div class="tl-item"><div class="tl-date">1978. 08. 24 / 1998. 08. 24</div><div data-i18n="tl_2">마이즈루 '순난의 비' 건립 및 김문길 고문 교수 주관 한국 내 위령제 봉행 시작</div></div>
+    <div class="tl-item"><div class="tl-date">2010. 08. 24 / 2011. 12. 29</div><div data-i18n="tl_3">우키시마호희생자추모협회 창립, 제1회 합동위령제(해군군악대 참여) 거행 및 비영리단체 공식 등록</div></div>
+    <div class="tl-item"><div class="tl-date">2021. 10. 13 ~ 2023. 04. 06</div><div data-i18n="tl_4">'동북아평화&amp;우키시마호희생자추모협회' 출범 및 KBS 취재팀과 마이즈루 서광사 유골 매장지 현장답사</div></div>
+    <div class="tl-item"><div class="tl-date">2024 ~ 2026</div><div data-i18n="tl_5">승선자 명부 검증 대응, 제5회 동북아평화국제컨퍼런스 개최 및 K-PEACE AI 디지털 아카이브 구축</div></div>
+  </div>
+</section>
+
+<section id="memorial">
+  <div class="sec-head"><small>03. MEMORIAL PROJECTS</small><h2 data-i18n="sec3_title">주요 추모사업 및 평화공원 조성</h2></div>
+  <div class="grid-2">
+    <div class="card"><span class="tag">MEMORIAL</span><h3 data-i18n="mem1_t">한·일 합동위령제 및 마이즈루 현지답사</h3><p data-i18n="mem1_d">매년 8월 24일 전후 부산과 교토부 마이즈루 현지를 오가며 유족과 한·일 시민사회가 함께하는 헌화·추모시 낭송·합동위령제를 개최하고 유골 매장지를 조사합니다.</p></div>
+    <div class="card"><span class="tag">K-PEACE PROJECT</span><h3 data-i18n="mem2_t">부산추모평화공원 및 유네스코 기록유산 추진</h3><p data-i18n="mem2_d">부산항 제1부두 근대역사유적지 평화공원 조성, 마이즈루 역사평화관 건립, 그리고 우키시마호 진상규명 기록물의 유네스코 세계기록유산 등재를 추진합니다.</p></div>
+  </div>
+</section>
+
+<section id="conference">
+  <div class="sec-head"><small>04. INTERNATIONAL CONFERENCE</small><h2 data-i18n="sec4_title">제1~5회 동북아평화국제컨퍼런스</h2></div>
+  <div class="grid-3">
+    <div class="card"><span class="tag">CONFERENCE 01 · 이행기 정의</span><h3 data-i18n="conf1_t">K-Peace 평화로드맵과 한일 시민연대</h3><p data-i18n="conf1_d">동북아 과거사 청산과 이행기 정의(Transitional Justice) 실현을 위한 한·일 시민사회 공동 선언 및 평화도시 조례 제정 논의를 전개했습니다.</p></div>
+    <div class="card"><span class="tag">CONFERENCE 02 · 승선자 명부 검증</span><h3 data-i18n="conf2_t">일본 정부 보관 승선자 명부 정밀 분석</h3><p data-i18n="conf2_d">일본 후생노동성 공개 승선자 명부의 누락·왜곡 실태를 한·일 연구자 및 탐사보도 언론인(후세 유진 등)과 함께 학술적으로 검증합니다.</p></div>
+    <div class="card"><span class="tag">CONFERENCE 03 · 사자인권 법제화</span><h3 data-i18n="conf3_t">사자(死者)인권 특별법 및 유해봉환</h3><p data-i18n="conf3_d">미수습 희생자 유해의 국가 주도 조사·발굴과 조국 봉환을 위한 「우키시마호 희생자 진상규명 및 사자인권 특별법」 제정 방안을 도출합니다.</p></div>
   </div>
 </section>
 
 <section id="archive">
-  <div class="sec-head"><small>03. PRESS &amp; DIGITAL ARCHIVE</small><h2>언론보도 및 디지털 아카이브 자료실 (클릭 시 원문 열람)</h2></div>
+  <div class="sec-head"><small>05. PRESS &amp; DIGITAL ARCHIVE</small><h2 data-i18n="sec5_title">언론보도 및 디지털 아카이브 자료실 (클릭 시 원문 열람)</h2></div>
   <div class="toolbar">
     <input type="text" id="searchInput" placeholder="자료ID, 자료명, 본문 내용, 출처 검색..." oninput="renderTable()">
     <select id="catFilter" onchange="renderTable()">
@@ -175,11 +226,109 @@
 </div>
 
 <footer>
-  부산광역시 강서구 대저 일원 · 강서AI시스템센터 디지털 아카이브 구축단<br>
-  &copy; 2026 동북아평화&amp;우키시마호희생자추모협회 (K-PEACE). All Rights Reserved.
+  <div>5대 핵심 사이트맵: 01. 협회소개 · 02. 우키시마호 역사 · 03. 추모사업 · 04. 국제컨퍼런스 · 05. 언론보도 자료실</div>
+  <div>부산광역시 강서구 대저 일원 · 강서AI시스템센터 디지털 아카이브 구축단 | K-PEACE Archive System V3.7</div>
+  <div>&copy; 2026 동북아평화&amp;우키시마호희생자추모협회 (K-PEACE). All Rights Reserved.</div>
 </footer>
 
 <script>
+const I18N = {
+  ko: {
+    brand_name: "동북아평화&우키시마호희생자추모협회",
+    nav_1: "1. 협회소개", nav_2: "2. 우키시마호 역사", nav_3: "3. 추모사업", nav_4: "4. 국제컨퍼런스", nav_5: "5. 언론보도 자료실",
+    hero_badge: "역사의 진실과 동북아 평화를 잇는 디지털 기록관",
+    hero_title: "1945. 08. 24. 마이즈루만 폭침 비극을 넘어 평화로",
+    hero_desc: "기억하지 않는 역사는 되풀이됩니다. 진상규명과 유해봉환, 동북아의 항구적 평화를 향한 기록 — 광복 직후 귀국길에 희생된 수천 명 영령의 넋을 기리고 한·일 시민연대와 특별법 제정을 통해 역사의 정의를 바로 세웁니다.",
+    hero_btn1: "디지털 아카이브 자료실 열람", hero_btn2: "우키시마호 사건 연표 보기",
+    stat_1: "교토부 마이즈루만 침몰 비극", stat_2: "부산·마이즈루 한일 합동 추모 여정", stat_3_val: "제5회 개최", stat_3: "동북아평화국제컨퍼런스", stat_4: "실시간 AI 표준 아카이브 DB",
+    sec1_title: "협회소개 및 설립 목적",
+    sec1_desc: "김영주 회장과 김문길 고문을 비롯한 국내외 학자, 유족, 7대 주관단체 및 부산 90여 시민사회단체가 연대하여 우키시마호 진상규명과 사자인권 확립을 이끌고 있습니다.",
+    m1_t: "진상규명 및 사자인권 특별법", m1_d: "승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.",
+    m2_t: "마이즈루 유해 발굴 및 조국 봉환", m2_d: "일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.",
+    m3_t: "K-Peace 파트너즈 및 AI 기록보존", m3_d: "마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.",
+    sec2_title: "우키시마호 사건과 협회 핵심 연표",
+    tl_1: "오미나토항 출항 귀국선 우키시마호 교토부 마이즈루만 폭침 — 강제동원 조선인 노동자와 가족 수천 명 희생",
+    tl_2: "마이즈루 '순난의 비' 건립 및 김문길 고문 교수 주관 한국 내 위령제 봉행 시작",
+    tl_3: "우키시마호희생자추모협회 창립, 제1회 합동위령제(해군군악대 참여) 거행 및 비영리단체 공식 등록",
+    tl_4: "'동북아평화&우키시마호희생자추모협회' 출범 및 KBS 취재팀과 마이즈루 서광사 유골 매장지 현장답사",
+    tl_5: "승선자 명부 검증 대응, 제5회 동북아평화국제컨퍼런스 개최 및 K-PEACE AI 디지털 아카이브 구축",
+    sec3_title: "주요 추모사업 및 평화공원 조성",
+    mem1_t: "한·일 합동위령제 및 마이즈루 현지답사", mem1_d: "매년 8월 24일 전후 부산과 교토부 마이즈루 현지를 오가며 유족과 한·일 시민사회가 함께하는 헌화·추모시 낭송·합동위령제를 개최하고 유골 매장지를 조사합니다.",
+    mem2_t: "부산추모평화공원 및 유네스코 기록유산 추진", mem2_d: "부산항 제1부두 근대역사유적지 평화공원 조성, 마이즈루 역사평화관 건립, 그리고 우키시마호 진상규명 기록물의 유네스코 세계기록유산 등재를 추진합니다.",
+    sec4_title: "제1~5회 동북아평화국제컨퍼런스",
+    conf1_t: "K-Peace 평화로드맵과 한일 시민연대", conf1_d: "동북아 과거사 청산과 이행기 정의(Transitional Justice) 실현을 위한 한·일 시민사회 공동 선언 및 평화도시 조례 제정 논의를 전개했습니다.",
+    conf2_t: "일본 정부 보관 승선자 명부 정밀 분석", conf2_d: "일본 후생노동성 공개 승선자 명부의 누락·왜곡 실태를 한·일 연구자 및 탐사보도 언론인(후세 유진 등)과 함께 학술적으로 검증합니다.",
+    conf3_t: "사자(死者)인권 특별법 및 유해봉환", conf3_d: "미수습 희생자 유해의 국가 주도 조사·발굴과 조국 봉환을 위한 「우키시마호 희생자 진상규명 및 사자인권 특별법」 제정 방안을 도출합니다.",
+    sec5_title: "언론보도 및 디지털 아카이브 자료실 (클릭 시 원문 열람)"
+  },
+  ja: {
+    brand_name: "東北アジア平和＆浮島丸犠牲者追悼協会",
+    nav_1: "1. 協会紹介", nav_2: "2. 浮島丸の歴史", nav_3: "3. 追悼事業", nav_4: "4. 国際カンファレンス", nav_5: "5. 報道・デジタル資料室",
+    hero_badge: "歴史の真実と東北アジアの平和をつなぐデジタル記録館",
+    hero_title: "1945. 08. 24. 舞鶴湾爆沈の悲劇を越えて平和へ",
+    hero_desc: "記憶されない歴史は繰り返されます。真相究明と遺骨奉還、東北アジアの恒久平和に向けた記録 — 解放直後の帰国途上で犠牲となった数千名の御霊を追悼し、韓日市民連帯を通じて歴史の正義を確立します。",
+    hero_btn1: "デジタルアーカイブ資料室を開く", hero_btn2: "浮島丸事件年表を見る",
+    stat_1: "京都府舞鶴湾沈没の悲劇", stat_2: "釜山・舞鶴 韓日合同追悼の歩み", stat_3_val: "第5回開催", stat_3: "東北アジア平和国際カンファレンス", stat_4: "リアルタイムAI標準アーカイブDB",
+    sec1_title: "協会紹介および設立目的",
+    sec1_desc: "金永柱（キム・ヨンジュ）会長と金文吉（キム・ムンギル）顧問をはじめ、韓国内外の学者・遺族・釜山90余りの市民社会団体が連帯し、浮島丸真相究明と死者人権の確立を推進しています。",
+    m1_t: "真相究明および死者人権特別法", m1_d: "乗船者名簿の検証、爆沈原因の究明、「浮島丸犠牲者真相究明および死者人権特別法」制定と東北アジア平和支援法の立法を推進します。",
+    m2_t: "舞鶴遺骨発掘および祖国奉還", m2_d: "京都府舞鶴・瑞光寺および海底・遺骨奉安所の調査を通じ、放置された犠牲者遺骨の祖国奉還と追悼平和公園の建立を推進します。",
+    m3_t: "K-Peaceパートナーズ及びAI記録保存", m3_d: "舞鶴追悼の会など韓日民間平和交流を拡大し、30余年間蓄積された研究・追悼記録をAIデジタルアーカイブとして永久保存します。",
+    sec2_title: "浮島丸事件と協会主要年表",
+    tl_1: "大湊港出航の帰国船・浮島丸が京都府舞鶴湾で爆沈 — 強制動員朝鮮人労働者と家族数千名が犠牲",
+    tl_2: "舞鶴「殉難の碑」建立および金文吉顧問教授主管による韓国国内慰霊祭の開始",
+    tl_3: "浮島丸犠牲者追悼協会創立、第1回合同慰霊祭挙行および非営利団体公式登録",
+    tl_4: "「東北アジア平和＆浮島丸犠牲者追悼協会」発足およびKBS取材班との舞鶴・瑞光寺遺骨埋葬地現地調査",
+    tl_5: "乗船者名簿検証対応、第5回東北アジア平和国際カンファレンス開催およびK-PEACE AIデジタルアーカイブ構築",
+    sec3_title: "主要追悼事業および平和公園造成",
+    mem1_t: "韓日合同慰霊祭および舞鶴現地調査", mem1_d: "毎年8月24日前後に釜山と舞鶴を行き来し、遺族と韓日市民社会が共にする献花・追悼詩朗読・合同慰霊祭を開催しています。",
+    mem2_t: "釜山追悼平和公園およびユネスコ記憶遺産推進", mem2_d: "釜山港第1埠頭近代歴史遺跡地平和公園の造成、舞鶴歴史平和館の建立、浮島丸記録物のユネスコ世界の記憶登録を推進します。",
+    sec4_title: "第1～5回 東北アジア平和国際カンファレンス",
+    conf1_t: "K-Peace平和ロードマップと韓日市民連帯", conf1_d: "東北アジアの過去清算と移行期正義の実現に向けた韓日市民社会共同宣言および平和都市条例制定の議論を展開しました。",
+    conf2_t: "日本政府保管の乗船者名簿精密分析", conf2_d: "厚生労働省公開の乗船者名簿の漏れ・歪曲の実態を韓日研究者および調査報道ジャーナリスト（布施祐仁氏ら）と共に検証します。",
+    conf3_t: "死者人権特別法および遺骨奉還", conf3_d: "未収容犠牲者遺骨の国家主導調査・発掘と祖国奉還のための特別法制定および国際協力方案を導出します。",
+    sec5_title: "報道資料およびデジタルアーカイブ資料室（クリックで原文閲覧）"
+  },
+  en: {
+    brand_name: "Northeast Asia Peace & Ukishima-maru Victims Memorial Association",
+    nav_1: "1. About", nav_2: "2. History", nav_3: "3. Memorial", nav_4: "4. Conference", nav_5: "5. Digital Archive",
+    hero_badge: "Digital Archive Bridging Historical Truth & Northeast Asian Peace",
+    hero_title: "Beyond the Aug 24, 1945 Maizuru Bay Tragedy Toward Peace",
+    hero_desc: "History unremembered repeats itself. Dedicated to truth-finding, repatriation of remains, and lasting peace in Northeast Asia through Korea-Japan civic solidarity and special legislation.",
+    hero_btn1: "Explore Digital Archive", hero_btn2: "View Historical Timeline",
+    stat_1: "Maizuru Bay Sinking Tragedy", stat_2: "Busan-Maizuru Joint Memorial Journey", stat_3_val: "5th Session", stat_3: "Intl. Peace Conference", stat_4: "AI-Indexed Archive Records",
+    sec1_title: "About the Association & Founding Mission",
+    sec1_desc: "Led by Chairman Kim Young-joo, Advisor Prof. Kim Moon-gil, scholars, bereaved families, and over 90 civic organizations in Busan working together for historical justice.",
+    m1_t: "Truth-Finding & Posthumous Human Rights Act", m1_d: "Verifying passenger manifests, investigating the sinking, and advocating for the Special Act on Ukishima-maru Truth-Finding & Posthumous Human Rights.",
+    m2_t: "Maizuru Remains Excavation & Repatriation", m2_d: "Surveying Zuiko-ji Temple and seabed sites in Maizuru, Kyoto to repatriate neglected remains and build a Memorial Peace Park.",
+    m3_t: "K-Peace Partners & AI Digital Preservation", m3_d: "Expanding grassroots Korea-Japan peace exchanges and permanently preserving 30+ years of research records in an AI digital archive.",
+    sec2_title: "Ukishima-maru Incident & Association Timeline",
+    tl_1: "Repatriation vessel Ukishima-maru explodes and sinks in Maizuru Bay after departing Ominato, claiming thousands of Korean lives.",
+    tl_2: "Monument for the Martyrs erected in Maizuru (1978); annual memorial services initiated in Korea by Prof. Kim Moon-gil (1998).",
+    tl_3: "Ukishima-maru Victims Memorial Association founded (2010), 1st Joint Memorial Service held, and officially registered as an NPO (2011).",
+    tl_4: "Re-launched as Northeast Asia Peace & Ukishima-maru Victims Memorial Association; joint field survey of Zuiko-ji burial site with KBS.",
+    tl_5: "Passenger manifest verification, 5th Northeast Asia Peace International Conference, and launch of the K-PEACE AI Digital Archive.",
+    sec3_title: "Memorial Projects & Peace Park Initiative",
+    mem1_t: "Korea-Japan Joint Memorial & Maizuru Field Surveys", mem1_d: "Annual joint memorial services, poetry recitations, and burial site investigations conducted across Busan and Maizuru around August 24.",
+    mem2_t: "Busan Memorial Peace Park & UNESCO Memory of the World", mem2_d: "Promoting the Pier 1 Modern Historic Peace Park in Busan, Maizuru Peace Museum, and UNESCO Memory of the World inscription.",
+    sec4_title: "1st–5th Northeast Asia Peace International Conferences",
+    conf1_t: "K-Peace Roadmap & Civic Solidarity", conf1_d: "Advancing transitional justice in Northeast Asia through joint civic declarations and Peace City municipal ordinances.",
+    conf2_t: "Forensic Review of Japanese Government Manifests", conf2_d: "Academic verification of omissions in passenger lists disclosed by Japan's Ministry of Health, Labour and Welfare with investigative journalists.",
+    conf3_t: "Special Legislation & Repatriation Framework", conf3_d: "Formulating state-led excavation and repatriation policies under the Posthumous Human Rights Special Act.",
+    sec5_title: "Press & Digital Archive Repository (Click any row to read full text)"
+  }
+};
+
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const dict = I18N[lang] || I18N.ko;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
+
 const ARCHIVE_DATA = [{"id": "2023-MEDIA-001", "cat": "MEDIA", "title": "우키시마호희생자추모협회매장지현장답사", "summary": "", "date": "2023-04-12", "source": "", "lang": "KO", "url": "", "fullText": "제목: 우키시마호 희생자 추모협회 매장지 현장 답사채널: 박헌중업로드일: 20230412URL: https://www.youtube.com/watch?v=4xmTpDXFM8g\n\n[설명글]\n동북하 평화/ 우키시마호 희생자 추모협회가 2023.4.6.-4.5 2박3일간침몰 지역인 교토부 마이주루 만 다녀왔다.\n\n김영주 추모회장, 안명석,최상기,김인규,장미숙,박헌중.\n특별히 수고해주신 김문길 교수님...\n\n이번행사에 kbs 취재팀과 함께 했다.\n마이주르 희생자 추모협회와 합동으로 알차고 꽉찬 스케줄을 소화 하였다.\n가장 큰 수확은, 마이주르시 외곽에 자리하고 있는 서광사 라는 절을 방문하여주지 스님으로 부터 사죄의 말씀과 희생자 유골이 묻어 있는 장소를 최초로공개 받았다는 것이다. 그리고 가벼운 선물도 우리 일행들에게 하였다.\n\n1978년 세워진 우키시마호 희생자를 위한 순난의 비는...\n가슴을 뭉클하게 하였다. 매년 8.24일 이곳에서는 추모 행사가 열린다.\n물론 부산 우리 협회도 2009년부터 매년 추모 행사를 하여 오고 있다.\n\n그러나,너무 아쉬운 점은 8천여명 이상이 희생된 우리 민족의 흑역사 이지만.\n우리 나라에는 아직 추모비 하나 없다는 것이다."}, {"id": "2023-MEDIA-002", "cat": "MEDIA", "title": "공식블로그추모협회소개글", "summary": "", "date": "2023-10-16", "source": "", "lang": "KO", "url": "", "fullText": "동북아평화&우키시마호희생자추모협회 소개의 글 게시판 2023. 10. 16. 14:33https://blog.naver.com/ukishimamio-memorial/223238043787\n#우키시마호 #우키시마 #동북아평화 #우키시마호희생자추모협회\n○ 협회 블로거 개설 배경 및 소개\n본 협회는 2010년 창립하여 매년 위령제를 봉행하면서 일제 전범역사의 진상규명에 관하여 조사·연구하여 왔다. 2021년 추모협회가새로운 변화를 모색하면서 ‘K-Peace 평화운동’의 로드맵을 제시하고, 제1회 동북아평화국제컨퍼런스를 개최하였으며, 2022년 유족대표의 유골봉환 요청에 의해 한일민간평화교류를 지향하여 2023. 4월 마이즈루 역사 현장을 답사하여 대통령실에 민관 유골 조사·발굴팀 구성을 국민제안 한 것이다.\n\n결국 협회는 위령제와 함께 특별히 ‘K-Peace 평화운동’을 위하여 ‘K-Peace프로젝트’를 로드맵으로 하여 남북통일과 동북아평화, 나아가 세계평화를 위하여 위대한 대한민국의 국민정신을 세계사적 이행기 정의를 추구하는 글로벌한 사회운동의 기틀을 마련하게 된 것이다.\n이것은 본 협회가 시대적 소명에 의한 국민운동으로 민관협치의 정책사업을 수행하는 제3의 사회적 역할을 실현함을 의미한다.\n이를 위하여 본 협회는 운영의 객관화와 전문화를 위하여 AI시스템을 구축하여 유기적 네트웍을 통하여 집단지성체제를 운영 기조로하는 고도의 전문 경영화를 추구하는 것이다.\n\n집단지성의 지적 공유를 위한 다양한 체널을 개설하고, 또한 본 추모협회의 심벌인 평화를 위한 ‘K-Peace파트너즈’를 구축하는 이러한콘텐츠를 구현하게 될 웹사이트로서 다중 목적의 협회 인터넷사이트 구축을 기획하는 것이다.\n\n○ 연혁\n1998. 8. 24 이후 김문길(고문) 교수 주관 위령제 매년 봉행, 그동안 30여년간 연구\n2010. 8. 24 일본 마이즈루 추도회에 부산시민단체 대표 15명(김희로 회장 인솔) 참배\n2011. 8. 24 제1회 합동위령제(한국해군군악대 참여)\n12. 29 우키시마호폭침한국희생자추모협회 비영리단체 등록\n2015. 8. 14 부산시 ‘해방귀국선 재현행사’ 연계 추모제\n\n2021. 4. 5 우키시마호희생자 추모비 이전(장소 : 국립일제강제동원역사관 추모공원)\n2021. 8. 24 제10회 합동위령제 봉행\n2021. 10. 13 ‘동북아평화&우키시마호희생자추모협회’ 출범(명칭 변경)\n2021. 12. 17 제1회 동북아평화국제학술컨프런스 창립포럼(K-Peace 평화로드맵)\n2022. 1. 4 부산평화도시 조성에 관한 조례 제정 청원\n12. 13 제2회 동북아국제컨프런스(일본 우키시마마루순난자추도모인 대표 초청)\n2023. 4. 3 일본 추모모임 초청 마이즈루 현장답사(협회 9명, 중앙KBSTV 기자3명)\n8. 8 K-Peace부산평화도시 정책토론회(부산일보와 공동주관)\n8. 9부터 부산일보의 우키시마호사건 특별취재 및 연속 보도\n8. 24 제13회 우키시마호희생자 추모식 및 위령제\n9. 19 추모협회 전략워크숍(가덕도희망농원)에서 ‘사자(死者)인권’ 집중 논의\n\n○ K-Peace프로젝트\n우키시마호희생자추모제, K-Peace범국민운동, 한일민간평화교류, 남북평화통일 및 동북아평화운동, 동북아평화지원법 및 조례 제정, 북항의 우키시마호희생자추모평화탑 건립, 한일양국정상의 평화상 수상, UN동북아평화결의안 채택, 부산-쿄토마이즈루 평화결연, 마이즈루 우키시마호역사평화관 건립 및 유네스코 세계기록유산 등재, 수중위령비 등\n\n○주관단체\n동북아평화&우키시마호희생자추모협회(중심단체), 서부산시민협의회, 여성정책연구원, 부산안전실천시민연합, 부산여성연대회의, 한일문화연구소, 동서신인문정책연구원\n\n○참여단체\n부산 90여 시민사회단체\n\n○ 추모협회의‘K-Peace파트너즈 소개’\n본 추모협회는 ‘K-Peace 파트너즈’를 통하여 범시민정신의 K-Peace평화운동과 기업경영의 사회화를 통한 유기적인 범국민운동 실현, 그리고 이것은 AI시스템이 핵심적으로 추구하는 ‘집단지성’체제에서 자원봉사정신과 재능기부,기업의 사회화 및 사회적 기업 등 범국민정신으로 고도의 K-Peace 플랫폼을 완성시켜나가고자 하는 것이다.\n\n■ 블로그 목적 : 인터넷을 통하여 협회를 재조명하고, 또한 관련 정보를 사회화하여 국가발전과 나아가 세계평화 및\n미래 지향의 신문명 발상에 기여하며, 한편 희생자 및 유족소식과 K-Peace파트너즈 코너를 통하여 유기적인 공존에\n\n이바지함을 본 홈페이지 운영의 목적으로 한다.\n\n■ 협회 사업(K-Peace프로젝트)\n우키시마호희생자추모문화재, K-Peace범국민운동, 한일민간평화교류, 마이즈루해저유해조사발굴봉환, 부산추모평화공원(부산UN평화특구), 남북평화통일 및 동북아평화운동, 동북아평화지원법 및 조례 제정, 부산항제1부두 근대역사유적지평화공원 조성, 한일양국정상의 평화상 수상, UN동북아평화결의안 채택, 부산-쿄토마이즈루 평화결연, 마이즈루 우키시마호역사평화관 건립 및 유네스코세계기록유산 등재, 수중위령비 등\n\n■ 불로그 구성 : 인사말, 소개(협회 소개, 주관단체, 참여단체, 조직도, 임원구성), 목적, 연혁, 중요사업(개요), K-Peace파트너즈,\n희생자 및 유족 소식, 자료실, Q&A 등\n\n■ 블로그 관리\n블로그의 전문적 운영과 관리를 위하여 AI시스템센터에서 운영계획을 수립하여 관련 플랫폼을 지원키로 한다.\n\n■ 요망사항 : 개인이 저장하고 있는 협회 관련 사진이나 영상 또는 정보들을 모아 센터로 연락하여 주시기를 요망하\n며, 블로그 관련 많은 의견 제시 바랍니다.\n\n○ 추모협회의 목적\n우키시마호사건으로 희생된 8천여 영혼들을 위령하는 추모사업과 왜곡된 역사를 바로잡아 역사관을 정립하여 유구한 한민족 정신의 뿌리가 될 선진조국에 대한 주체의식 고양 및 K-Peace범국민운동에 의한 동북아평화에 기여함을목적으로 한다.\n○주관단체\n동북아평화&우키시마호희생자추모협회(중심단체), 서부산시민협의회, 여성정책연구원, 부산안전실천시민연합, 부산여성연대회의, 한일문화연구소, 동서신인문정책연구원,\n\n○참여단체\n\n○ 조직도,\n\n○ 인사말\n\n추모협회 블로그 방문을 환영합니다.\n\n본 협회는 우키시마호사건 희생자들의 원혼을 위령하고 그 참담한 역사를 재창조하여 21세기 대한민국의 신문명을 K-Peace 평화운동으로 남북평화통일과 새로운 세계사를 지향하는 동북아평화 나아가 세계평화에 이바지코자 하는 것입니다.\n\n이 나라 근대역사의 심오한 흔적들을 뒤돌아보면서, 특히 점점 흐려져 가는 일제강점기의 식민시대는 결코 덮어둘 수 없는 원천적 질곡(桎梏)의 역사를 이에 올바른 이행기 정의로 확립해야 할 것입니다.\n역사를 잊은 민족에게 미래는 없다고 했습니다. 그리고 대한민국은 세계사적인 인권국입니다. 지난날의 참혹한 역사를 결코 방치할 수없으며, 78년 전 해저에 매몰된 수천 유해들을 조사·발굴하여 고국으로 봉환하고 그 추모평화공원을 조성하여 역사 유적지로 유네스코 세계기록유산으로 등재하여 대한민국의 국민정신과 함께 영원히 함께 하고자 하는 것입니다.\n사자(死者)인권이 방치된 대한민국의 인권유린이 더 이상 외면할 수 없는 시대적 소명이며 막다른 역사의 전환점에 이르렀습니다.\n\nK-Peace 평화운동이 미래 지향의 세계를 리드하는 국민정신을 고양하기 위하여 그 참혹한 아픔을 씻어내고 이 나라 근대역사가 잠재한 대한민국 국민정신의 뿌리를 재조명하여 금세기에 위대한 평화의 꽃을 피우고자 하는 것입니다.\n\n시대적 엄중한 역사의 정의를 AI의 집단지성과 통합지능을 시민정신의 인문학과 함께하는 메타버스의 시스템에 의해 UN의 이행기정의에 따르는 세계시민정신을 지향하여 부산을 평화의 거점도시로 승화시키는데 여러분과 함께 그 일익을 담당코자 하는 것입니다.\n감사합니다.\n추모협회 블로그 방문을 환영합니다.\n우키시마호사건 희생자들의 추모사업을 통하여 이 나라 근대역사를 재창조하는 미래 지향의 K-Peace평화운동을 여러분과 함께 할 수있기를 기원합니다. 감사합니다.\n\n○ 카테고리\n\n인사말단체소개연혁목적주관협력단체참여단체추모사업 : 위령제, 추모문화사업, 추모평화탑, 제1부두 근대역사유적지, 부산추모평화공원,R&D : 조사 및 연구, 정책개발\n\n평화학교 : 전범역사 및 동북아평화역사바로알기, 전범역사탐방교육 및 민간교류동북아평화국제컨프런스 : 전범역사 및 동북아평화역사 국제대회,동북아인문학 연구, 동북아문화 및 경제권 공존과 공동번영 등\n\nK-Peace범국민운동: 유해조사발굴봉환, 유네스코세계기록유산 등재(추모평화공원, 근대역사유적지), 왜곡역사 진상규명, 민간평화교류(한중일), UN동북아평화결의안, 홍보, 블랙쿠로시오(국민영화), 노벨평화상, 한일해저터널,남북평화토론회, 국민정신교육,\n\nQ&A게시판(공지사항)겔러리\n\n동영상"}, {"id": "2023-MEDIA-003", "cat": "MEDIA", "title": "부산마이즈루민간평화교류", "summary": "", "date": "2023-10-17", "source": "", "lang": "KO", "url": "", "fullText": "부산-마이즈루 민간평화교류-1 부산-마이즈루 민간평화교류 2023. 10. 17. 10:38https://blog.naver.com/ukishimamio-memorial/223238833406\n#부산 #마이즈루 #우키시마호 #평화교류\n釜山-MAIZURU 民間平和交流K-Peace 平和運動마이즈루시민들의 人間愛(Humanity)와이국땅에 매장된 유골 현장답사의 自願奉事主義(Volunteerism)\n[일정 2023년 4월3일-4월 5일]"}, {"id": "2023-MEDIA-004", "cat": "MEDIA", "title": "부산일보이승훈기자언론상수상", "summary": "", "date": "2023-10-17", "source": "", "lang": "KO", "url": "", "fullText": "‘우키시마호 마지막 항해’ 한일 취재팀 안종필자유언론상 특별상 수상 게시판 2023. 10. 17. 10:29https://blog.naver.com/ukishimamio-memorial/223238824822\n#우키시마호 #부산일보 #이승훈기자 #마지막 항해 #안종필자유언론상\n이승훈기자님 특별상 수상 축하우키시마호 마지막 항해 한일기획팀 여러분의 노고에 진심으로 감사드립니다. 특히 금년의 폭염을 무릅쓰고 애써주신 여려분들의 노력은 저희 시민운동에 큰 힘이 되고 있습니다. 이승훈 기자님과는 더 큰 의미를 위하여 길을 열어준데 대하여 깊은 감사를 드리며, 특별상 수상을 축하드립니다.\n본 추모협회에서도 이를 계기로 심기일전하여 더욱 정진할 것을 다짐하겠습니다. 페이스북과 블로그를 개설하였으며, 정립된 홈페지를 운영하여 K-Peace프로젝트를 본격 수행할 수 있는 인프라를 구축하는데 모든 노력을 기울이겠습니다.\n‘우키시마호 마지막 항해’ 한일 취재팀 안종필…왼쪽부터 이승훈 기획취재부 기자, 변은샘 기획취재…www.busan.com"}, {"id": "2023-MEDIA-005", "cat": "MEDIA", "title": "우키시마호비극기억재조명교육사설", "summary": "", "date": "2023-10-17", "source": "", "lang": "KO", "url": "", "fullText": "[사설] ‘우키시마호 비극’ 기억·재조명·교육 서둘러야 뉴스 기사 모음 2023. 10. 17. 9:41\nhttps://blog.naver.com/ukishimamio-memorial/223238783060\n#우키시마호 #기억 #이승훈 기자 #부산일보 # 우키시마호 비극\n저희 협회는 '우키시마호 비극'에 관한 모든 것을 조사 발굴하는 일에 있어 조금도 쉼이 없이 달려나가며한국사 교과서에 실릴 수 있도록 최선을 다하겠습니다.\n\n[사설] ‘우키시마호 비극’ 기억·재조명·교육 서둘러야\n한 출판사의 고등학교 한국사 교과서에 실린 일제강점기 국외 이주민 관련…www.busan.com"}, {"id": "2022-MEDIA-006", "cat": "MEDIA", "title": "광복77주년한일국교정상화를위한로드맵제시", "summary": "", "date": "2022-08-18", "source": "", "lang": "KO", "url": "", "fullText": "광복77주년 한일국교 정상화를 위한 로드맵 제시 게시판 2022. 8. 18. 2:59https://blog.naver.com/main4705/222851279825성 명 서\n\n윤석열 대통령의 77주년 광복절 경축사에서‘한일관계’“과거 우리의 자유를 되찾고 지키기 위해서 정치적 지배로부터 벗어나야 하는 대상이었던 일본은 이제, 세계시민의자유를 위협하는 도전에 맞서 함께 힘을 합쳐 나아가야 하는 이웃” “한일 관계가 보편적 가치를 기반으로 양국의 미래와 시대적 사명을 향해 나아갈 때 과거사 문제도 제대로 해결될 수 있다” “양국 정부와 국민이 서로 존중하면서 경제,안보, 사회, 문화에 걸친 폭넓은 협력을 통해 국제사회의 평화와 번영에 함께 기여해야 한다”“앞으로의 시대적 사명은 보편적 가치를 공유한 국가들이 연대하여 자유와 인권에 대한 위협에 함께 대항하고 세계시민의 자유와 평화, 그리고 번영을 이뤄내는 것.”이다.\n\n공허하기 짝이 없는 허탈감양국의 최대 현안인 강제징용 배상 판결문제 등 민감한 내용은 언급하지 않았다. 그러나 기시다 후미오 일본 총리를포함한 일본 정부는 과거사 문제에 관해 1965년 한일 협정으로 모두 해결됐다는 기존 태도에서 변함이 없다.\n일제강제동원시민모임은 “공허하기 짝이 없는 말이다, 인류 보편적 가치인 인권문제도 제대로 해결하지 않는 상태에서 미래와 시대적 사명을 향해 어떻게 나아간다는 것이냐”고 반문하고 있다.\n\n위기의 한국정치‘국정 난맥상’돌파구가 안 보인다\n국민의 제2의 IMF사태를 걱정할 정도로 위기가 팽배하여 있으나, 정치권은 여야를 막론하고 적절한 대응책을 마련하지 못하고 대권논의, 정쟁만 일삼고 있다. 국민에게 희망을 주는 비전의 정치, 새로운 패러다임에 의한 개혁정치로21세기의 변화와 개혁의 시대를 맞는 새로운 한국정치를 간절히 요구하고 있다.\n그러나 정치 격변에 민심도 매우 거칠어지고 유권자는 진영화·팬덤화로 분열! 그 종착지는 어디인가?\n\n한일국교 정상화를 위한 로드맵 제시동북아평화&우키시마호희생자추모협회가 2010년 창립 이후 금년 8. 24(수) 17:30 국립일제강제동원역사관 추모공원의 제12회 위령제를 봉행하면서 ‘K-Peace 범국민운동 평화선언’을 발표한다.\n여기에 대통령이 광복 경축사에서 제시한 ‘자유를 위협하는 도전에 함께 힘을 합쳐야 할 이웃’인 일본과의 국교정상화를 위한 협회가 나아갈 로드맵을 천명하게 된다.\n\n12년간의 진상규명 활동을 역사의 진실을 밝힘으로 전환하고 12년간의 위령제를 바탕으로 마이즈루시민들게 보답의 친선교류⇒유골봉환⇒유족 피해보상 국민모금⇒한국 및 일본기업 사회환원⇒원죄(原罪)에 대한일본총리의 진정한 사죄⇒동북아평화 UN결의안 채택⇒대한민국 대통령과 일본총리의 공동노벨평화상⇒동북아평화 실현(한일국교 정상화)신 냉전시대, 실익 없는 진상규명과 반일갈등본 협회는 10여년간 진상규명에 매달려왔다. 일본 정부의 보상과 일본정부의 역사 왜곡과 은폐에 대하여 더 이상 일본에 기대할 것이 없는 것이다. 한일갈등을 풀기 위해 패러다임의 전환이 필요하다. 일본이 자기 죽일 일을 할 리 없는 것이다.\n소위 철저한 ‘묵비권’에 가로막혀 논리나 상식은 매우 공허한 주장에 불과한 것이었다. 더욱이 이 통치적 정치논리의국제딜레마에 대한 사법적 접근은 한일갈등을 고착화시키는 결과가 될 것이 뻔한 일이다.\n이러한 상황에서 윤석열 대통령의 공허한 77주년 광복 경축사의 ‘일본 이웃’은 우리를 더욱 허탈하게 만들고 있다.\n단 ‘역사를 잊은 민족에게 미래는 없다’는 절박한 현실에서 진상규명이 아닌 역사적 진실을 반드시 밝혀나갈 것이다.\n\n피해보상을 위한 한·일 양국 집단지성의 세계평화에 호소어차피 동북아평화를 위해 선제 진정한 사죄와 피해보상은 기본적인 인권문제다.\n양국의 국민 모금과 기업의 사회환원, 그리고 사회적 기업에 의해 피해자 및 그 유족들이 함께 평화정신으로 공존하는 세계 선진국 위상으로 위대한 한일 양국 구민들의 집단지성이 세계평화에 이바지할 수 있기를 기대한다.\n\n동북아평화를 위한 통과의례 K-Peace범국민평화운동당시 서독 빌리 브란트 수상이 1970년 폴란드 바르사뱌의 추모탑 앞 비에 젖은 콘크리트 바닥에 무릎을 꿇고 진정으로 용서를 구하여 유대인뿐 아니라 전세계인들을 감동시키고 1971년 노벨평화상을 수상하였으며, 독일 통일의 길을 연 위대한 인물로 기억되고 있다.\n전세계 언론은 ‘무릎을 꿇은 것은 한 사람이지만, 일어선 것은 독일 전체였다’라며 브란트의 용기를 높이 평가했다.\n\n우리의 K-Peace 범국민평화운동은 궁극적으로 대한민국의 대통령과 일본의 총리가 함께 동북아평화의 사자가 되어 노벨평화상을 수상하고 한일국교정상화와 동북아평화의 그날까지 이 평화운동은 계속해 나갈 것을 천명한다.\n\n2022. 8. 18\n동북아평화&우키시마호희생자추모협회부산광역시 강서구 공항앞길 209 남광101호Tel 051) 971-9605 Fax 971-2103 E-mail : main@wbnpo.org"}, {"id": "2023-MEDIA-007", "cat": "MEDIA", "title": "신한일국교정상화의이행기정의", "summary": "", "date": "2023-03-02", "source": "", "lang": "KO", "url": "", "fullText": "신한일국교정상화의 이행기 정의 게시판 2023. 3. 2. 10:55https://blog.naver.com/main4705/223032215027성 명 서\n\n104주년 3.1절‘이행기 정의’의 대한민국 독립정신을 K-Peace범국민운동으로!\n\n다양하고 가변적 사회구조에서 정의의 개념은 21C ‘이행기 정의’를 낳고 있다.\n윤석열 대통령은 “3.1운동 이후 한 세기가 지난 지금 일본은 과거의 군국주의 침략에서 우리와 보편적 가치를 공유하고 안보와 경제, 글로벌 어젠다에서 협력하는 파트너로 변했다”“지금 일본은 과거의 군국주의 침략자에서 우리와 보편적 가치를 공유하고 안보와 경제, 그리고 글로벌 어젠다에서 협력하는 파트너로 변했다.”고 했다.\n\n역사를 결코 잊어서는 안되며, 그리고 역사가 결코 편향성을 가져서도 안된다. 전범역사는반드시 청산되어야 하면서 또한 지난 역사에 발목이 잡혀서도 안되고, 흑역사에도 새로운 생명을 불어넣는 진취적 기운을 가져야 한다.\n“변화하는 세계사의 흐름을 제대로 읽지 못하고, 미래를 준비하지 못한다면 과거의 불행이반복될 것이 자명하다.”고 설파했다.\n여기에는 결과에 대하여 누구도 자유로울 수 없는 그 원인을 바탕으로, 그리고 준비하지 않으면 미래는 없다는 미래 지향적 역사관이 요구되고 있는 것이다.\n\n3.1운동의 정신은 ‘조국의 자유와 독립’으로 결코 광복으로 끝나는 것이 아닌 미래 조국의 발\n전을 담고 있으며, 그것은 선진 조국의 무궁한 평화를 염원하고 있는 것이다.\n당시 일제의 침략전쟁에 조국의 독립운동을 일으켰으며, 지금은 세계를 리드할 대한민국은미래를 위한 평화운동을 지향하려는 것이다.\n\n본 협회는 오는 3월말 일본 마이즈루시민과 평화교류의 협약을 위해 마이즈루시민이 초청하여 방일을 하게 된다. 그리고 안타까운 유족들의 78년 전 크나 큰 슬픈 멍에가 되고 있는 마이즈루 연안 산지에 집단 매장된 유골과 차디찬 해저 검은 뻘 속에 그 영혼마저 수장된 수많은 유골들을 조사·발굴하기 위하여 집단매장지를 현장 답사하고 일본의 ‘우키시마호순난자추모모임’과 민간평화교류의 협약을 체결할 예정이다.\n\n일제강점기 식민시대 우리 조상들의 목숨 건 위기의 조국을 위한 독립운동을 되새기면서104주년 3. 1절 우리는 ‘이행기 정의’의 K-Peace 평화운동을 수행하며 대통령의 “미래를준비하지 못한다면 과거의 불행이 반복될 것이 자명하다.” 는 역사적 이행기의 정의에 주목하는 것이다.\n진상규명이나 전범역사 청산, 사회적 정의, 인권과 민족적 자존심 등 어느 하나도 간과할 수없으며 또한 미래 평화를 위한 우리의 지향도 저버릴 수 없는 절대적 가치를 갖는다.\n다만 이 모두를 하나로 묶을 수는 없으며, 따라서 그 하나를 통하여 단언하는 것 또한 또 다\n른 일탈을 스스로 조장하게 되는 것이 된다.\n\n지금의 한일관계는 비정상으로 반드시 한일국교정상화에 의해 한일양국의 미래를 지향하는새로운 역사를 준비해야 한다. 본 협회는 그 일단인 한일민간평화교류를 통해 유족들이 요구하는 우키시마호사건으로 희생되고 매장되어 있는 유골들을 조사·발굴하여 봉환하고 이 추모사업을 K-Peace범국민운동으로 승화시키며 나아가 미래 대한민국을 위한 이 평화운동을 항일독립운동 선열 앞에 바칠 것을 천명한다.\n\n2023. 3. 2\n\n동북아평화&우키시마호희생자추모협회Tel 051)971-9605 Fax 971-2107 E-mail : main@wbnpo.org"}, {"id": "2026-MEDIA-008", "cat": "MEDIA", "title": "우키시마호희생자사자인권회복특별법제정촉구", "summary": "", "date": "2026-06-10", "source": "", "lang": "KO", "url": "", "fullText": "우키시마호희생자 사자인권회복 특별법제정 게시판 2026. 6. 10. 17:59https://blog.naver.com/main4705/224311970905성 명 서\n\n우키시마호희생자 사자인권회복을 위한 특별법 제정을 촉구한다.\n\n이재명 정부가 출범 1년을 맞아 국정 성과와 향후 개혁 과제를 담아 펴낸 ‘국민이 만든 대전환의 길’에 따르면, 정부는 123대 국정 과제중 하나인 ‘모두의 존엄과 권리가 보장되는 인권 선진국’ 실현을 위해 본격적으로 차별금지법 입법에 나서기로 했다.\n\n이와 함께 과거사 문제의 완전한 해결을 위해 노근리 사건 희생자 명예 회복 지원 및 우키시마호 명부 확인도 추진한다. 정부는 “노근리 평화공원의 운영과 각종 위령 사업, 피해자 트라우마 치유 활동 등이 이루어질 수 있도록 노력하겠다”며 “앞으로도 전남 지역 트라우마 치유 활동, 노근리 사건 희생자 명예 회복 지원, 간토 위원회 출범, 우키시마호 명부 확인 등을 통해 과거사 문제를 해결하고 국민 통합 사회를 구축하기 위한 기반을 마련해 나가겠다”고 했다.\n\n그리고 정부가 평등법, 곧 차별금지법 입법 논의를 본격화하고, 해외 차별금지 법제의 시행 사례와 영향 실태 조사를 추진하겠다고 밝힌 것은 단순한 법률정책의 변화가 아니다. 그것은 우리 사회가 더 이상 차별과 혐오를 개인의 감정이나 사회적 관행으로 방치하지 않고, 인간 존엄의 제도적 기준으로 다루겠다는 선언이다.\n\n전 정권인 윤석열대통령의 2023년 3.1기념사와 미래지향의 3.16한일정상회담, 5.7한일양국셔틀외교, 5.19 G7히로시마정상회의의 ‘한미일’ 공조 등 대한만국의 능동적인 미래지향의 새로운 한일역사시대는 현 정권으로 이어져2026년 1월 13일 한일 정상회담에서 양국은 1942년 일본 야마구치현 우베시 조세이탄광 수몰 사고 희생자 유해의 신원 확인을 위한 DNA 감정 추진에 합의했다. 당시 발표에 따르면, 양국은 유해의 신원 확인을 위한 DNA 감정을 추진하고 구체적 사항은 당국 간 실무 협의를 통해 진행하기로 했다.\n이어 지난 5월 18일, 안동에서 한일 양국 정상은 조세이탄광에서 2025년 8월 및 2026년 2월 발굴된 유해에 대해 DNA 감정에 착수할 계획이라고 공식 발표했다. 외교부 발표는 일본 측과 지속 협력하여 감정과 신원 확인이 신속히 이루어질 수 있도록 하겠다는 내용을 담고 있다.\n\n이것은 작지만 매우 중대한 전환이다. 국가가 강제동원 희생자의 유해 신원 확인에 직접 나서고, 한일 양국이 인도주의적 차원에서 협력하기 시작했다는 점에서, 조세이탄광 DNA 감정은 우키시마호 사자인권 회복의 강력한 선례가 된다.\n\n현 정부가 추진하려는 평등법의 핵심은 살아 있는 사람의 권리만이 아니다. 그것은 인간을 인간답게 대우해야 한다는 문명적 원칙이다. 이 원칙이 참으로 완성되려면, 우리는 아직 돌아오지 못한 사람들, 이름을 잃고 바다와 갱도와 먼 땅에 남겨진 사자(死者)의 존엄까지 함께 물어야 한다.\n차별은 살아 있는 사람에게만 발생하지 않는다. 차별은 어떤 죽음은 국가가 기억하고, 어떤 죽음은 기록조차 제대로 확인하지 않는 역사적 비대칭 속에서도 발생한다. 그러므로 차별 방지 법제화의 시대는 반드시 사자인권 회복 법제화의 시대로 확장되어야 한다.\n\n우키시마호 사건은 해방 직후 고국으로 돌아가고자 했던 조선인 귀환자들이 일본 마이즈루 앞바다에서 희생된 동북아 현대사의 중대한 비극이다. 이 사건은 단순한 해난사고나 과거의 역사적 사건에 그치지 않고, 아직도 제대로 규명되지 못한 진실, 돌아오지 못한 유해, 온전히 회복되지 못한 희생자의 명예와 존엄, 그리고 유족과 시민사회의 오랜 슬픔을 남기고 있다.\n\n본 추모협회의 뿌리는 2006년부터 김문길 고문을 비롯한 관계자들이 추진해 온 우키시마호 사건 한국희생자 위령·추모사업에 있다.\n이후 부산 시민사회단체 대표들이 뜻을 모아 2010년 7월 10일 ‘우끼시마호폭침한국희생자시민추모단’을 구성하고, 같은 해 8월 24일 고 김희로 회장의 인솔 하에 일본 마이즈루 추도회에 참석함으로써 한일 시민 간 추모와 평화교류의 길을 열었다.\n이 추모단은 마이즈루 현지 추도회의 뜻을 부산에서 계승·발전시키고, 왜곡되거나 미완으로 남은 역사적 진실의 규명을 위하여 2010년 12월 29일 ‘우키시마호폭침한국희생자추모협회’로 등록하였으며, 2011년 8월 24일 제1회 부산 위령제를 시작으로 매년 위령제와 추모행사를 봉행하면서 희생자의 명예 회복, 진상규명, 유족 위로, 한일민간평화교류를 위한 활동을 이어왔다.\n\n2021년에는 명칭을 ‘동북아평화&우키시마호희생자추모협회’로 개칭하고, 우키시마호 사건 추모사업을 넘어 동북아 평화와 한일 과거사 화해, 사자인권 회복, 유해 조사·발굴·봉환, 국제 시민평화운동으로 확장하기 위한 장기 로드맵을 수립하였다. 특히 일본 마이즈루 시민단체와의 교류, 국제컨퍼런스 개최, 현장답사, 유골봉환 논의 등을 통하여 한일민간평화교류의 실질적 기반을 다져 왔다.\n\n오늘날 한일 과거사 문제는 단순한 외교 현안을 넘어 인도주의, 역사 정의, 유해 봉환, 기록 보존, 평화교육, 시민화해의 과제로 새롭게정립되고 있다. 우키시마호 희생자의 유해 조사·발굴·신원확인·봉환 및 봉안은 사자의 존엄을 회복하고, 유족의 고통에 응답하며, 대한민국이 인권과 평화의 가치를 실현하는 중요한 공익적 과제다.\n이에 본 추모협회는 금년 제16회 위령제를 범시민 범종교 합동위령추모문화제를 기치로 「우키시마호 희생자 위령과 추모, 사자인권회복, 과거사 진상규명, 한일민간평화교류, 동북아평화 증진, K-Peace 평화운동의 국민적·국제적 확산」을 위하여 법인으로서의 법적기반을 갖추고자 한다.\n\n또한 본 추모협회는 국가와 지방자치단체, 국내외 시민사회, 학계, 종교계, 문화예술계, 국제기구 및 관련 기관과 협력하여 우키시마호희생자의 존엄 회복과 동북아 평화의 새로운 역사를 창조하는데 기여할 것을 다짐하며 우키시마호희생자 사자인권회복이 정부의 ‘국민이 만든 대전환의 길’에 따라 ‘모두의 존엄과 권리가 보장되는 인권 선진국’ 실현을 위한 차별금지법 즉 헌법정신의 평등법으로 조속히완성되는 AI시대의 대전환 AX의 메타인문학에 의해 행정과 법제의 지체를 극복하는 진정한 대한민국의 인권 선진국 실현을 강력히 촉구한다.\n\n.\n2026. 6. 10\n동북아평화&우키시마호희생자추모협회부산광역시 강서구 공항앞길 209 Tel 051-972-2103"}];
 let currentDoc = null;
 
