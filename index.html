@@ -172,6 +172,24 @@
   .crumb { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
   .crumb a { color: var(--navy); font-weight: 700; text-decoration: none; }
   @media (prefers-reduced-motion: reduce) { body.paged section.cur, body.on-home .home-only { animation: none; } }
+
+  /* ===== 페이지별 테마 배너 (사진 없이도 동작하는 특수 효과) ===== */
+  .page-banner { position: relative; min-height: 170px; border-radius: 12px; overflow: hidden; margin: 0 0 26px; display: flex; align-items: flex-end; box-shadow: 0 6px 20px rgba(15,35,66,.18); }
+  .page-banner canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .page-banner::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(5,13,26,.62), rgba(5,13,26,.12) 72%); pointer-events: none; }
+  .page-banner .pb-bg { position: absolute; inset: 0; z-index: 0; }
+  .page-banner .pb-bg .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 2.2s ease; filter: grayscale(.6) brightness(.8); }
+  .page-banner .pb-bg .slide.on { opacity: .26; }
+  .page-banner .sec-head { position: relative; z-index: 3; border-bottom: none; margin: 0; padding: 0 28px 22px; width: 100%; }
+  .page-banner .sec-head h2 { color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+  .page-banner .sec-head small { color: var(--gold-bright); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .t-about { background: linear-gradient(120deg, #0f2342, #1b3f73); }
+  .t-history { background: linear-gradient(120deg, #2a1d12, #4a3320 58%, #1b2a44); }
+  .t-memorial { background: linear-gradient(160deg, #07101f, #1a2a4a 70%, #2a2036); }
+  .t-conference { background: linear-gradient(120deg, #0b2447, #13498a); }
+  .t-archive { background: linear-gradient(120deg, #06202b, #0f3b52); }
+  .t-gallery { background: linear-gradient(120deg, #1a1230, #3a2250); }
+  @media (max-width: 640px) { .page-banner { min-height: 140px; } .page-banner .sec-head { padding: 0 18px 16px; } }
 </style>
 </head>
 <body>
@@ -258,48 +276,11 @@
 
 <section id="about">
   <div class="sec-head"><small>01. ABOUT ASSOCIATION</small><h2 data-i18n="sec1_title">협회소개 및 설립 목적</h2></div>
-  <p class="sec-desc" data-i18n="sec1_desc">&ldquo;미래세대 공존을 위한 한일국교 정상화 및 동북아평화를 위하여&rdquo; &mdash; 동북아평화 K-Peace 범국민운동과 부산평화도시 범시민운동의 취지 아래, 김영주 회장과 김문길 고문을 비롯한 국내외 학자&middot;유족&middot;7대 주관단체 및 부산 90여 시민사회단체가 연대하여 진상규명, 유해봉환, 사자인권 확립 및 국립일제강제동원역사관 연계 인권&middot;평화 교육을 추진하고 있습니다.</p>
+  <p class="sec-desc" data-i18n="sec1_desc">김영주 회장과 김문길 고문을 비롯한 국내외 학자, 유족, 7대 주관단체 및 부산 90여 시민사회단체가 연대하여 우키시마호 진상규명과 사자인권 확립을 이끌고 있습니다.</p>
   <div class="grid-3">
     <div class="card"><span class="tag">MISSION 01</span><h3 data-i18n="m1_t">진상규명 및 사자인권 특별법</h3><p data-i18n="m1_d">승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.</p></div>
     <div class="card"><span class="tag">MISSION 02</span><h3 data-i18n="m2_t">마이즈루 유해 발굴 및 조국 봉환</h3><p data-i18n="m2_d">일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.</p></div>
     <div class="card"><span class="tag">MISSION 03</span><h3 data-i18n="m3_t">K-Peace 파트너즈 및 AI 기록보존</h3><p data-i18n="m3_d">마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.</p></div>
-  </div>
-
-  <div class="card" id="officeMapCard" style="margin-top:20px;">
-    <span class="tag">LOCATION &amp; MAP · 오시는 길</span>
-    <h3>동북아평화 &amp; 우키시마호희생자추모협회 · K-Peace 범국민운동 / 부산평화도시 범시민운동</h3>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:18px; align-items:center; margin-top:10px;">
-      <div style="font-size:0.93rem; color:#334155; line-height:1.8;">
-        <p><strong>주소:</strong> (우) 46714 부산광역시 강서구 공항앞길 209 남광 101호</p>
-        <p><strong>전화 / 팩스:</strong> Tel. 051) 971-9605 &nbsp;|&nbsp; Fax. 051) 971-2107</p>
-        <p><strong>이메일:</strong> main@wbnpo.org</p>
-        <p><strong>경전철:</strong> 경전철(사상&ndash;김해) 공항역 인근</p>
-        <p><strong>노선버스:</strong> 공항 1009, 강서 13</p>
-        <p><strong>주변 길잡이:</strong> 서부산유통단지역 &middot; 기업은행 &middot; 현대서비스센터 인근</p>
-      </div>
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;">
-        <svg viewBox="0 0 420 220" width="100%" height="auto" role="img" aria-label="동북아평화 및 우키시마호희생자추모협회 약도">
-          <rect x="0" y="0" width="420" height="220" fill="#f8fafc" rx="6"/>
-          <path d="M25 112 H395" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
-          <path d="M25 112 H395" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6"/>
-          <path d="M285 25 V195" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
-          <path d="M285 25 V195" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6"/>
-          <path d="M185 112 V175" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round"/>
-          <rect x="42" y="24" width="175" height="44" rx="5" fill="#d95b26"/>
-          <text x="129" y="42" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">동북아평화 &amp;</text>
-          <text x="129" y="57" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">우키시마호희생자추모협회</text>
-          <line x1="129" y1="68" x2="129" y2="104" stroke="#d95b26" stroke-width="2.5"/>
-          <rect x="135" y="76" width="84" height="20" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
-          <text x="177" y="90" fill="#1e293b" font-size="9.5" font-weight="bold" text-anchor="middle">현대서비스센터</text>
-          <rect x="218" y="130" width="54" height="20" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
-          <text x="245" y="144" fill="#1e293b" font-size="9.5" font-weight="bold" text-anchor="middle">기업은행</text>
-          <rect x="302" y="128" width="96" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
-          <text x="350" y="143" fill="#0369a1" font-size="9.5" font-weight="bold" text-anchor="middle">서부산유통단지역</text>
-          <rect x="155" y="166" width="60" height="22" rx="4" fill="#0f2342"/>
-          <text x="185" y="181" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">공항역</text>
-        </svg>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -396,9 +377,8 @@
 </div>
 
 <footer>
-  <div><strong>동북아평화 &amp; 우키시마호희생자추모협회</strong> &middot; K-Peace 범국민운동 / 부산평화도시 범시민운동</div>
-  <div>(우)46714 부산광역시 강서구 공항앞길 209 남광 101호 &middot; Tel. 051) 971-9605 &middot; Fax. 051) 971-2107 &middot; E-mail: main@wbnpo.org</div>
-  <div>교통 안내: 경전철(사상&ndash;김해) 공항역 인근 &middot; 노선버스 공항 1009, 강서 13 | K-PEACE Archive System V3.7</div>
+  <div>5대 핵심 사이트맵: 01. 협회소개 · 02. 우키시마호 역사 · 03. 추모사업 · 04. 국제컨퍼런스 · 05. 언론보도 자료실</div>
+  <div>부산광역시 강서구 대저 일원 · 강서AI시스템센터 디지털 아카이브 구축단 | K-PEACE Archive System V3.7</div>
   <div>&copy; 2026 동북아평화&amp;우키시마호희생자추모협회 (K-PEACE). All Rights Reserved.</div>
 </footer>
 
@@ -413,7 +393,7 @@ const I18N = {
     hero_btn1: "디지털 아카이브 자료실 열람", hero_btn2: "우키시마호 사건 연표 보기",
     stat_1: "교토부 마이즈루만 침몰 비극", stat_2: "부산·마이즈루 한일 합동 추모 여정", stat_3_val: "제5회 개최", stat_3: "동북아평화국제컨퍼런스", stat_4: "실시간 AI 표준 아카이브 DB",
     sec1_title: "협회소개 및 설립 목적",
-    sec1_desc: "&ldquo;미래세대 공존을 위한 한일국교 정상화 및 동북아평화를 위하여&rdquo; &mdash; 동북아평화 K-Peace 범국민운동과 부산평화도시 범시민운동의 취지 아래, 김영주 회장과 김문길 고문을 비롯한 국내외 학자&middot;유족&middot;7대 주관단체 및 부산 90여 시민사회단체가 연대하여 진상규명, 유해봉환, 사자인권 확립 및 국립일제강제동원역사관 연계 인권&middot;평화 교육을 추진하고 있습니다.",
+    sec1_desc: "김영주 회장과 김문길 고문을 비롯한 국내외 학자, 유족, 7대 주관단체 및 부산 90여 시민사회단체가 연대하여 우키시마호 진상규명과 사자인권 확립을 이끌고 있습니다.",
     m1_t: "진상규명 및 사자인권 특별법", m1_d: "승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.",
     m2_t: "마이즈루 유해 발굴 및 조국 봉환", m2_d: "일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.",
     m3_t: "K-Peace 파트너즈 및 AI 기록보존", m3_d: "마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.",
@@ -674,6 +654,118 @@ renderGallery();
   window.addEventListener('hashchange', route);
   document.querySelector('.brand').addEventListener('click', () => { if (location.hash === '#home' || !location.hash) route(); else location.hash = '#home'; });
   route();
+})();
+
+/* ===== 페이지별 테마 효과 (사진 없이 코드만으로 그림. 사진이 있으면 배경에 은은히 겹침) ===== */
+(function () {
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // 테마별 입자 만들기 / 그리기
+  const THEMES = {
+    about: { cls: 't-about', photo: null,
+      init: (w, h) => Array.from({ length: Math.round(w / 28) }, () => ({ x: rnd(0, w), y: rnd(0, h), vx: rnd(-.18, .18), vy: rnd(-.12, .12), g: Math.random() < .18 })),
+      draw(c, w, h, t, P) {
+        P.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; });
+        for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+          const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+          if (d < 130) { c.strokeStyle = `rgba(251,191,36,${(1 - d / 130) * .45})`; c.lineWidth = 1; c.beginPath(); c.moveTo(P[i].x, P[i].y); c.lineTo(P[j].x, P[j].y); c.stroke(); }
+        }
+        P.forEach(p => { c.fillStyle = p.g ? 'rgba(251,191,36,.95)' : 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(p.x, p.y, p.g ? 3 : 1.8, 0, 7); c.fill(); });
+      } },
+    history: { cls: 't-history', photo: 'maizuru_',
+      init: (w, h) => Array.from({ length: 40 }, () => ({ x: rnd(0, w), y: rnd(0, h), v: rnd(.1, .35), r: rnd(.6, 1.8) })),
+      draw(c, w, h, t, P) {
+        P.forEach(p => { p.y -= p.v * .4; p.x += Math.sin(t + p.y * .02) * .15; if (p.y < -5) { p.y = h + 5; p.x = rnd(0, w); } c.fillStyle = 'rgba(255,230,180,.35)'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); });
+        const y = h * .62, off = (t * 22) % 48;
+        c.strokeStyle = 'rgba(251,191,36,.5)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
+        for (let x = -off, k = 0; x < w; x += 48, k++) { const major = k % 5 === 0; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - (major ? 22 : 11)); c.strokeStyle = major ? 'rgba(251,191,36,.8)' : 'rgba(255,230,180,.4)'; c.stroke(); if (major) { c.fillStyle = 'rgba(251,191,36,.9)'; c.beginPath(); c.arc(x, y, 3.2, 0, 7); c.fill(); } }
+      } },
+    memorial: { cls: 't-memorial', photo: 'memorial_',
+      init: (w, h) => Array.from({ length: 26 }, () => ({ x: rnd(0, w), y: rnd(0, h), r: rnd(6, 16), v: rnd(.12, .4), ph: rnd(0, 6) })),
+      draw(c, w, h, t, P) {
+        P.forEach(p => {
+          p.y -= p.v; if (p.y < -30) { p.y = h + 30; p.x = rnd(0, w); }
+          const x = p.x + Math.sin(t * .8 + p.ph) * 14, a = .35 + .25 * Math.sin(t * 1.6 + p.ph);
+          const g = c.createRadialGradient(x, p.y, 0, x, p.y, p.r * 3);
+          g.addColorStop(0, `rgba(255,214,130,${a})`); g.addColorStop(.35, `rgba(255,170,70,${a * .45})`); g.addColorStop(1, 'rgba(255,170,70,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(x, p.y, p.r * 3, 0, 7); c.fill();
+        });
+      } },
+    conference: { cls: 't-conference', photo: 'conf_',
+      init: () => null,
+      draw(c, w, h, t) {
+        c.fillStyle = 'rgba(160,200,255,.13)';
+        for (let x = 14; x < w; x += 28) for (let y = 14; y < h; y += 28) c.fillRect(x, y, 1.5, 1.5);
+        const A = { x: w * .6, y: h * .66 }, B = { x: w * .9, y: h * .66 }, C = { x: (A.x + B.x) / 2, y: h * .06 };
+        c.setLineDash([6, 6]); c.lineDashOffset = -t * 18; c.strokeStyle = 'rgba(251,191,36,.55)'; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(A.x, A.y); c.quadraticCurveTo(C.x, C.y, B.x, B.y); c.stroke(); c.setLineDash([]);
+        const pt = u => ({ x: (1 - u) * (1 - u) * A.x + 2 * (1 - u) * u * C.x + u * u * B.x, y: (1 - u) * (1 - u) * A.y + 2 * (1 - u) * u * C.y + u * u * B.y });
+        [((t * .22) % 1), 1 - ((t * .22 + .5) % 1)].forEach(u => { const p = pt(u), g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, 14); g.addColorStop(0, 'rgba(255,240,180,.95)'); g.addColorStop(1, 'rgba(251,191,36,0)'); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, 14, 0, 7); c.fill(); });
+        [[A, '釜山 Busan'], [B, '舞鶴 Maizuru']].forEach(([P, name]) => {
+          const r = 5 + 4 * ((t * .6) % 1); c.strokeStyle = `rgba(251,191,36,${1 - (r - 5) / 4})`; c.lineWidth = 1.2; c.beginPath(); c.arc(P.x, P.y, r + 3, 0, 7); c.stroke();
+          c.fillStyle = '#fbbf24'; c.beginPath(); c.arc(P.x, P.y, 4.5, 0, 7); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.8)'; c.font = '12px sans-serif'; c.textAlign = 'center'; c.fillText(name, P.x, P.y + 22);
+        });
+      } },
+    archive: { cls: 't-archive', photo: null,
+      init: (w, h) => Array.from({ length: Math.round(w / 60) }, () => ({ x: rnd(0, w), y: rnd(0, h), v: rnd(.15, .5) })),
+      draw(c, w, h, t, P) {
+        c.strokeStyle = 'rgba(120,190,255,.08)'; c.lineWidth = 1; c.beginPath();
+        for (let x = 0; x < w; x += 36) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = 0; y < h; y += 36) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke();
+        P.forEach(p => { p.y += p.v; if (p.y > h + 20) { p.y = -20; p.x = rnd(0, w); } c.strokeStyle = 'rgba(180,225,255,.28)'; c.strokeRect(p.x, p.y, 10, 13); c.beginPath(); c.moveTo(p.x + 2, p.y + 5); c.lineTo(p.x + 8, p.y + 5); c.moveTo(p.x + 2, p.y + 8); c.lineTo(p.x + 8, p.y + 8); c.stroke(); });
+        const sx = (t * 90) % (w + 160) - 80, g = c.createLinearGradient(sx - 70, 0, sx, 0);
+        g.addColorStop(0, 'rgba(251,191,36,0)'); g.addColorStop(1, 'rgba(251,191,36,.28)'); c.fillStyle = g; c.fillRect(sx - 70, 0, 70, h);
+        c.fillStyle = 'rgba(251,191,36,.8)'; c.fillRect(sx, 0, 1.5, h);
+      } },
+    gallery: { cls: 't-gallery', photo: '',
+      init: (w, h) => Array.from({ length: 16 }, () => ({ x: rnd(0, w), y: rnd(20, h - 20), r: rnd(14, 46), v: rnd(.1, .35), gold: Math.random() < .55, a: rnd(.06, .16) })),
+      draw(c, w, h, t, P) {
+        P.forEach(p => { p.x += p.v; if (p.x - p.r > w) { p.x = -p.r; p.y = rnd(20, h - 20); } const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); const col = p.gold ? '255,210,110' : '200,190,255'; g.addColorStop(0, `rgba(${col},${p.a * 1.6})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); });
+        c.fillStyle = 'rgba(0,0,0,.38)'; c.fillRect(0, 0, w, 16); c.fillRect(0, h - 16, w, 16);
+        const off = (t * 26) % 24; c.fillStyle = 'rgba(255,255,255,.28)';
+        for (let x = -off; x < w; x += 24) { c.fillRect(x, 5, 9, 6); c.fillRect(x, h - 11, 9, 6); }
+      } }
+  };
+
+  const banners = [];
+  Object.keys(THEMES).forEach(id => {
+    const sec = document.getElementById(id); if (!sec) return;
+    const th = THEMES[id], head = sec.querySelector('.sec-head'); if (!head) return;
+    const ban = document.createElement('div'); ban.className = 'page-banner ' + th.cls;
+    ban.innerHTML = '<div class="pb-bg"></div><canvas aria-hidden="true"></canvas>';
+    ban.appendChild(head);                                   // 제목(sec-head)을 배너 안으로 옮김 → 번역(data-i18n)은 그대로 작동
+    const crumb = sec.querySelector('.crumb');
+    if (crumb) crumb.after(ban); else sec.prepend(ban);
+    const cv = ban.querySelector('canvas');
+    banners.push({ id, sec, th, ban, cv, ctx: cv.getContext('2d'), w: 0, h: 0, P: null });
+
+    // 사진이 있으면 배경에 은은하게 (파일명 접두어: maizuru_ / memorial_ / conf_ ; 사진첩은 전체)
+    if (th.photo !== null && typeof GALLERY_ITEMS !== 'undefined') {
+      const pics = GALLERY_ITEMS.map(g => g.src).filter(s => th.photo === '' || s.split('/').pop().toLowerCase().startsWith(th.photo)).sort(() => Math.random() - .5).slice(0, 6);
+      const ok = []; let left = pics.length; const box = ban.querySelector('.pb-bg');
+      const go = () => { if (!ok.length) return; const sl = ok.map(s => { const d = document.createElement('div'); d.className = 'slide'; d.style.backgroundImage = `url("${s}")`; box.appendChild(d); return d; }); let i = 0; sl[0].classList.add('on'); if (sl.length > 1 && !reduce) setInterval(() => { sl[i].classList.remove('on'); i = (i + 1) % sl.length; sl[i].classList.add('on'); }, 7000); };
+      if (!left) return;
+      pics.forEach(s => { const im = new Image(); im.onload = () => { ok.push(s); if (!--left) go(); }; im.onerror = () => { if (!--left) go(); }; im.src = s; });
+    }
+  });
+
+  function fit(b) {
+    const w = b.ban.clientWidth, h = b.ban.clientHeight; if (!w || !h) return false;
+    if (w !== b.w || h !== b.h) {
+      const d = Math.min(2, window.devicePixelRatio || 1);
+      b.cv.width = w * d; b.cv.height = h * d; b.ctx.setTransform(d, 0, 0, d, 0, 0); b.w = w; b.h = h; b.P = b.th.init(w, h);
+    }
+    return true;
+  }
+  const t0 = performance.now();
+  function frame(now) {
+    const b = banners.find(x => x.sec.classList.contains('cur'));
+    if (b && !document.hidden && fit(b)) { b.ctx.clearRect(0, 0, b.w, b.h); b.th.draw(b.ctx, b.w, b.h, (now - t0) / 1000, b.P); }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  if (reduce) { window.addEventListener('hashchange', () => setTimeout(() => frame(t0 + 3000), 60)); setTimeout(() => frame(t0 + 3000), 120); }
+  else requestAnimationFrame(frame);
 })();
 </script>
 </body>
