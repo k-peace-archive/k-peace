@@ -190,6 +190,14 @@
   .t-archive { background: linear-gradient(120deg, #06202b, #0f3b52); }
   .t-gallery { background: linear-gradient(120deg, #1a1230, #3a2250); }
   @media (max-width: 640px) { .page-banner { min-height: 140px; } .page-banner .sec-head { padding: 0 18px 16px; } }
+  .gal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .gal-tab { background: #fff; border: 1px solid #cbd5e1; color: var(--navy); border-radius: 20px; padding: 7px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: .15s; }
+  .gal-tab:hover { border-color: var(--navy); background: #f1f5f9; }
+  .gal-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .gal-tab .cnt { font-size: 0.78rem; opacity: .82; margin-left: 4px; }
+  .gal-more-wrap { text-align: center; margin-top: 20px; }
+  .gal-more-btn { background: #fff; border: 1px solid var(--navy); color: var(--navy); border-radius: 8px; padding: 10px 24px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+  .gal-more-btn:hover { background: var(--navy); color: #fff; }
 </style>
 </head>
 <body>
@@ -276,11 +284,48 @@
 
 <section id="about">
   <div class="sec-head"><small>01. ABOUT ASSOCIATION</small><h2 data-i18n="sec1_title">협회소개 및 설립 목적</h2></div>
-  <p class="sec-desc" data-i18n="sec1_desc">김영주 회장과 김문길 고문을 비롯한 국내외 학자, 유족, 7대 주관단체 및 부산 90여 시민사회단체가 연대하여 우키시마호 진상규명과 사자인권 확립을 이끌고 있습니다.</p>
+  <p class="sec-desc" data-i18n="sec1_desc">&ldquo;미래세대 공존을 위한 한일국교 정상화 및 동북아평화를 위하여&rdquo; &mdash; 동북아평화 K-Peace 범국민운동과 부산평화도시 범시민운동의 취지 아래, 김영주 회장과 김문길 고문을 비롯한 국내외 학자&middot;유족&middot;7대 주관단체 및 부산 90여 시민사회단체가 연대하여 진상규명, 유해봉환, 사자인권 확립 및 국립일제강제동원역사관 연계 인권&middot;평화 교육을 추진하고 있습니다.</p>
   <div class="grid-3">
     <div class="card"><span class="tag">MISSION 01</span><h3 data-i18n="m1_t">진상규명 및 사자인권 특별법</h3><p data-i18n="m1_d">승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.</p></div>
     <div class="card"><span class="tag">MISSION 02</span><h3 data-i18n="m2_t">마이즈루 유해 발굴 및 조국 봉환</h3><p data-i18n="m2_d">일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.</p></div>
     <div class="card"><span class="tag">MISSION 03</span><h3 data-i18n="m3_t">K-Peace 파트너즈 및 AI 기록보존</h3><p data-i18n="m3_d">마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.</p></div>
+  </div>
+
+  <div class="card" id="officeMapCard" style="margin-top:20px;">
+    <span class="tag">LOCATION &amp; MAP · 오시는 길</span>
+    <h3>동북아평화 &amp; 우키시마호희생자추모협회 · K-Peace 범국민운동 / 부산평화도시 범시민운동</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:18px; align-items:center; margin-top:10px;">
+      <div style="font-size:0.93rem; color:#334155; line-height:1.8;">
+        <p><strong>주소:</strong> (우) 46714 부산광역시 강서구 공항앞길 209 남광 101호</p>
+        <p><strong>전화 / 팩스:</strong> Tel. 051) 971-9605 &nbsp;|&nbsp; Fax. 051) 971-2107</p>
+        <p><strong>이메일:</strong> main@wbnpo.org</p>
+        <p><strong>경전철:</strong> 경전철(사상&ndash;김해) 공항역 인근</p>
+        <p><strong>노선버스:</strong> 공항 1009, 강서 13</p>
+        <p><strong>주변 길잡이:</strong> 서부산유통단지역 &middot; 기업은행 &middot; 현대서비스센터 인근</p>
+      </div>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px;">
+        <svg viewBox="0 0 420 220" width="100%" height="auto" role="img" aria-label="동북아평화 및 우키시마호희생자추모협회 약도">
+          <rect x="0" y="0" width="420" height="220" fill="#f8fafc" rx="6"/>
+          <path d="M25 112 H395" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
+          <path d="M25 112 H395" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M285 25 V195" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
+          <path d="M285 25 V195" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M185 112 V175" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round"/>
+          <rect x="42" y="24" width="175" height="44" rx="5" fill="#d95b26"/>
+          <text x="129" y="42" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">동북아평화 &amp;</text>
+          <text x="129" y="57" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">우키시마호희생자추모협회</text>
+          <line x1="129" y1="68" x2="129" y2="104" stroke="#d95b26" stroke-width="2.5"/>
+          <rect x="135" y="76" width="84" height="20" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="177" y="90" fill="#1e293b" font-size="9.5" font-weight="bold" text-anchor="middle">현대서비스센터</text>
+          <rect x="218" y="130" width="54" height="20" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="245" y="144" fill="#1e293b" font-size="9.5" font-weight="bold" text-anchor="middle">기업은행</text>
+          <rect x="302" y="128" width="96" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="350" y="143" fill="#0369a1" font-size="9.5" font-weight="bold" text-anchor="middle">서부산유통단지역</text>
+          <rect x="155" y="166" width="60" height="22" rx="4" fill="#0f2342"/>
+          <text x="185" y="181" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">공항역</text>
+        </svg>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -318,9 +363,13 @@
     <span id="galleryToggleLabel">현장 기록 사진첩 열기 (클릭 시 사진 펼침)</span>
     <span id="galleryToggleIcon">▼ 펼치기</span>
   </button>
-  <div class="gallery-panel" id="galleryPanel">
-    <p class="sec-desc">사진 카드를 클릭하면 크게 확대됩니다. 다시 상단 바를 누르면 접을 수 있습니다.</p>
+    <div class="gallery-panel" id="galleryPanel">
+    <p class="sec-desc">분류 탭을 선택해 주제별로 보실 수 있으며, 사진 카드를 클릭하면 크게 확대됩니다.</p>
+    <div class="gal-tabs" id="galleryTabs"></div>
     <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="gal-more-wrap" id="galleryMoreWrap" style="display:none;">
+      <button type="button" class="gal-more-btn" id="galleryMoreBtn" onclick="loadMoreGallery()">사진 더 보기</button>
+    </div>
   </div>
 </section>
 
@@ -377,8 +426,9 @@
 </div>
 
 <footer>
-  <div>5대 핵심 사이트맵: 01. 협회소개 · 02. 우키시마호 역사 · 03. 추모사업 · 04. 국제컨퍼런스 · 05. 언론보도 자료실</div>
-  <div>부산광역시 강서구 대저 일원 · 강서AI시스템센터 디지털 아카이브 구축단 | K-PEACE Archive System V3.7</div>
+  <div><strong>동북아평화 &amp; 우키시마호희생자추모협회</strong> &middot; K-Peace 범국민운동 / 부산평화도시 범시민운동</div>
+  <div>(우)46714 부산광역시 강서구 공항앞길 209 남광 101호 &middot; Tel. 051) 971-9605 &middot; Fax. 051) 971-2107 &middot; E-mail: main@wbnpo.org</div>
+  <div>교통 안내: 경전철(사상&ndash;김해) 공항역 인근 &middot; 노선버스 공항 1009, 강서 13 | K-PEACE Archive System V3.7</div>
   <div>&copy; 2026 동북아평화&amp;우키시마호희생자추모협회 (K-PEACE). All Rights Reserved.</div>
 </footer>
 
@@ -393,7 +443,7 @@ const I18N = {
     hero_btn1: "디지털 아카이브 자료실 열람", hero_btn2: "우키시마호 사건 연표 보기",
     stat_1: "교토부 마이즈루만 침몰 비극", stat_2: "부산·마이즈루 한일 합동 추모 여정", stat_3_val: "제5회 개최", stat_3: "동북아평화국제컨퍼런스", stat_4: "실시간 AI 표준 아카이브 DB",
     sec1_title: "협회소개 및 설립 목적",
-    sec1_desc: "김영주 회장과 김문길 고문을 비롯한 국내외 학자, 유족, 7대 주관단체 및 부산 90여 시민사회단체가 연대하여 우키시마호 진상규명과 사자인권 확립을 이끌고 있습니다.",
+    sec1_desc: "&ldquo;미래세대 공존을 위한 한일국교 정상화 및 동북아평화를 위하여&rdquo; &mdash; 동북아평화 K-Peace 범국민운동과 부산평화도시 범시민운동의 취지 아래, 김영주 회장과 김문길 고문을 비롯한 국내외 학자&middot;유족&middot;7대 주관단체 및 부산 90여 시민사회단체가 연대하여 진상규명, 유해봉환, 사자인권 확립 및 국립일제강제동원역사관 연계 인권&middot;평화 교육을 추진하고 있습니다.",
     m1_t: "진상규명 및 사자인권 특별법", m1_d: "승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.",
     m2_t: "마이즈루 유해 발굴 및 조국 봉환", m2_d: "일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.",
     m3_t: "K-Peace 파트너즈 및 AI 기록보존", m3_d: "마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.",
@@ -532,7 +582,19 @@ function renderTable() {
   }).join('');
 }
 
-const GALLERY_ITEMS = [{"src": "assets/gallery/conf_202611_001.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 001)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_001.jpg)"}, {"src": "assets/gallery/conf_202611_002.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 002)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_002.jpg)"}, {"src": "assets/gallery/conf_202611_003.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 003)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_003.jpg)"}, {"src": "assets/gallery/conf_202611_004.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 004)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_004.jpg)"}, {"src": "assets/gallery/conf_202611_005.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 005)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_005.jpg)"}, {"src": "assets/gallery/conf_202611_006.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 006)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_006.jpg)"}, {"src": "assets/gallery/conf_202611_007.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 007)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_007.jpg)"}, {"src": "assets/gallery/conf_202611_008.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 008)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_008.jpg)"}, {"src": "assets/gallery/conf_202611_009.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 009)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_009.jpg)"}, {"src": "assets/gallery/conf_202611_010.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 010)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_010.jpg)"}, {"src": "assets/gallery/conf_202611_011.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 011)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_011.jpg)"}, {"src": "assets/gallery/conf_202611_012.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 012)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_012.jpg)"}, {"src": "assets/gallery/conf_202611_013.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 013)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_013.jpg)"}, {"src": "assets/gallery/conf_202611_014.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 014)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_014.jpg)"}, {"src": "assets/gallery/conf_202611_015.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 015)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_015.jpg)"}, {"src": "assets/gallery/conf_202611_016.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 016)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_016.jpg)"}, {"src": "assets/gallery/conf_202611_017.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 017)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_017.jpg)"}, {"src": "assets/gallery/conf_202611_018.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 018)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_018.jpg)"}, {"src": "assets/gallery/conf_202611_019.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 019)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_019.jpg)"}, {"src": "assets/gallery/conf_202611_020.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 020)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_020.jpg)"}, {"src": "assets/gallery/conf_202611_021.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 021)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_021.jpg)"}, {"src": "assets/gallery/conf_202611_022.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 022)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_022.jpg)"}, {"src": "assets/gallery/conf_202611_023.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 023)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_023.jpg)"}, {"src": "assets/gallery/conf_202611_024.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 024)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_024.jpg)"}, {"src": "assets/gallery/conf_202611_025.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 025)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_025.jpg)"}, {"src": "assets/gallery/conf_202611_026.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 026)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_026.jpg)"}, {"src": "assets/gallery/conf_202611_027.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 027)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_027.jpg)"}, {"src": "assets/gallery/conf_202611_028.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 028)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_028.jpg)"}, {"src": "assets/gallery/conf_202611_029.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 029)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_029.jpg)"}, {"src": "assets/gallery/conf_202611_030.jpg", "title": "제5회 동북아평화국제컨퍼런스 (CONF 202611 030)", "cap": "한·일 학자·유족·시민단체 참여 현장 기록 (conf_202611_030.jpg)"}];
+const GALLERY_ITEMS = [{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_001.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_001","cap":"국제컨퍼런스 현장 기록 (conf_202611_001.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_001_001.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_001_001","cap":"국제컨퍼런스 현장 기록 (conf_202611_001_001.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_002.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_002","cap":"국제컨퍼런스 현장 기록 (conf_202611_002.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_002_002.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_002_002","cap":"국제컨퍼런스 현장 기록 (conf_202611_002_002.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_003.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_003","cap":"국제컨퍼런스 현장 기록 (conf_202611_003.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_003_003.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_003_003","cap":"국제컨퍼런스 현장 기록 (conf_202611_003_003.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_004.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_004","cap":"국제컨퍼런스 현장 기록 (conf_202611_004.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_004_004.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_004_004","cap":"국제컨퍼런스 현장 기록 (conf_202611_004_004.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_005.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_005","cap":"국제컨퍼런스 현장 기록 (conf_202611_005.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_005_005.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_005_005","cap":"국제컨퍼런스 현장 기록 (conf_202611_005_005.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_006.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_006","cap":"국제컨퍼런스 현장 기록 (conf_202611_006.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_006_006.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_006_006","cap":"국제컨퍼런스 현장 기록 (conf_202611_006_006.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_007.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_007","cap":"국제컨퍼런스 현장 기록 (conf_202611_007.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_007_007.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_007_007","cap":"국제컨퍼런스 현장 기록 (conf_202611_007_007.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_008.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_008","cap":"국제컨퍼런스 현장 기록 (conf_202611_008.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_008_008.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_008_008","cap":"국제컨퍼런스 현장 기록 (conf_202611_008_008.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_009.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_009","cap":"국제컨퍼런스 현장 기록 (conf_202611_009.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_009_009.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_009_009","cap":"국제컨퍼런스 현장 기록 (conf_202611_009_009.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_010.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_010","cap":"국제컨퍼런스 현장 기록 (conf_202611_010.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_010_010.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_010_010","cap":"국제컨퍼런스 현장 기록 (conf_202611_010_010.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_011.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_011","cap":"국제컨퍼런스 현장 기록 (conf_202611_011.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_011_011.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_011_011","cap":"국제컨퍼런스 현장 기록 (conf_202611_011_011.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_012.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_012","cap":"국제컨퍼런스 현장 기록 (conf_202611_012.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_012_012.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_012_012","cap":"국제컨퍼런스 현장 기록 (conf_202611_012_012.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_013.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_013","cap":"국제컨퍼런스 현장 기록 (conf_202611_013.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_014.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_014","cap":"국제컨퍼런스 현장 기록 (conf_202611_014.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_015.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_015","cap":"국제컨퍼런스 현장 기록 (conf_202611_015.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_016.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_016","cap":"국제컨퍼런스 현장 기록 (conf_202611_016.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_017.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_017","cap":"국제컨퍼런스 현장 기록 (conf_202611_017.jpg)"},{"src":"assets/gallery/04_국제컨퍼런스/conf_202611_018.jpg","cat":"04_국제컨퍼런스","title":"국제컨퍼런스 — conf_202611_018","cap":"국제컨퍼런스 현장 기록 (conf_202611_018.jpg)"}];
+
+const GALLERY_CATS = [
+  { code: 'ALL', label: '전체 보기' },
+  { code: '01_추모위령제', label: '우키시마호 희생자 추모 위령제' },
+  { code: '02_추모사업', label: '추모 사업' },
+  { code: '03_2023마이즈루현장답사', label: '2023년 마이즈루 현장 답사' },
+  { code: '04_국제컨퍼런스', label: '국제컨퍼런스' },
+  { code: '05_협회활동', label: '협회활동' },
+  { code: '06_기타행사', label: '기타행사' }
+];
+let curGalCat = 'ALL';
+let galVisibleCount = 30;
 
 function toggleGallery() {
   const panel = document.getElementById('galleryPanel');
@@ -541,19 +603,63 @@ function toggleGallery() {
   const isOpen = panel.classList.toggle('open');
   if (icon) icon.textContent = isOpen ? '▲ 접기' : '▼ 펼치기';
 }
+
+function setGalCat(code) {
+  curGalCat = code;
+  galVisibleCount = 30;
+  renderGallery();
+}
+
+function loadMoreGallery() {
+  galVisibleCount += 30;
+  renderGallery();
+}
+
 function renderGallery() {
   const grid = document.getElementById('galleryGrid');
-  const lbl = document.getElementById('galleryToggleLabel'); if (lbl && Array.isArray(GALLERY_ITEMS)) lbl.textContent = `현장 기록 사진첩 (${GALLERY_ITEMS.length}장) — 누르면 사진 보기`;
+  const tabs = document.getElementById('galleryTabs');
+  const moreWrap = document.getElementById('galleryMoreWrap');
+  const moreBtn = document.getElementById('galleryMoreBtn');
+  const lbl = document.getElementById('galleryToggleLabel');
+  const items = Array.isArray(GALLERY_ITEMS) ? GALLERY_ITEMS : [];
+
+  if (lbl) lbl.textContent = `현장 기록 사진첩 (총 ${items.length}장 · 6개 분야) — 누르면 사진 보기`;
+
+  if (tabs) {
+    tabs.innerHTML = GALLERY_CATS.map(c => {
+      const n = c.code === 'ALL' ? items.length : items.filter(x => (x.cat || '06_기타행사') === c.code).length;
+      return `<button type="button" class="gal-tab ${curGalCat === c.code ? 'active' : ''}" onclick="setGalCat('${c.code}')">${esc(c.label)}<span class="cnt">(${n})</span></button>`;
+    }).join('');
+  }
+
   if (!grid) return;
-  grid.innerHTML = GALLERY_ITEMS.map(p => `
+  const filtered = curGalCat === 'ALL' ? items : items.filter(x => (x.cat || '06_기타행사') === curGalCat);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:36px 16px; background:#fff; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b;">해당 분류에 등록된 사진이 아직 없습니다. 추후 현장 기록 사진이 순차 등록됩니다.</div>';
+    if (moreWrap) moreWrap.style.display = 'none';
+    return;
+  }
+
+  const shown = filtered.slice(0, galVisibleCount);
+  grid.innerHTML = shown.map(p => `
     <div class="photo-card" onclick="openPhotoModal('${esc(p.src)}', '${esc(p.title)}', '${esc(p.cap)}')">
-      <img src="${esc(p.src)}" alt="${esc(p.title)}" onerror="this.style.display='none'; this.nextElementSibling.insertAdjacentHTML('afterbegin', '<div style=\\'padding:26px 12px;text-align:center;background:#f1f5f9;color:#64748b;font-size:0.82rem;margin-bottom:8px;border-radius:6px;\\'>이미지 준비중: ' + this.getAttribute('src') + '</div>');">
+      <img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.insertAdjacentHTML('afterbegin', '<div style=\\'padding:26px 12px;text-align:center;background:#f1f5f9;color:#64748b;font-size:0.82rem;margin-bottom:8px;border-radius:6px;\\'>이미지 준비중: ' + this.getAttribute('src') + '</div>');">
       <div class="photo-cap">
         <strong>${esc(p.title)}</strong>
         <span>${esc(p.cap)}</span>
       </div>
     </div>
   `).join('');
+
+  if (moreWrap && moreBtn) {
+    if (filtered.length > galVisibleCount) {
+      moreWrap.style.display = 'block';
+      moreBtn.textContent = `사진 더 보기 (${shown.length} / ${filtered.length}장 표시 중 · +30장)`;
+    } else {
+      moreWrap.style.display = 'none';
+    }
+  }
 }
 
 function openPhotoModal(src, title, cap) {
