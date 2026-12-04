@@ -62,6 +62,10 @@
   .tl-item::before { content: ''; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; position: absolute; left: -30px; top: 18px; border: 2px solid #fff; }
   .tl-date { font-weight: 700; color: var(--navy); font-size: 0.96rem; margin-bottom: 4px; }
 
+  .gallery-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 8px; padding: 14px 18px; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 14px; }
+  .gallery-toggle:hover { background: #f8fafc; }
+  .gallery-panel { display: none; }
+  .gallery-panel.open { display: block; }
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .photo-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.15s; }
   .photo-card:hover { transform: translateY(-3px); }
@@ -181,9 +185,15 @@
 </section>
 
 <section id="gallery">
-  <div class="sec-head"><small>PHOTO ARCHIVE</small><h2>현장 답사 및 추모 기록 사진첩 (클릭 시 확대)</h2></div>
-  <p class="sec-desc">GitHub 저장소의 <code>assets/gallery/</code> 폴더에 이미지를 업로드하면 아래 사진첩에 자동 표시됩니다. (예: <code>maizuru_01.jpg</code>, <code>memorial_01.jpg</code>, <code>conf_01.jpg</code>)</p>
-  <div class="gallery-grid" id="galleryGrid"></div>
+  <div class="sec-head"><small>PHOTO ARCHIVE</small><h2>현장 답사 및 추모 기록 사진첩</h2></div>
+  <button type="button" class="gallery-toggle" onclick="toggleGallery()">
+    <span id="galleryToggleLabel">현장 기록 사진첩 열기 (클릭 시 사진 펼침)</span>
+    <span id="galleryToggleIcon">▼ 펼치기</span>
+  </button>
+  <div class="gallery-panel" id="galleryPanel">
+    <p class="sec-desc">사진 카드를 클릭하면 크게 확대됩니다. 다시 상단 바를 누르면 접을 수 있습니다.</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
 </section>
 
 <section id="archive">
@@ -392,8 +402,16 @@ function renderTable() {
 
 const GALLERY_ITEMS = [{"src": "assets/gallery/conf_202611_001_001.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 001 001)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_001_001.jpg)"}, {"src": "assets/gallery/conf_202611_002_002.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 002 002)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_002_002.jpg)"}, {"src": "assets/gallery/conf_202611_003_003.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 003 003)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_003_003.jpg)"}, {"src": "assets/gallery/conf_202611_004_004.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 004 004)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_004_004.jpg)"}, {"src": "assets/gallery/conf_202611_005_005.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 005 005)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_005_005.jpg)"}, {"src": "assets/gallery/conf_202611_006_006.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 006 006)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_006_006.jpg)"}, {"src": "assets/gallery/conf_202611_007_007.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 007 007)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_007_007.jpg)"}, {"src": "assets/gallery/conf_202611_008_008.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 008 008)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_008_008.jpg)"}, {"src": "assets/gallery/conf_202611_009_009.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 009 009)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_009_009.jpg)"}, {"src": "assets/gallery/conf_202611_010_010.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 010 010)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_010_010.jpg)"}, {"src": "assets/gallery/conf_202611_011_011.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 011 011)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_011_011.jpg)"}, {"src": "assets/gallery/conf_202611_012_012.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 012 012)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_012_012.jpg)"}, {"src": "assets/gallery/conf_202611_013_013.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 013 013)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_013_013.jpg)"}, {"src": "assets/gallery/conf_202611_014_014.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 014 014)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_014_014.jpg)"}, {"src": "assets/gallery/conf_202611_015_015.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 015 015)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_015_015.jpg)"}, {"src": "assets/gallery/conf_202611_016_016.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 016 016)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_016_016.jpg)"}, {"src": "assets/gallery/conf_202611_017_017.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 017 017)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_017_017.jpg)"}, {"src": "assets/gallery/conf_202611_018_018.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 018 018)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_018_018.jpg)"}, {"src": "assets/gallery/conf_202611_019_019.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 019 019)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_019_019.jpg)"}, {"src": "assets/gallery/conf_202611_020_020.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 020 020)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_020_020.jpg)"}, {"src": "assets/gallery/conf_202611_021_021.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 021 021)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_021_021.jpg)"}, {"src": "assets/gallery/conf_202611_022_022.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 022 022)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_022_022.jpg)"}, {"src": "assets/gallery/conf_202611_023_023.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 023 023)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_023_023.jpg)"}, {"src": "assets/gallery/conf_202611_024_024.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 024 024)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_024_024.jpg)"}, {"src": "assets/gallery/conf_202611_025_025.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 025 025)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_025_025.jpg)"}, {"src": "assets/gallery/conf_202611_026_026.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 026 026)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_026_026.jpg)"}, {"src": "assets/gallery/conf_202611_027_027.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 027 027)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_027_027.jpg)"}, {"src": "assets/gallery/conf_202611_028_028.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 028 028)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_028_028.jpg)"}, {"src": "assets/gallery/conf_202611_029_029.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 029 029)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_029_029.jpg)"}, {"src": "assets/gallery/conf_202611_030_030.jpg", "title": "국제컨퍼런스 기록 (CONF 202611 030 030)", "cap": "동북아평화국제컨퍼런스 현장 및 학술·연대 기록 사진 (conf_202611_030_030.jpg)"}];
 
+function toggleGallery() {
+  const panel = document.getElementById('galleryPanel');
+  const icon = document.getElementById('galleryToggleIcon');
+  if (!panel) return;
+  const isOpen = panel.classList.toggle('open');
+  if (icon) icon.textContent = isOpen ? '▲ 접기' : '▼ 펼치기';
+}
 function renderGallery() {
   const grid = document.getElementById('galleryGrid');
+  const lbl = document.getElementById('galleryToggleLabel'); if (lbl) lbl.textContent = 현장 기록 사진첩 (\장) — 누르면 사진 보기;
   if (!grid) return;
   grid.innerHTML = GALLERY_ITEMS.map(p => `
     <div class="photo-card" onclick="openPhotoModal('${esc(p.src)}', '${esc(p.title)}', '${esc(p.cap)}')">
