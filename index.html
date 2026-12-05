@@ -568,6 +568,14 @@ section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35
   <div class="sec-head"><small>08. NOTICE &amp; ANNOUNCEMENTS</small><h2 data-i18n="sec_notice_title">공지사항 및 협회 주요 소식</h2></div>
   <p class="sec-desc">동북아평화&amp;우키시마호희생자추모협회의 정기 위령제, 국제컨퍼런스, 발간물 안내 및 일본 우호단체 연대 소식을 전합니다.</p>
   <div class="notice-list">
+    <div class="notice-item" style="border-left-color:#b8860b;">
+      <div>
+        <span class="notice-badge" style="background:#fef3c7; color:#92400e;">안내</span>
+        <strong>홈페이지 구축 작업 진행 중 — 자료·디자인·기능을 계속 업데이트합니다</strong>
+        <div style="font-size:0.86rem; color:#475569; margin-top:4px;">본 홈페이지는 현재 구축 작업이 계속 진행 중입니다. 협회 기록물의 디지털 아카이빙과 함께 자료, 디자인, 기능이 수시로 보완·업데이트될 예정이오니 이용에 참고해 주시기 바랍니다.</div>
+      </div>
+      <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12</span>
+    </div>
     <div class="notice-item">
       <div>
         <span class="notice-badge">아카이브</span>
@@ -1326,18 +1334,32 @@ renderGallery();
  padding-bottom:env(safe-area-inset-bottom,0px)}
 .kp-altar.has{background:linear-gradient(0deg,rgba(5,13,26,.45),transparent)}
 .kp-fl{position:absolute;width:30px;height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.kp-silence{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 55%,#10192b 0,#02060d 60%);color:#d8d2c0;
- display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:var(--serif)}
-.kp-silence.on{display:flex;animation:fadeIn 1.6s ease}
-.kp-silence p{max-width:560px;line-height:1.9;font-size:1.02rem;word-break:keep-all;margin-top:34px;opacity:0;animation:fadeUp 2s ease 1.5s forwards}
-.kp-silence .kp-t{margin-top:18px;font-size:.85rem;letter-spacing:4px;color:#8a93a6}
-.kp-silence .kp-x{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;background:none;border:1px solid rgba(255,255,255,.25);color:#cbd5e1;padding:7px 14px;border-radius:18px;cursor:pointer;font:inherit;font-size:.8rem}
-.kp-flame{position:relative;width:90px;height:150px}
-.kp-flame i{position:absolute;left:50%;top:0;width:26px;height:56px;margin-left:-13px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;
- background:radial-gradient(ellipse at 50% 75%,#fff6d6 0,#ffd36b 35%,#f2993b 70%,transparent 100%);filter:blur(.6px);
- box-shadow:0 0 40px 18px rgba(242,153,59,.35),0 0 120px 60px rgba(242,153,59,.15);transform-origin:50% 90%;animation:flick 2.4s ease-in-out infinite alternate}
-.kp-flame b{position:absolute;left:50%;top:62px;width:26px;height:88px;margin-left:-13px;border-radius:3px;background:linear-gradient(90deg,#d9d2bd,#f4efe4 45%,#bdb59f)}
-@keyframes flick{0%{transform:scale(1,1) rotate(-1.5deg)}50%{transform:scale(.94,1.06) rotate(1deg)}100%{transform:scale(1.04,.97) rotate(2deg)}}
+.kp-silence{position:fixed;inset:0;z-index:9999;background:#02060d;color:#e6dfca;display:none;font-family:var(--serif);overflow:hidden}
+.kp-silence.on{display:block;animation:fadeIn 1.8s ease}
+.kp-sea{position:absolute;inset:0;width:100%;height:100%}
+.kp-stage{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(9vh,56px) 22px max(4vh,18px)}
+.kp-silence p{max-width:560px;line-height:1.95;font-size:1.04rem;word-break:keep-all;margin-top:18px;text-shadow:0 2px 14px #000,0 0 30px rgba(0,0,0,.7);opacity:0;animation:fadeUp 2.2s ease 1.6s forwards}
+.kp-silence .kp-t{font-size:.85rem;letter-spacing:5px;color:#aab6cf;text-shadow:0 1px 8px #000}
+.kp-silence .kp-x{position:absolute;z-index:3;top:max(16px,env(safe-area-inset-top,0px));right:16px;background:rgba(2,6,13,.5);border:1px solid rgba(255,255,255,.28);color:#d5dcea;padding:7px 14px;border-radius:18px;cursor:pointer;font:inherit;font-size:.8rem;backdrop-filter:blur(3px)}
+.kp-candle{margin-top:auto;width:clamp(120px,17vw,176px);overflow:visible;animation:kpfloat 7s ease-in-out infinite}
+.kp-halo{animation:kphalo 3.2s ease-in-out infinite alternate}
+.kp-fo,.kp-fi{transform-origin:80px 100px;animation:flick 2.3s ease-in-out infinite alternate}
+.kp-fi{animation-duration:1.7s}
+.kp-tw{animation:kptw 4s ease-in-out infinite alternate}
+.kp-sh{transform-box:fill-box;transform-origin:center;animation:kpsh 3s ease-in-out infinite alternate}
+.kp-wv{animation:kpdrift 40s linear infinite}
+.kp-cl{animation:kpcl 90s ease-in-out infinite alternate}
+.kp-bob{animation:kpbob 5s ease-in-out infinite}
+.kp-ld{animation:kpld 60s ease-in-out infinite alternate}
+@keyframes flick{0%{transform:scale(1,1) rotate(-1.6deg)}50%{transform:scale(.93,1.07) rotate(1deg)}100%{transform:scale(1.04,.97) rotate(2deg)}}
+@keyframes kphalo{from{opacity:.75}to{opacity:1}}
+@keyframes kpfloat{50%{transform:translateY(-6px)}}
+@keyframes kptw{from{opacity:.2}to{opacity:1}}
+@keyframes kpsh{from{opacity:.25;transform:scaleX(.7)}to{opacity:.95;transform:scaleX(1.15)}}
+@keyframes kpdrift{to{transform:translateX(-800px)}}
+@keyframes kpcl{to{transform:translateX(110px)}}
+@keyframes kpbob{50%{transform:translateY(-5px)}}
+@keyframes kpld{to{transform:translateX(70px)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 body.kp-lock{overflow:hidden}
 /* 8·24 추모일 테마 */
@@ -1350,7 +1372,7 @@ html.kp-day .kp-btn:first-child{animation:pulse 3.5s ease-in-out infinite}
 .kp-banner{background:#000;color:#e9e1c8;text-align:center;font:500 .82rem var(--serif);padding:9px 14px;letter-spacing:.5px;word-break:keep-all}
 .kp-banner::before{content:"";display:inline-block;width:9px;height:15px;margin-right:10px;vertical-align:-2px;background:#e9e1c8;clip-path:polygon(50% 0,100% 70%,70% 100%,50% 82%,30% 100%,0 70%)}
 @media (max-width:640px){.kp-btn span{display:none}.kp-btn{padding:10px}.kp-altar{right:64px}}
-@media (prefers-reduced-motion:reduce){.kp-flame i,html.kp-day .kp-btn:first-child{animation:none}.kp-silence.on,.kp-silence p{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.kp-sea *,.kp-candle *,.kp-candle,html.kp-day .kp-btn:first-child{animation:none!important}.kp-silence.on,.kp-silence p{animation:none;opacity:1}}
 </style><script id="kp-stage3">/* 3단계: 헌화 · 1분 묵념 · 8·24 추모일 자동 전환 (본문 불변, UI만 추가) */
 (function(){
  var T={ko:{fl:'헌화',si:'1분 묵념',n:'송이',ban:'8월 24일, 우키시마호 희생자 추모일입니다. 삼가 영령들의 명복을 빕니다.',
@@ -1363,13 +1385,57 @@ html.kp-day .kp-btn:first-child{animation:pulse 3.5s ease-in-out infinite}
  var $=function(s){return document.querySelector(s)};
  function svgFl(){var p='',i;for(i=0;i<14;i++)p+='<ellipse cx="50" cy="26" rx="6.5" ry="22" transform="rotate('+(i*360/14)+' 50 50)" fill="#f8f6ef" stroke="#cfc8b4" stroke-width="1"/>';
   return '<svg viewBox="0 0 100 100" aria-hidden="true">'+p+'<circle cx="50" cy="50" r="10" fill="#e8c766"/></svg>'}
+ function silenceHTML(){
+  var i,k,st='',rf='',wv='',ln='',R=Math.random,ys=[598,640,692,752,822],ds=[64,52,42,34,26],
+   L=[[420,650,1],[650,725,1.25],[1190,682,.9],[1330,795,1.4],[240,805,1.5]];
+  for(i=0;i<46;i++)st+='<circle class="kp-tw" cx="'+(R()*1600|0)+'" cy="'+(R()*420|0)+'" r="'+(R()*1.4+.4).toFixed(1)+'" fill="#fff" style="animation-delay:'+(R()*5).toFixed(1)+'s"/>';
+  for(i=0;i<16;i++){var wd=10+i*5+R()*10;rf+='<rect class="kp-sh" x="'+(930-wd/2).toFixed(0)+'" y="'+(582+i*17)+'" width="'+wd.toFixed(0)+'" height="2.4" rx="1.2" fill="#f4e7b8" opacity="'+(.75-i*.035).toFixed(2)+'" style="animation-delay:'+(i*.25).toFixed(2)+'s"/>'}
+  for(i=0;i<5;i++){var d='M0 '+ys[i];for(k=0;k<32;k++)d+=' q25 -9 50 0 t50 0';
+   wv+='<g class="kp-wv" style="animation-duration:'+ds[i]+'s;animation-direction:'+(i%2?'reverse':'normal')+'"><path d="'+d+'" fill="none" stroke="rgba(170,200,240,'+(.10+i*.03).toFixed(2)+')" stroke-width="'+(1.2+i*.3).toFixed(1)+'"/></g>'}
+  for(i=0;i<L.length;i++){var a=L[i];ln+='<g transform="translate('+a[0]+' '+a[1]+') scale('+a[2]+')"><g class="kp-ld" style="animation-delay:-'+i*9+'s"><g class="kp-bob" style="animation-delay:-'+i*1.3+'s">'+
+   '<circle r="30" cy="-6" fill="url(#kpLn)"/><rect x="-9" y="-14" width="18" height="13" rx="2.5" fill="#f7dd94" stroke="#a87b2e" stroke-width="1"/><path d="M-9 -1h18l-3 4h-12z" fill="#3a2812"/>'+
+   '<rect x="-3" y="6" width="6" height="26" rx="3" fill="#f1d27a" opacity=".28"/></g></g></g>'}
+  return '<button class="kp-x" type="button"></button>'+
+  '<svg class="kp-sea" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'+
+  '<linearGradient id="kpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01030a"/><stop offset=".55" stop-color="#0a1a33"/><stop offset="1" stop-color="#1a3a5c"/></linearGradient>'+
+  '<linearGradient id="kpSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12304f"/><stop offset=".45" stop-color="#081a30"/><stop offset="1" stop-color="#02060d"/></linearGradient>'+
+  '<radialGradient id="kpMn"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset=".25" stop-color="#cfe0ff" stop-opacity=".16"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="kpLn"><stop offset="0" stop-color="#ffd58a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>'+
+  '<filter id="kpBl"><feGaussianBlur stdDeviation="14"/></filter></defs>'+
+  '<rect width="1600" height="620" fill="url(#kpSky)"/>'+st+
+  '<circle cx="930" cy="300" r="190" fill="url(#kpMn)"/><circle cx="930" cy="300" r="38" fill="#f6efd6"/>'+
+  '<g class="kp-cl" filter="url(#kpBl)"><ellipse cx="420" cy="150" rx="280" ry="22" fill="#9db4d8" opacity=".09"/><ellipse cx="1180" cy="250" rx="320" ry="18" fill="#9db4d8" opacity=".08"/></g>'+
+  '<path d="M0 600V480C90 450 170 470 260 440S430 470 520 500C640 540 760 565 900 568H1100C1250 562 1330 522 1420 502C1500 486 1560 500 1600 490V600Z" fill="#0b1829"/>'+
+  '<path d="M0 600V545C120 522 200 540 300 560C380 575 440 586 540 596V600Z" fill="#050b15"/>'+
+  '<path d="M1600 600V548C1500 540 1420 560 1340 580L1290 600Z" fill="#050b15"/>'+
+  '<rect y="566" width="1600" height="334" fill="url(#kpSea)"/>'+rf+wv+ln+
+  '<rect y="566" width="1600" height="2" fill="#2b4a70" opacity=".5"/></svg>'+
+  '<div class="kp-stage"><div class="kp-t"></div><p></p>'+
+  '<svg class="kp-candle" viewBox="0 0 160 330" aria-hidden="true"><defs>'+
+  '<radialGradient id="kpHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc766" stop-opacity=".6"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".16"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="kpWax" x1="0" x2="1"><stop offset="0" stop-color="#b9af95"/><stop offset=".4" stop-color="#f6f0dc"/><stop offset=".6" stop-color="#fffaf0"/><stop offset="1" stop-color="#c4bba2"/></linearGradient>'+
+  '<linearGradient id="kpFo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347" stop-opacity=".25"/><stop offset=".5" stop-color="#ffa43a"/><stop offset="1" stop-color="#ff7a1c"/></linearGradient>'+
+  '<linearGradient id="kpFi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset="1" stop-color="#ffd36b"/></linearGradient>'+
+  '<linearGradient id="kpBr" x1="0" x2="1"><stop offset="0" stop-color="#6e5120"/><stop offset=".45" stop-color="#d9b25a"/><stop offset="1" stop-color="#6e5120"/></linearGradient>'+
+  '<linearGradient id="kpRf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc766" stop-opacity=".5"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></linearGradient></defs>'+
+  '<circle class="kp-halo" cx="80" cy="86" r="125" fill="url(#kpHalo)"/>'+
+  '<g class="kp-fo"><path d="M80 18C99 52 106 72 97 90C92 101 68 101 63 90C54 72 61 52 80 18Z" fill="url(#kpFo)"/></g>'+
+  '<g class="kp-fi"><path d="M80 44C91 66 92 80 87 90C84 96 76 96 73 90C68 80 69 66 80 44Z" fill="url(#kpFi)"/><ellipse cx="80" cy="92" rx="5.5" ry="8" fill="#9cc2ff" opacity=".55"/></g>'+
+  '<path d="M80 96V110" stroke="#2a2420" stroke-width="2.4" stroke-linecap="round"/>'+
+  '<rect x="55" y="108" width="50" height="150" rx="6" fill="url(#kpWax)"/>'+
+  '<ellipse cx="80" cy="108" rx="25" ry="6.5" fill="#ffe3a6"/><ellipse cx="80" cy="108" rx="14" ry="3.2" fill="#fff4cc"/>'+
+  '<path d="M58 112q-3 34-1 44q1 7 5 0q3-14 1-44z" fill="#fffaf0" opacity=".9"/><path d="M99 112q4 24 2 32q-1 6-4 0q-3-10-1-32z" fill="#fffaf0" opacity=".85"/>'+
+  '<path d="M46 256h68l-8 22H54z" fill="url(#kpBr)"/><ellipse cx="80" cy="256" rx="35" ry="6" fill="#e6c474"/>'+
+  '<path d="M8 282h144l-12 24H20z" fill="#2a1c10"/><path d="M8 282h144" stroke="#6b4a26" stroke-width="3"/>'+
+  svgFl().replace('<svg','<svg x="14" y="264" width="30" height="30"')+svgFl().replace('<svg','<svg x="116" y="266" width="28" height="28"')+svgFl().replace('<svg','<svg x="36" y="270" width="24" height="24"')+
+  '<rect class="kp-halo" x="68" y="308" width="24" height="70" fill="url(#kpRf)"/></svg></div>'}
  var cnt=0;try{cnt=+localStorage.getItem('kp_fl')||0}catch(e){}
  var dock=document.createElement('div');dock.className='kp-dock';
  dock.innerHTML='<button class="kp-btn" id="kpFl" type="button">'+svgFl().replace('<svg','<svg style="filter:drop-shadow(0 0 2px #0006)"')+'<span></span><small></small></button>'+
   '<button class="kp-btn" id="kpSi" type="button"><svg viewBox="0 0 24 24"><path d="M12 2c2 3 3 5 3 7a3 3 0 1 1-6 0c0-2 1-4 3-7z" fill="#f2b84b"/><rect x="10" y="12" width="4" height="9" rx="1" fill="#f4efe4"/></svg><span></span></button>';
  var altar=document.createElement('div');altar.className='kp-altar';
  var sil=document.createElement('div');sil.className='kp-silence';sil.setAttribute('role','dialog');sil.setAttribute('aria-modal','true');
- sil.innerHTML='<button class="kp-x" type="button"></button><div class="kp-flame"><i></i><b></b></div><p></p><div class="kp-t"></div>';
+ sil.innerHTML=silenceHTML();
  document.body.appendChild(altar);document.body.appendChild(dock);document.body.appendChild(sil);
  function label(){var t=T[lg()];dock.querySelector('#kpFl span').textContent=t.fl;dock.querySelector('#kpSi span').textContent=t.si;
   dock.querySelector('#kpFl small').textContent=cnt?cnt+(t.n?' '+t.n:''):'';sil.querySelector('.kp-x').textContent=t.x;sil.setAttribute('aria-label',t.dlg);
@@ -1397,6 +1463,38 @@ html.kp-day .kp-btn:first-child{animation:pulse 3.5s ease-in-out infinite}
  if(auto||force){document.documentElement.classList.add('kp-day');var bn=document.createElement('div');bn.className='kp-banner';document.body.insertBefore(bn,document.body.firstChild)}
  $('.lang-switch')&&$('.lang-switch').addEventListener('click',function(){setTimeout(label,0)});
  label();
+})();
+</script><style id="kp-stage4-css">/* ===== 4단계: 상단 헤더 엣지 ===== */
+header{overflow:hidden}
+header .nav-wrap{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"brand badge lang" "nav nav nav";align-items:center;gap:10px 20px}
+header .nav-right{display:contents}
+header .brand{grid-area:brand;position:relative;padding-left:50px;min-height:38px;display:flex;flex-direction:column;justify-content:center}
+header .brand::before{content:"";position:absolute;left:0;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:1.5px solid var(--gold-bright);
+ background:radial-gradient(ellipse 3px 6px at 50% 52%,#fde68a 0,#f2b84b 60%,transparent 100%),radial-gradient(circle,#1b365d,#0a1830);box-shadow:0 0 14px rgba(251,191,36,.35),inset 0 0 8px rgba(0,0,0,.5)}
+header .brand::after{content:"";position:absolute;left:36px;top:50%;width:14px;height:1px;background:linear-gradient(90deg,var(--gold-bright),transparent)}
+.kp-badge{grid-area:badge;display:flex;align-items:center;gap:11px;padding:7px 16px;border-radius:22px;border:1px solid rgba(251,191,36,.42);
+ background:linear-gradient(90deg,rgba(251,191,36,.13),rgba(255,255,255,.03));color:#ece4cc;font:500 .8rem var(--serif);white-space:nowrap;letter-spacing:.3px}
+.kp-badge b{color:var(--gold-bright);font-weight:700}
+.kp-badge .sep{width:1px;height:14px;background:rgba(251,191,36,.4)}
+.kp-fi2{width:9px;height:15px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 72%,#fff6d6 0,#ffc766 45%,#f2993b 100%);box-shadow:0 0 10px 3px rgba(242,153,59,.5);transform-origin:50% 90%;animation:flick 2.1s ease-in-out infinite alternate}
+header .lang-switch{grid-area:lang}
+header nav{grid-area:nav;justify-content:space-between;border-top:1px solid rgba(251,191,36,.2);padding-top:9px}
+header::after{content:"";position:absolute;left:-240px;bottom:0;width:240px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);animation:kpsweep 8s linear infinite;pointer-events:none}
+@keyframes kpsweep{to{left:100%}}
+@media (max-width:980px){header .nav-wrap{display:flex}header .nav-right{display:flex}.kp-badge{display:none}header nav{border-top:0;padding-top:0;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){header::after,.kp-fi2{animation:none}}
+</style><script id="kp-stage4">(function(){
+ var T={ko:{a:function(y){return '추모 '+y+'주년'},b:function(d){return d?'8·24까지 <b>D-'+d+'</b>':'<b>오늘은 추모일</b>'}},
+  ja:{a:function(y){return '追悼'+y+'周年'},b:function(d){return d?'8·24まで <b>D-'+d+'</b>':'<b>本日は追悼の日</b>'}},
+  en:{a:function(y){var s=y%100>=11&&y%100<=13?'th':['th','st','nd','rd'][y%10<4?y%10:0];return y+s+' Remembrance'},b:function(d){return d?'Aug 24 in <b>D-'+d+'</b>':'<b>Day of Remembrance</b>'}}};
+ function lg(){var b=document.querySelector('.lang-btn.active'),t=b?b.textContent:'';return /日/.test(t)?'ja':/Eng/i.test(t)?'en':'ko'}
+ var w=document.querySelector('header .nav-wrap'),br=w&&w.querySelector('.brand');if(!br)return;
+ var el=document.createElement('div');el.className='kp-badge';el.innerHTML='<i class="kp-fi2"></i><span class="a"></span><i class="sep"></i><span class="b"></span>';
+ br.insertAdjacentElement('afterend',el);
+ function render(){var n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate()),ann=new Date(n.getFullYear(),7,24),
+  y=n.getFullYear()-1945-(td<ann?1:0),nx=td>ann?new Date(n.getFullYear()+1,7,24):ann,d=Math.round((nx-td)/864e5),t=T[lg()];
+  el.querySelector('.a').textContent=t.a(y);el.querySelector('.b').innerHTML=t.b(d)}
+ render();var ls=document.querySelector('.lang-switch');if(ls)ls.addEventListener('click',function(){setTimeout(render,0)});
 })();
 </script></body>
 </html>
