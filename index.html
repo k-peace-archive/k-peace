@@ -230,7 +230,54 @@
   .gal-more-btn { background: #fff; border: 1px solid var(--navy); color: var(--navy); border-radius: 8px; padding: 10px 24px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
   .gal-more-btn:hover { background: var(--navy); color: #fff; }
 </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet"><style id="kp-theme">/* K-PEACE design layer v0.1 — 표현 전용. 본문·데이터·링크·i18n 불변 */
+/* head에 추가: <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet"> */
+:root{--ink:#2b2a28;--hanji:#f4efe4;--candle:#f2b84b;--deep:#050d1a;--serif:'Noto Serif KR','Noto Serif JP','Batang',serif}
+body{background:linear-gradient(rgba(244,239,228,.88),rgba(244,239,228,.88)),
+ repeating-linear-gradient(92deg,rgba(120,100,70,.035) 0 2px,transparent 2px 7px),var(--hanji)}
+.hero h1,.sec-head h2,.hero .big-date{font-family:var(--serif)}
+.sec-head h2{letter-spacing:-.5px;color:#14213a}
+.sec-head small{letter-spacing:3px;color:#8a6a1f}
+.sec-head h2::after{content:"";display:block;width:56px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--candle),transparent);transform-origin:left;transform:scaleX(0);transition:transform 1.2s ease .3s}
+.sec-head.in h2::after{transform:scaleX(1)}
+
+/* 대문 */
+.hero::before{content:"";position:absolute;right:14%;bottom:110px;width:130px;height:46%;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(251,214,120,.55),rgba(251,214,120,.08) 70%,transparent);
+ filter:blur(7px);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:glint 7s ease-in-out infinite alternate}
+.hero .big-date{opacity:0;filter:blur(10px);letter-spacing:14px;animation:ink 2.6s ease .3s forwards}
+.hero .badge,.hero h1,.hero p,.hero-btns{opacity:0;transform:translateY(10px);animation:fadeUp 1.4s ease forwards}
+.hero .badge{animation-delay:1.6s}.hero h1{animation-delay:2s}.hero p{animation-delay:2.5s}.hero-btns{animation-delay:3s}
+.hero .stars{transition:transform .6s ease-out}
+.dday{display:inline-block;margin-top:22px;font-size:.78rem;letter-spacing:3px;color:#cbd5e1;border-top:1px solid rgba(251,191,36,.35);padding-top:10px}
+.dday b{color:var(--candle);font-family:var(--serif);font-size:1.1rem;letter-spacing:1px}
+@keyframes ink{to{opacity:1;filter:blur(0);letter-spacing:6px}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@keyframes glint{from{opacity:.45;transform:scaleX(.8)}to{opacity:.9;transform:scaleX(1.1)}}
+
+/* 연표: 물줄기 + 촛불 */
+.timeline{position:relative}
+.timeline::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(15,35,66,.12)}
+.timeline::after{content:"";position:absolute;left:0;top:0;width:2px;height:var(--flow,0%);
+ background:linear-gradient(180deg,#1b365d,var(--candle));box-shadow:0 0 10px rgba(242,184,75,.6);transition:height .25s linear}
+.tl-item{opacity:0;transform:translateX(-14px);transition:opacity 1s ease,transform 1s ease;
+ background:rgba(255,255,255,.55);backdrop-filter:blur(2px);border-radius:0 10px 10px 0}
+.tl-item.in{opacity:1;transform:none}
+.tl-item::before{transition:.9s ease}
+.tl-item.in::before{background:var(--candle)!important;box-shadow:0 0 0 5px rgba(242,184,75,.22),0 0 18px rgba(242,184,75,.8);animation:flame 3.2s ease-in-out infinite alternate}
+.tl-date{font-family:var(--serif)}
+@keyframes flame{to{box-shadow:0 0 0 8px rgba(242,184,75,.12),0 0 26px rgba(242,184,75,.55)}}
+
+/* 공통 등장 */
+section .card{transition:opacity 1s ease,transform 1s ease,box-shadow .4s}
+.rv{opacity:0;transform:translateY(18px)}.rv.in{opacity:1;transform:none}
+section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35,66,.14)}
+
+@media (prefers-reduced-motion:reduce){
+ .hero::before,.tl-item.in::before{animation:none}
+ .hero .big-date,.hero .badge,.hero h1,.hero p,.hero-btns,.rv,.tl-item{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
+ .sec-head h2::after{transform:scaleX(1);transition:none}}
+</style></head>
 <body>
 
 <header>
@@ -1248,5 +1295,108 @@ renderGallery();
   else requestAnimationFrame(frame);
 })();
 </script>
-</body>
+<script id="kp-effects">/* K-PEACE effects v0.1 — DOM 내용은 수정하지 않고 클래스만 추가 */
+(function(){
+ var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+ $('.sec-head,.tl-item').forEach(function(el){io.observe(el)});
+ $('section .card').forEach(function(el){el.classList.add('rv');io.observe(el)});
+ // 연표 물줄기: 스크롤 위치에 따라 선이 흘러 내려감
+ var tl=document.querySelector('.timeline');
+ function flow(){if(!tl)return;var r=tl.getBoundingClientRect(),h=innerHeight;
+  var p=Math.min(1,Math.max(0,(h*.6-r.top)/r.height));tl.style.setProperty('--flow',(p*100)+'%')}
+ addEventListener('scroll',flow,{passive:true});flow();
+ // 대문 별 시차(데스크톱만)
+ var hero=document.querySelector('.hero'),st=hero&&hero.querySelector('.stars');
+ if(st&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  hero.addEventListener('mousemove',function(e){var x=(e.clientX/innerWidth-.5)*-10,y=(e.clientY/innerHeight-.5)*-6;st.style.transform='translate('+x+'px,'+y+'px)'});
+ // 8.24 D-day (대문 하단에 조용히 표시, 8/24 당일엔 추모일 문구)
+ var hi=hero&&hero.querySelector('.hero-inner');
+ if(hi){var n=new Date(),t=new Date(n.getFullYear(),7,24);if(n>new Date(t.getTime()+864e5))t=new Date(n.getFullYear()+1,7,24);
+  var d=Math.ceil((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5),b=document.createElement('div');
+  b.className='dday';b.innerHTML=d===0?'<b>오늘은 8월 24일, 추모의 날입니다</b>':'다음 추모일 8·24 까지 <b>D-'+d+'</b>';hi.appendChild(b)}
+})();
+</script><style id="kp-stage3-css">/* ===== 3단계: 헌화 · 묵념 · 8·24 추모일 테마 ===== */
+.kp-dock{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:150;display:flex;flex-direction:column;gap:8px}
+.kp-btn{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:24px;border:1px solid rgba(251,191,36,.55);
+ background:rgba(10,22,42,.88);color:#f4efe4;font:600 .82rem var(--serif);cursor:pointer;backdrop-filter:blur(4px);box-shadow:0 4px 16px rgba(0,0,0,.25);transition:.25s}
+.kp-btn:hover,.kp-btn:focus-visible{background:#14294d;transform:translateY(-2px);outline:none;border-color:var(--candle)}
+.kp-btn svg{width:20px;height:20px;flex:none}.kp-btn small{color:var(--candle);font-weight:700}
+.kp-altar{position:fixed;left:12px;right:132px;bottom:0;height:64px;z-index:140;pointer-events:none;
+ padding-bottom:env(safe-area-inset-bottom,0px)}
+.kp-altar.has{background:linear-gradient(0deg,rgba(5,13,26,.45),transparent)}
+.kp-fl{position:absolute;width:30px;height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.kp-silence{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 55%,#10192b 0,#02060d 60%);color:#d8d2c0;
+ display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:var(--serif)}
+.kp-silence.on{display:flex;animation:fadeIn 1.6s ease}
+.kp-silence p{max-width:560px;line-height:1.9;font-size:1.02rem;word-break:keep-all;margin-top:34px;opacity:0;animation:fadeUp 2s ease 1.5s forwards}
+.kp-silence .kp-t{margin-top:18px;font-size:.85rem;letter-spacing:4px;color:#8a93a6}
+.kp-silence .kp-x{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;background:none;border:1px solid rgba(255,255,255,.25);color:#cbd5e1;padding:7px 14px;border-radius:18px;cursor:pointer;font:inherit;font-size:.8rem}
+.kp-flame{position:relative;width:90px;height:150px}
+.kp-flame i{position:absolute;left:50%;top:0;width:26px;height:56px;margin-left:-13px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;
+ background:radial-gradient(ellipse at 50% 75%,#fff6d6 0,#ffd36b 35%,#f2993b 70%,transparent 100%);filter:blur(.6px);
+ box-shadow:0 0 40px 18px rgba(242,153,59,.35),0 0 120px 60px rgba(242,153,59,.15);transform-origin:50% 90%;animation:flick 2.4s ease-in-out infinite alternate}
+.kp-flame b{position:absolute;left:50%;top:62px;width:26px;height:88px;margin-left:-13px;border-radius:3px;background:linear-gradient(90deg,#d9d2bd,#f4efe4 45%,#bdb59f)}
+@keyframes flick{0%{transform:scale(1,1) rotate(-1.5deg)}50%{transform:scale(.94,1.06) rotate(1deg)}100%{transform:scale(1.04,.97) rotate(2deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+body.kp-lock{overflow:hidden}
+/* 8·24 추모일 테마 */
+html.kp-day{--navy:#15171c;--navy-light:#23262d;--gold:#8f8a7a;--gold-bright:#d8cfb0;--bg:#e4e2dd;--hanji:#e6e4de}
+html.kp-day .hero{background:radial-gradient(circle at 82% 22%,rgba(240,230,200,.26) 0,transparent 22%),linear-gradient(180deg,#040405 0%,#14161a 55%,#262a31 100%)}
+html.kp-day .hero .stars{opacity:.45}
+html.kp-day .hero .big-date{color:#f1e7c8}
+html.kp-day .kp-btn:first-child{animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(242,184,75,.18),0 4px 16px rgba(0,0,0,.25)}}
+.kp-banner{background:#000;color:#e9e1c8;text-align:center;font:500 .82rem var(--serif);padding:9px 14px;letter-spacing:.5px;word-break:keep-all}
+.kp-banner::before{content:"";display:inline-block;width:9px;height:15px;margin-right:10px;vertical-align:-2px;background:#e9e1c8;clip-path:polygon(50% 0,100% 70%,70% 100%,50% 82%,30% 100%,0 70%)}
+@media (max-width:640px){.kp-btn span{display:none}.kp-btn{padding:10px}.kp-altar{right:64px}}
+@media (prefers-reduced-motion:reduce){.kp-flame i,html.kp-day .kp-btn:first-child{animation:none}.kp-silence.on,.kp-silence p{animation:none;opacity:1}}
+</style><script id="kp-stage3">/* 3단계: 헌화 · 1분 묵념 · 8·24 추모일 자동 전환 (본문 불변, UI만 추가) */
+(function(){
+ var T={ko:{fl:'헌화',si:'1분 묵념',n:'송이',ban:'8월 24일, 우키시마호 희생자 추모일입니다. 삼가 영령들의 명복을 빕니다.',
+   sm:'1945년 8월 24일, 마이즈루만.<br>돌아오지 못한 영령들을 기억하며 잠시 마음을 모읍니다.',end:'묵념을 마칩니다. 기억해 주셔서 감사합니다.',x:'닫기 ✕',dlg:'1분 묵념'},
+  ja:{fl:'献花',si:'1分間の黙祷',n:'輪',ban:'8月24日は浮島丸事件の追悼の日です。犠牲となられた御霊のご冥福をお祈りいたします。',
+   sm:'1945年8月24日、舞鶴湾。<br>帰ることのできなかった御霊を偲び、静かに祈りを捧げます。',end:'黙祷を終わります。ありがとうございました。',x:'閉じる ✕',dlg:'1分間の黙祷'},
+  en:{fl:'Lay a flower',si:'1-min silence',n:'',ban:'August 24 — day of remembrance for the victims of the Ukishima-maru. We pray for their souls.',
+   sm:'August 24, 1945, Maizuru Bay.<br>We pause in silence to remember those who never returned home.',end:'The silence has ended. Thank you for remembering.',x:'Close ✕',dlg:'One minute of silence'}};
+ function lg(){var b=document.querySelector('.lang-btn.active'),t=b?b.textContent:'';return /日/.test(t)?'ja':/Eng/i.test(t)?'en':'ko'}
+ var $=function(s){return document.querySelector(s)};
+ function svgFl(){var p='',i;for(i=0;i<14;i++)p+='<ellipse cx="50" cy="26" rx="6.5" ry="22" transform="rotate('+(i*360/14)+' 50 50)" fill="#f8f6ef" stroke="#cfc8b4" stroke-width="1"/>';
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+p+'<circle cx="50" cy="50" r="10" fill="#e8c766"/></svg>'}
+ var cnt=0;try{cnt=+localStorage.getItem('kp_fl')||0}catch(e){}
+ var dock=document.createElement('div');dock.className='kp-dock';
+ dock.innerHTML='<button class="kp-btn" id="kpFl" type="button">'+svgFl().replace('<svg','<svg style="filter:drop-shadow(0 0 2px #0006)"')+'<span></span><small></small></button>'+
+  '<button class="kp-btn" id="kpSi" type="button"><svg viewBox="0 0 24 24"><path d="M12 2c2 3 3 5 3 7a3 3 0 1 1-6 0c0-2 1-4 3-7z" fill="#f2b84b"/><rect x="10" y="12" width="4" height="9" rx="1" fill="#f4efe4"/></svg><span></span></button>';
+ var altar=document.createElement('div');altar.className='kp-altar';
+ var sil=document.createElement('div');sil.className='kp-silence';sil.setAttribute('role','dialog');sil.setAttribute('aria-modal','true');
+ sil.innerHTML='<button class="kp-x" type="button"></button><div class="kp-flame"><i></i><b></b></div><p></p><div class="kp-t"></div>';
+ document.body.appendChild(altar);document.body.appendChild(dock);document.body.appendChild(sil);
+ function label(){var t=T[lg()];dock.querySelector('#kpFl span').textContent=t.fl;dock.querySelector('#kpSi span').textContent=t.si;
+  dock.querySelector('#kpFl small').textContent=cnt?cnt+(t.n?' '+t.n:''):'';sil.querySelector('.kp-x').textContent=t.x;sil.setAttribute('aria-label',t.dlg);
+  var b=$('.kp-banner');if(b)b.textContent=t.ban;if(!timer)sil.querySelector('p').innerHTML=t.sm}
+ // 헌화
+ function place(animate){var el=document.createElement('div');el.className='kp-fl';el.innerHTML=svgFl();
+  var w=altar.clientWidth||300,x=Math.random()*(w-34),y=2+Math.random()*16,r=Math.random()*80-40;
+  el.style.left=x+'px';el.style.bottom=y+'px';el.style.transform='rotate('+r+'deg)';altar.appendChild(el);altar.classList.add('has');
+  while(altar.children.length>36)altar.removeChild(altar.firstChild);
+  if(animate&&el.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
+   el.animate([{transform:'translateY(-'+(innerHeight-40)+'px) rotate('+(r-70)+'deg)',opacity:0},{opacity:1,offset:.15},{transform:'translateY(0) rotate('+r+'deg)',opacity:1}],{duration:2400,easing:'cubic-bezier(.3,.55,.4,1)'})}
+ for(var i=0;i<Math.min(cnt,36);i++)place(false);
+ $('#kpFl').onclick=function(){cnt++;try{localStorage.setItem('kp_fl',cnt)}catch(e){}place(true);label()};
+ // 1분 묵념
+ var timer=null,left=60,opener=null;
+ function tick(){var m=left>=60?'1:00':'0:'+(left<10?'0':'')+left;sil.querySelector('.kp-t').textContent=m}
+ function stop(){clearInterval(timer);timer=null;sil.classList.remove('on');document.body.classList.remove('kp-lock');if(opener)opener.focus();label()}
+ $('#kpSi').onclick=function(){opener=this;left=60;tick();sil.querySelector('p').innerHTML=T[lg()].sm;sil.classList.add('on');document.body.classList.add('kp-lock');sil.querySelector('.kp-x').focus();
+  timer=setInterval(function(){left--;if(left<=0){clearInterval(timer);sil.querySelector('p').textContent=T[lg()].end;sil.querySelector('.kp-t').textContent='';setTimeout(stop,5000)}else tick()},1000)};
+ sil.querySelector('.kp-x').onclick=stop;
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&sil.classList.contains('on'))stop()});
+ // 8·24 추모일 테마: 8/22~8/26 자동, ?day=824 또는 #day824 로 미리보기
+ var n=new Date(),auto=n.getMonth()===7&&n.getDate()>=22&&n.getDate()<=26,
+  force=/[?&]day=824/.test(location.search)||location.hash==='#day824';
+ if(auto||force){document.documentElement.classList.add('kp-day');var bn=document.createElement('div');bn.className='kp-banner';document.body.insertBefore(bn,document.body.firstChild)}
+ $('.lang-switch')&&$('.lang-switch').addEventListener('click',function(){setTimeout(label,0)});
+ label();
+})();
+</script></body>
 </html>
