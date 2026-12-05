@@ -1496,5 +1496,68 @@ header::after{content:"";position:absolute;left:-240px;bottom:0;width:240px;heig
   el.querySelector('.a').textContent=t.a(y);el.querySelector('.b').innerHTML=t.b(d)}
  render();var ls=document.querySelector('.lang-switch');if(ls)ls.addEventListener('click',function(){setTimeout(render,0)});
 })();
-</script></body>
+</script><style id="kp-stage5-css">/* ===== 5단계: 배경음(파도 소리) 토글 ===== */
+.kp-btn.kp-snd .bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:18px;flex:none}
+.kp-btn.kp-snd .bars i{display:block;width:3px;height:4px;border-radius:2px;background:#9aa6bd;transition:background .3s}
+.kp-btn.kp-snd.on{border-color:var(--candle);box-shadow:0 0 0 4px rgba(242,184,75,.14),0 4px 16px rgba(0,0,0,.25)}
+.kp-btn.kp-snd.on .bars i{background:var(--candle);animation:kpbar 1.6s ease-in-out infinite alternate}
+.kp-btn.kp-snd.on .bars i:nth-child(2){animation-delay:-.5s}.kp-btn.kp-snd.on .bars i:nth-child(3){animation-delay:-1s}.kp-btn.kp-snd.on .bars i:nth-child(4){animation-delay:-.25s}
+@keyframes kpbar{from{height:3px}to{height:14px}}
+@media (prefers-reduced-motion:reduce){.kp-btn.kp-snd.on .bars i{animation:none;height:9px}}
+</style><script id="kp-stage5">(function(){
+ var dock=document.querySelector('.kp-dock'),AC=window.AudioContext||window.webkitAudioContext;if(!dock||!AC)return;
+ var T={ko:['파도 소리 켜기','파도 소리 끄기','파도 소리'],ja:['波の音を再生','波の音を止める','波の音'],en:['Play sea sound','Stop sea sound','Sea sound']};
+ function lg(){var b=document.querySelector('.lang-btn.active'),t=b?b.textContent:'';return /日/.test(t)?'ja':/Eng/i.test(t)?'en':'ko'}
+ var btn=document.createElement('button');btn.type='button';btn.className='kp-btn kp-snd';btn.setAttribute('aria-pressed','false');
+ btn.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb"></span>';
+ dock.insertBefore(btn,dock.firstChild);
+ var ctx=null,master=null,on=false,VOL=0.16,pref='';try{pref=localStorage.getItem('kp_snd')||''}catch(e){}
+ function noise(c,sec,brown){var n=c.sampleRate*sec,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0),l=0,i;
+  for(i=0;i<n;i++){var w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}
+  // 끝-처음 이음새 제거(짧은 크로스페이드)
+  var f=Math.floor(c.sampleRate*.4);for(i=0;i<f;i++){var k=i/f;d[i]=d[i]*k+d[n-f+i]*(1-k)}return b}
+ function build(){ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+  function layer(brown,type,freq,q,base,depth,lfoHz,gain){var s=ctx.createBufferSource();s.buffer=noise(ctx,8,brown);s.loop=true;
+   var f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;var sw=ctx.createGain();sw.gain.value=base;
+   var o=ctx.createOscillator();o.frequency.value=lfoHz;var og=ctx.createGain();og.gain.value=depth;o.connect(og);og.connect(sw.gain);
+   var g=ctx.createGain();g.gain.value=gain;s.connect(f);f.connect(sw);sw.connect(g);g.connect(master);s.start();o.start()}
+  layer(true,'lowpass',700,.4,.55,.42,.11,1.0);   // 낮은 너울
+  layer(true,'bandpass',420,.6,.4,.3,.07,.7);      // 중저역 일렁임
+  layer(false,'highpass',3000,.3,.12,.1,.09,.06)}  // 아주 약한 포말
+ function label(){var t=T[lg()];btn.querySelector('.lb').textContent=t[2];btn.setAttribute('aria-label',on?t[1]:t[0]);btn.title=on?t[1]:t[0]}
+ function start(){if(!ctx)build();ctx.resume&&ctx.resume();var t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(VOL,t+3);
+  on=true;btn.classList.add('on');btn.setAttribute('aria-pressed','true');label()}
+ function stop(){if(!ctx)return;var t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+1.2);
+  setTimeout(function(){if(!on&&ctx&&ctx.suspend)ctx.suspend()},1400);on=false;btn.classList.remove('on');btn.setAttribute('aria-pressed','false');label()}
+ btn.onclick=function(){var w=!on;try{localStorage.setItem('kp_snd',w?'1':'0')}catch(e){}w?start():stop()};
+ // 이전에 켜 둔 방문자는 첫 클릭/키 입력 때 자동으로 이어서 재생(브라우저 정책상 입력 없이는 불가)
+ if(pref==='1'){var once=function(e){if(btn.contains(e.target))return;removeEventListener('pointerdown',once);removeEventListener('keydown',once);if(!on)start()};addEventListener('pointerdown',once);addEventListener('keydown',once)}
+ document.addEventListener('visibilitychange',function(){if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
+ var ls=document.querySelector('.lang-switch');if(ls)ls.addEventListener('click',function(){setTimeout(label,0)});
+ label();
+})();
+</script><style id="kp-stage7-css">/* ===== 7단계: 페이지 넘김 버튼(이전 / 홈으로 / 다음) 3색 ===== */
+.pager a:not(.ph){box-shadow:0 2px 8px rgba(15,35,66,.16);transition:transform .18s,box-shadow .18s,filter .18s}
+.pager a:not(.ph):hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,35,66,.26);filter:brightness(1.08)}
+.pager a:nth-child(1):not(.ph){background:#1d4f91;color:#fff;border-color:#163d73}
+.pager a:nth-child(2){background:#fbbf24;color:#3b2a05;border-color:#d99a06}
+.pager a:nth-child(3):not(.ph){background:#15803d;color:#fff;border-color:#0f6630}
+.pager a:nth-child(1):not(.ph):hover{background:#163d73;color:#fff;border-color:#163d73}
+.pager a:nth-child(2):hover{background:#f5b30f;color:#3b2a05;border-color:#d99a06}
+.pager a:nth-child(3):not(.ph):hover{background:#0f6630;color:#fff;border-color:#0f6630}
+</style><style id="kp-stage6-css">/* ===== 6단계: 하단 버튼 3색 구분 (파도=청록 / 헌화=장미 / 묵념=호박색) ===== */
+.kp-btn.kp-snd{background:rgba(14,100,116,.93);border-color:#5eead4;color:#ecfeff}
+.kp-btn.kp-snd:hover,.kp-btn.kp-snd:focus-visible{background:#0e7490;border-color:#99f6e4}
+.kp-btn.kp-snd .bars i{background:#a5f3fc}
+.kp-btn.kp-snd.on{border-color:#99f6e4;box-shadow:0 0 0 4px rgba(94,234,212,.25),0 4px 16px rgba(0,0,0,.25)}
+.kp-btn.kp-snd.on .bars i{background:#ccfbf1}
+#kpFl{background:rgba(159,18,57,.93);border-color:#fda4af;color:#fff1f2}
+#kpFl:hover,#kpFl:focus-visible{background:#be123c;border-color:#fecdd3}
+#kpFl small{color:#ffe4a8}
+#kpSi{background:rgba(146,64,14,.95);border-color:#fbbf24;color:#fffbeb}
+#kpSi:hover,#kpSi:focus-visible{background:#b45309;border-color:#fde68a}
+html.kp-day .kp-btn.kp-snd{animation:none}
+html.kp-day #kpFl{animation:pulse 3.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.kp-day #kpFl{animation:none}}
+</style></body>
 </html>
