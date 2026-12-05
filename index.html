@@ -290,7 +290,25 @@ section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35
  .hero::before,.tl-item.in::before{animation:none}
  .hero .big-date,.hero .badge,.hero h1,.hero p,.hero-btns,.rv,.tl-item{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
  .sec-head h2::after{transform:scaleX(1);transition:none}}
-</style></head>
+</style><style id="kp-update-css">
+/* ===== 홈페이지 업데이트: 협회소개/연혁/사업 카테고리 ===== */
+section [id^="ab-"], section [id^="mm-"] { scroll-margin-top: 90px; }
+.kp-subnav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+.kp-subnav a { background:#fff; border:1px solid var(--border); color:var(--navy); text-decoration:none; font-size:.84rem; font-weight:600; padding:6px 14px; border-radius:20px; cursor:pointer; transition:.15s; }
+.kp-subnav a:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
+.kp-stack { display:grid; gap:20px; margin-top:20px; }
+.kp-prose p { margin-bottom:12px; color:#334155; font-size:.95rem; line-height:1.85; word-break:keep-all; }
+.kp-prose p:last-child { margin-bottom:0; }
+.kp-lead { border-left:4px solid var(--gold-bright); }
+.kp-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+.kp-chip { background:#f1f5f9; border:1px solid #cbd5e1; color:var(--navy); font-size:.86rem; padding:5px 12px; border-radius:6px; line-height:1.5; }
+.kp-chip.core { background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700; }
+.kp-note { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:8px; padding:12px 16px; font-size:.9rem; line-height:1.7; }
+.kp-list { margin:6px 0 0 18px; color:#334155; font-size:.93rem; line-height:1.8; }
+.kp-list li { margin-bottom:4px; }
+.kp-sign { text-align:right; font-weight:700; color:var(--navy); margin-top:14px; }
+</style>
+</head>
 <body>
 
 <header>
@@ -386,10 +404,95 @@ section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35
 <section id="about">
   <div class="sec-head"><small>01. ABOUT ASSOCIATION</small><h2 data-i18n="sec1_title">협회소개 및 설립 목적</h2></div>
   <p class="sec-desc" data-i18n="sec1_desc">&ldquo;미래세대 공존을 위한 한일국교 정상화 및 동북아평화를 위하여&rdquo; &mdash; 동북아평화 K-Peace 범국민운동과 부산평화도시 범시민운동의 취지 아래, 김영주 회장과 김문길 고문을 비롯한 국내외 학자&middot;유족&middot;7대 주관단체 및 부산 90여 시민사회단체가 연대하여 진상규명, 유해봉환, 사자인권 확립 및 국립일제강제동원역사관 연계 인권&middot;평화 교육을 추진하고 있습니다.</p>
+  <div class="kp-subnav" aria-label="협회소개 바로가기">
+    <a onclick="document.getElementById('ab-greeting').scrollIntoView({behavior:'smooth'})">인사말</a>
+    <a onclick="document.getElementById('ab-intro').scrollIntoView({behavior:'smooth'})">협회 소개</a>
+    <a onclick="document.getElementById('ab-purpose').scrollIntoView({behavior:'smooth'})">목적</a>
+    <a onclick="document.getElementById('ab-orgs').scrollIntoView({behavior:'smooth'})">주관·참여단체</a>
+    <a onclick="document.getElementById('ab-partners').scrollIntoView({behavior:'smooth'})">K-Peace 파트너즈</a>
+    <a onclick="document.getElementById('ab-site').scrollIntoView({behavior:'smooth'})">홈페이지 안내</a>
+    <a onclick="document.getElementById('ab-org').scrollIntoView({behavior:'smooth'})">조직도·임원</a>
+    <a onclick="document.getElementById('officeMapCard').scrollIntoView({behavior:'smooth'})">오시는 길</a>
+  </div>
   <div class="grid-3">
     <div class="card"><span class="tag">MISSION 01</span><h3 data-i18n="m1_t">진상규명 및 사자인권 특별법</h3><p data-i18n="m1_d">승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.</p></div>
     <div class="card"><span class="tag">MISSION 02</span><h3 data-i18n="m2_t">마이즈루 유해 발굴 및 조국 봉환</h3><p data-i18n="m2_d">일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.</p></div>
     <div class="card"><span class="tag">MISSION 03</span><h3 data-i18n="m3_t">K-Peace 파트너즈 및 AI 기록보존</h3><p data-i18n="m3_d">마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.</p></div>
+  </div>
+
+
+  <div class="kp-stack">
+
+    <div class="card kp-lead kp-prose" id="ab-greeting">
+      <span class="tag">GREETING · 인사말</span>
+      <h3>추모협회 홈페이지 방문을 환영합니다</h3>
+      <p>본 협회는 우키시마호사건 희생자들의 원혼을 위령하고 그 참담한 역사를 재조명하여, 21세기 대한민국의 신문명을 K-Peace 평화운동으로 이끌어 남북평화통일과 새로운 세계사를 지향하는 동북아평화, 나아가 세계평화에 이바지하고자 합니다.</p>
+      <p>이 나라 근대역사의 심오한 흔적들을 뒤돌아보면서, 특히 점점 흐려져 가는 일제강점기의 식민시대는 결코 덮어둘 수 없는 원천적 질곡(桎梏)의 역사이며, 이를 올바른 이행기 정의로 바로 세워야 할 것입니다.</p>
+      <p>역사를 잊은 민족에게 미래는 없다고 했습니다. 그리고 대한민국은 세계사적인 인권국입니다. 지난날의 참혹한 역사를 결코 방치할 수 없으며, 81년 전 해저에 매몰된 수천 유해들을 조사·발굴하여 고국으로 봉환하고, 그 추모평화공원을 조성하여 역사 유적지로서 유네스코 세계기록유산에 등재함으로써 대한민국의 국민정신과 영원히 함께하고자 합니다.</p>
+      <p>사자(死者)인권이 방치된 대한민국의 인권유린을 더 이상 외면할 수 없는 것이 시대적 소명이며, 역사는 이제 막다른 전환점에 이르렀습니다.</p>
+      <p>K-Peace 평화운동이 미래 지향의 세계를 리드하는 국민정신을 고양하도록, 그 참혹한 아픔을 씻어내고 이 나라 근대역사가 잠재한 대한민국 국민정신의 뿌리를 재조명하여 금세기에 위대한 평화의 꽃을 피우고자 합니다.</p>
+      <p>시대적으로 엄중한 역사의 정의를, AI의 집단지성과 통합지능을 시민정신의 인문학과 함께하는 메타버스 시스템으로 구현하여, UN의 이행기 정의에 따르는 세계시민정신을 지향하며 부산을 평화의 거점도시로 승화시키는 일에 여러분과 함께 일익을 담당하고자 합니다.</p>
+      <p>우키시마호사건 희생자들의 추모사업을 통하여 이 나라 근대역사를 재창조하는 미래 지향의 K-Peace 평화운동을 여러분과 함께할 수 있기를 기원합니다. 감사합니다.</p>
+    </div>
+
+    <div class="card kp-prose" id="ab-intro">
+      <span class="tag">ABOUT · 협회 소개</span>
+      <h3>협회 소개 및 홈페이지 개설 배경</h3>
+      <p>본 협회는 2010년 창립하여 매년 위령제를 봉행하면서 일제 전범역사의 진상규명에 관하여 조사·연구하여 왔습니다. 2021년 추모협회가 새로운 변화를 모색하면서 ‘K-Peace 평화운동’의 로드맵을 제시하고 제1회 동북아평화국제컨퍼런스를 개최하였으며, 2022년 유족대표의 유골봉환 요청에 따라 한일민간평화교류를 지향하여 2023년 4월 마이즈루 역사 현장을 답사하고, 대통령실에 민관 유골 조사·발굴팀 구성을 국민제안하였습니다.</p>
+      <p>결국 협회는 위령제와 함께 특별히 ‘K-Peace 평화운동’을 위하여 ‘K-Peace 프로젝트’를 로드맵으로 삼아, 남북통일과 동북아평화, 나아가 세계평화를 위해 위대한 대한민국의 국민정신으로 세계사적 이행기 정의를 추구하는 글로벌 사회운동의 기틀을 마련하게 되었습니다.</p>
+      <p>이것은 본 협회가 시대적 소명에 의한 국민운동으로서 민관협치의 정책사업을 수행하는 제3의 사회적 역할을 실현함을 의미합니다.</p>
+      <p>이를 위하여 본 협회는 운영의 객관화와 전문화를 위해 AI시스템을 구축하고, 유기적 네트워크를 통한 집단지성체제를 운영 기조로 하는 고도의 전문 경영화를 추구합니다.</p>
+      <p>집단지성의 지적 공유를 위한 다양한 채널을 개설하고, 본 추모협회의 심벌인 평화를 위한 ‘K-Peace 파트너즈’를 구축하는 이러한 콘텐츠를 구현할 웹사이트로서, 다중 목적의 협회 인터넷사이트 구축을 기획하게 되었습니다.</p>
+    </div>
+
+    <div class="card kp-lead kp-prose" id="ab-purpose">
+      <span class="tag">PURPOSE · 추모협회의 목적</span>
+      <h3>추모협회의 목적</h3>
+      <p>우키시마호사건으로 희생된 8천여 영혼들을 위령하는 추모사업과, 왜곡된 역사를 바로잡아 역사관을 정립하여 유구한 한민족 정신의 뿌리가 될 선진조국에 대한 주체의식 고양 및 K-Peace 범국민운동에 의한 동북아평화에 기여함을 목적으로 합니다.</p>
+    </div>
+
+    <div class="grid-2" id="ab-orgs">
+      <div class="card">
+        <span class="tag">HOST ORGANIZATIONS · 주관단체</span>
+        <h3>주관단체</h3>
+        <div class="kp-chips">
+          <span class="kp-chip core">동북아평화&amp;우키시마호희생자추모협회 (중심단체)</span>
+          <span class="kp-chip">서부산시민협의회</span>
+          <span class="kp-chip">여성정책연구원</span>
+          <span class="kp-chip">부산안전실천시민연합</span>
+          <span class="kp-chip">부산여성연대회의</span>
+          <span class="kp-chip">한일문화연구소</span>
+          <span class="kp-chip">동서신인문정책연구원</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">PARTICIPATING ORGANIZATIONS · 참여단체</span>
+        <h3>참여단체</h3>
+        <p style="color:#334155; font-size:.95rem;">부산 90여 시민사회단체가 함께 참여하고 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="card kp-prose" id="ab-partners">
+      <span class="tag">K-PEACE PARTNERS · 파트너즈 소개</span>
+      <h3>추모협회의 ‘K-Peace 파트너즈’</h3>
+      <p>본 추모협회는 ‘K-Peace 파트너즈’를 통하여 범시민정신의 K-Peace 평화운동과 기업경영의 사회화를 통한 유기적인 범국민운동을 실현하고자 합니다. 이는 AI시스템이 핵심적으로 추구하는 ‘집단지성’ 체제에서 자원봉사정신과 재능기부, 기업의 사회화 및 사회적 기업 등 범국민정신으로 고도의 K-Peace 플랫폼을 완성시켜 나가려는 것입니다.</p>
+    </div>
+
+    <div class="card" id="ab-site">
+      <span class="tag">ABOUT THIS SITE · 홈페이지 안내</span>
+      <h3>홈페이지 운영 안내</h3>
+      <p style="margin-bottom:10px;"><strong>목적</strong> — 인터넷을 통하여 협회를 재조명하고 관련 정보를 사회화하여 국가발전과 나아가 세계평화 및 미래 지향의 신문명 발상에 기여하며, 희생자 및 유족 소식과 K-Peace 파트너즈 코너를 통하여 유기적인 공존에 이바지함을 본 홈페이지 운영의 목적으로 합니다.</p>
+      <p style="margin-bottom:10px;"><strong>구성</strong> — 인사말, 소개(협회 소개, 주관단체, 참여단체, 조직도, 임원구성), 목적, 연혁, 중요사업(개요), K-Peace 파트너즈, 희생자 및 유족 소식, 자료실, Q&amp;A 등</p>
+      <p style="margin-bottom:10px;"><strong>관리</strong> — 홈페이지의 전문적 운영과 관리를 위하여 AI시스템센터에서 운영계획을 수립하고 관련 플랫폼을 지원합니다.</p>
+      <div class="kp-note"><strong>요망사항</strong> — 개인이 보관하고 있는 협회 관련 사진이나 영상, 정보를 모아 센터로 연락해 주시기 바라며, 홈페이지 관련 많은 의견을 부탁드립니다.</div>
+    </div>
+
+    <div class="card" id="ab-org">
+      <span class="tag">ORGANIZATION · 조직도 · 임원구성</span>
+      <h3>조직도 및 임원구성</h3>
+      <div class="kp-note">조직도와 임원 명단은 확정 자료를 받는 대로 게재합니다.</div>
+    </div>
+
   </div>
 
   <div class="card" id="officeMapCard" style="margin-top:20px;">
@@ -435,9 +538,22 @@ section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35
   <div class="timeline">
     <div class="tl-item"><div class="tl-date">1945. 08. 24 (오후 5시 20분경)</div><div data-i18n="tl_1">오미나토항 출항 귀국선 우키시마호(4,730톤) 교토부 마이즈루만 시모사바카(下佐波賀) 앞바다 폭침 — 강제동원 조선인 노동자와 가족 수천 명 희생</div></div>
     <div class="tl-item" style="border-left:4px solid #0f766e;"><div class="tl-date" style="color:#0f766e;">1978. 08. 24 · 일본 마이즈루 시민사회 건립</div><div data-i18n="tl_2">사건 33년 만에 「우키시마마루 순난자 추도의 비 건립실행위원회」(현 「우키시마마루 순난자를 추도하는 모임」)와 마이즈루 시민·모금·교토부·마이즈루시 지원, 현지 중학교 미술교사들의 조각 제작으로 시모사바카 해변에 『우키시마마루 순난자 추도의 비』 건립</div></div>
-    <div class="tl-item"><div class="tl-date">1998. 08. 24 · 한국 내 위령제 시작</div><div data-i18n="tl_2b">김문길 고문 교수 주관으로 한국 내 우키시마호 희생자 위령제 봉행 시작</div></div>
-    <div class="tl-item"><div class="tl-date">2010. 08. 24 / 2011. 12. 29</div><div data-i18n="tl_3">우키시마호희생자추모협회 창립, 제1회 합동위령제(해군군악대 참여) 거행 및 비영리단체 공식 등록</div></div>
-    <div class="tl-item"><div class="tl-date">2021. 10. 13 ~ 2023. 04. 06</div><div data-i18n="tl_4">'동북아평화&amp;우키시마호희생자추모협회' 출범 및 KBS 취재팀과 마이즈루 순난의 비·서광사 유골 매장지 현장답사</div></div>
+    <div class="tl-item"><div class="tl-date">1998. 08. 24 이후 · 한국 내 위령제 시작</div><div data-i18n="tl_2b">김문길(고문) 교수 주관으로 위령제를 매년 봉행하며, 그동안 30여 년간 연구</div></div>
+    <div class="tl-item"><div class="tl-date">2010. 08. 24</div><div>일본 마이즈루 추도회에 부산시민단체 대표 15명(김희로 회장 인솔) 참배</div></div>
+    <div class="tl-item"><div class="tl-date">2011. 08. 24</div><div>제1회 합동위령제 (한국해군군악대 참여)</div></div>
+    <div class="tl-item"><div class="tl-date">2011. 12. 29</div><div>우키시마호폭침한국희생자추모협회 비영리단체 등록</div></div>
+    <div class="tl-item"><div class="tl-date">2015. 08. 14</div><div>부산시 ‘해방귀국선 재현행사’ 연계 추모제</div></div>
+    <div class="tl-item"><div class="tl-date">2021. 04. 05</div><div>우키시마호희생자 추모비 이전 (장소: 국립일제강제동원역사관 추모공원)</div></div>
+    <div class="tl-item"><div class="tl-date">2021. 08. 24</div><div>제10회 합동위령제 봉행</div></div>
+    <div class="tl-item"><div class="tl-date">2021. 10. 13</div><div>‘동북아평화&amp;우키시마호희생자추모협회’ 출범 (명칭 변경)</div></div>
+    <div class="tl-item"><div class="tl-date">2021. 12. 17</div><div>제1회 동북아평화국제학술컨퍼런스 창립포럼 (K-Peace 평화로드맵)</div></div>
+    <div class="tl-item"><div class="tl-date">2022. 01. 04</div><div>부산평화도시 조성에 관한 조례 제정 청원</div></div>
+    <div class="tl-item"><div class="tl-date">2022. 12. 13</div><div>제2회 동북아국제컨퍼런스 (일본 우키시마마루순난자추도모임 대표 초청)</div></div>
+    <div class="tl-item"><div class="tl-date">2023. 04. 03</div><div>일본 추모모임 초청 마이즈루 현장답사 (협회 9명, 중앙KBS TV 기자 3명)</div></div>
+    <div class="tl-item"><div class="tl-date">2023. 08. 08</div><div>K-Peace 부산평화도시 정책토론회 (부산일보와 공동주관)</div></div>
+    <div class="tl-item"><div class="tl-date">2023. 08. 09 ~</div><div>부산일보의 우키시마호사건 특별취재 및 연속 보도</div></div>
+    <div class="tl-item"><div class="tl-date">2023. 08. 24</div><div>제13회 우키시마호희생자 추모식 및 위령제</div></div>
+    <div class="tl-item"><div class="tl-date">2023. 09. 19</div><div>추모협회 전략워크숍(가덕도희망농원)에서 ‘사자(死者)인권’ 집중 논의</div></div>
     <div class="tl-item"><div class="tl-date">2024 ~ 2026</div><div data-i18n="tl_5">승선자 명부 검증 대응, 제5회 동북아평화국제컨퍼런스 개최 및 K-PEACE AI 디지털 아카이브 구축</div></div>
   </div>
 
@@ -518,6 +634,39 @@ section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35
     <div class="card"><span class="tag">MEMORIAL</span><h3 data-i18n="mem1_t">한·일 합동위령제 및 마이즈루 현지답사</h3><p data-i18n="mem1_d">매년 8월 24일 전후 부산과 교토부 마이즈루 현지를 오가며 유족과 한·일 시민사회가 함께하는 헌화·추모시 낭송·합동위령제를 개최하고 유골 매장지를 조사합니다.</p></div>
     <div class="card"><span class="tag">K-PEACE PROJECT</span><h3 data-i18n="mem2_t">부산추모평화공원 및 유네스코 기록유산 추진</h3><p data-i18n="mem2_d">부산항 제1부두 근대역사유적지 평화공원 조성, 마이즈루 역사평화관 건립, 그리고 우키시마호 진상규명 기록물의 유네스코 세계기록유산 등재를 추진합니다.</p></div>
   </div>
+
+  <div class="kp-stack">
+    <div class="card" id="mm-projects">
+      <span class="tag">K-PEACE PROJECT · 협회 사업</span>
+      <h3>협회 사업 (K-Peace 프로젝트)</h3>
+      <div class="kp-chips">
+        <span class="kp-chip">우키시마호희생자추모문화재</span><span class="kp-chip">K-Peace 범국민운동</span><span class="kp-chip">한일민간평화교류</span><span class="kp-chip">마이즈루 해저유해 조사·발굴·봉환</span><span class="kp-chip">부산추모평화공원(부산UN평화특구)</span><span class="kp-chip">남북평화통일 및 동북아평화운동</span><span class="kp-chip">동북아평화지원법 및 조례 제정</span><span class="kp-chip">부산항 제1부두 근대역사유적지 평화공원 조성</span><span class="kp-chip">한일 양국 정상의 평화상 수상</span><span class="kp-chip">UN 동북아평화결의안 채택</span><span class="kp-chip">부산-쿄토 마이즈루 평화결연</span><span class="kp-chip">마이즈루 우키시마호역사평화관 건립 및 유네스코 세계기록유산 등재</span><span class="kp-chip">수중위령비 등</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">MEMORIAL · 추모사업</span>
+        <h3>추모사업</h3>
+        <div class="kp-chips"><span class="kp-chip">위령제</span><span class="kp-chip">추모문화사업</span><span class="kp-chip">추모평화탑</span><span class="kp-chip">제1부두 근대역사유적지</span><span class="kp-chip">부산추모평화공원</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">R&amp;D</span>
+        <h3>R&amp;D</h3>
+        <div class="kp-chips"><span class="kp-chip">조사 및 연구</span><span class="kp-chip">정책개발</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">PEACE SCHOOL · 평화학교</span>
+        <h3>평화학교</h3>
+        <div class="kp-chips"><span class="kp-chip">전범역사 및 동북아평화역사 바로알기</span><span class="kp-chip">전범역사 탐방교육 및 민간교류</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">K-PEACE MOVEMENT · 범국민운동</span>
+        <h3>K-Peace 범국민운동</h3>
+        <div class="kp-chips"><span class="kp-chip">유해 조사·발굴·봉환</span><span class="kp-chip">유네스코 세계기록유산 등재(추모평화공원, 근대역사유적지)</span><span class="kp-chip">왜곡역사 진상규명</span><span class="kp-chip">민간평화교류(한·중·일)</span><span class="kp-chip">UN 동북아평화결의안</span><span class="kp-chip">홍보</span><span class="kp-chip">블랙쿠로시오(국민영화)</span><span class="kp-chip">노벨평화상</span><span class="kp-chip">한일해저터널</span><span class="kp-chip">남북평화토론회</span><span class="kp-chip">국민정신교육</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="conference">
@@ -526,6 +675,13 @@ section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35
     <div class="card"><span class="tag">CONFERENCE 01 · 이행기 정의</span><h3 data-i18n="conf1_t">K-Peace 평화로드맵과 한일 시민연대</h3><p data-i18n="conf1_d">동북아 과거사 청산과 이행기 정의(Transitional Justice) 실현을 위한 한·일 시민사회 공동 선언 및 평화도시 조례 제정 논의를 전개했습니다.</p></div>
     <div class="card"><span class="tag">CONFERENCE 02 · 승선자 명부 검증</span><h3 data-i18n="conf2_t">일본 정부 보관 승선자 명부 정밀 분석</h3><p data-i18n="conf2_d">일본 후생노동성 공개 승선자 명부의 누락·왜곡 실태를 한·일 연구자 및 탐사보도 언론인(후세 유진 등)과 함께 학술적으로 검증합니다.</p></div>
     <div class="card"><span class="tag">CONFERENCE 03 · 사자인권 법제화</span><h3 data-i18n="conf3_t">사자(死者)인권 특별법 및 유해봉환</h3><p data-i18n="conf3_d">미수습 희생자 유해의 국가 주도 조사·발굴과 조국 봉환을 위한 「우키시마호 희생자 진상규명 및 사자인권 특별법」 제정 방안을 도출합니다.</p></div>
+  </div>
+  <div class="kp-stack">
+    <div class="card">
+      <span class="tag">INTERNATIONAL CONFERENCE · 동북아평화국제컨퍼런스</span>
+      <h3>동북아평화국제컨퍼런스 주요 분야</h3>
+      <div class="kp-chips"><span class="kp-chip">전범역사 및 동북아평화역사 국제대회</span><span class="kp-chip">동북아인문학 연구</span><span class="kp-chip">동북아문화 및 경제권 공존과 공동번영 등</span></div>
+    </div>
   </div>
 </section>
 
@@ -919,7 +1075,7 @@ const I18N = {
     sec2_title: "우키시마호 사건과 협회 핵심 연표",
     tl_1: "오미나토항 출항 귀국선 우키시마호 교토부 마이즈루만 폭침 — 강제동원 조선인 노동자와 가족 수천 명 희생",
     tl_2: "사건 33년 만에 「우키시마마루 순난자 추도의 비 건립실행위원회」(현 「우키시마마루 순난자를 추도하는 모임」)와 마이즈루 시민·모금·교토부·마이즈루시 지원, 현지 중학교 미술교사들의 조각 제작으로 시모사바카 해변에 『우키시마마루 순난자 추도의 비』 건립",
-    tl_2b: "김문길 고문 교수 주관으로 한국 내 우키시마호 희생자 위령제 봉행 시작",
+    tl_2b: "김문길(고문) 교수 주관으로 위령제를 매년 봉행하며, 그동안 30여 년간 연구",
     tl_3: "우키시마호희생자추모협회 창립, 제1회 합동위령제(해군군악대 참여) 거행 및 비영리단체 공식 등록",
     tl_4: "'동북아평화&우키시마호희생자추모협회' 출범 및 KBS 취재팀과 마이즈루 서광사 유골 매장지 현장답사",
     tl_5: "승선자 명부 검증 대응, 제5회 동북아평화국제컨퍼런스 개최 및 K-PEACE AI 디지털 아카이브 구축",
