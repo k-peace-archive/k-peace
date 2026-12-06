@@ -308,6 +308,48 @@ section [id^="ab-"], section [id^="mm-"] { scroll-margin-top: 90px; }
 .kp-list li { margin-bottom:4px; }
 .kp-sign { text-align:right; font-weight:700; color:var(--navy); margin-top:14px; }
 </style>
+<style id="kp-menu-edge">
+/* 홈 메뉴 11개 카드: 색상·글자 차별화 */
+.menu-grid .menu-card { --c:#0f2342; --t:#e2e8f0; display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto; column-gap:14px; align-items:center;
+  position:relative; overflow:hidden; background:linear-gradient(135deg,#fff 50%,var(--t) 100%); border:1px solid var(--t); border-left:6px solid var(--c);
+  border-radius:4px 20px 4px 20px; padding:16px 18px; color:var(--c); box-shadow:0 3px 10px rgba(0,0,0,.06); transition:transform .2s, box-shadow .2s, background .2s, color .2s; }
+.menu-grid .menu-card::after { content:""; position:absolute; right:-18px; top:-18px; width:56px; height:56px; background:var(--c); opacity:.14; transform:rotate(45deg); transition:opacity .2s; }
+.menu-grid .menu-card .num { grid-row:1 / 3; font-family:Georgia,serif; font-size:2.1rem; font-weight:800; line-height:1; color:var(--c); min-width:44px; letter-spacing:-1px; transition:color .2s; }
+.menu-grid .menu-card > span[data-i18n] { grid-column:2; grid-row:1; font-size:1.06rem; font-weight:800; letter-spacing:-.2px; align-self:end; }
+.menu-grid .menu-card .en { grid-column:2; grid-row:2; font-size:.68rem; font-weight:700; letter-spacing:1.6px; color:var(--c); opacity:.7; align-self:start; transition:color .2s; }
+.menu-grid .menu-card .go { grid-column:3; grid-row:1 / 3; font-size:1.5rem; font-weight:700; color:var(--c); margin-left:0; transition:transform .2s, color .2s; }
+.menu-grid .menu-card:hover { transform:translateY(-4px) rotate(-.4deg); background:var(--c); color:#fff; box-shadow:0 12px 26px rgba(15,35,66,.22); }
+.menu-grid .menu-card:hover .num, .menu-grid .menu-card:hover .en, .menu-grid .menu-card:hover .go { color:#fff; opacity:1; }
+.menu-grid .menu-card:hover::after { opacity:.25; }
+.menu-grid .menu-card:hover .go { transform:translateX(4px); }
+.menu-grid .menu-card:nth-child(1) { --c:#1e40af; --t:#dbeafe; }
+.menu-grid .menu-card:nth-child(2) { --c:#92400e; --t:#fef3c7; }
+.menu-grid .menu-card:nth-child(3) { --c:#6d28d9; --t:#ede9fe; }
+.menu-grid .menu-card:nth-child(4) { --c:#be123c; --t:#ffe4e6; }
+.menu-grid .menu-card:nth-child(5) { --c:#0369a1; --t:#e0f2fe; }
+.menu-grid .menu-card:nth-child(6) { --c:#c2410c; --t:#ffedd5; }
+.menu-grid .menu-card:nth-child(7) { --c:#be185d; --t:#fce7f3; }
+.menu-grid .menu-card:nth-child(8) { --c:#15803d; --t:#dcfce7; }
+.menu-grid .menu-card:nth-child(9) { --c:#0e7490; --t:#cffafe; }
+.menu-grid .menu-card:nth-child(10) { --c:#a21caf; --t:#fae8ff; }
+.menu-grid .menu-card:nth-child(11) { --c:#0f766e; --t:#ccfbf1; }
+</style>
+<style id="kp-stat-edge">
+/* 홈 상단 통계 카드 4개: 색상·글자 차별화 (메뉴 카드와 동일 스타일) */
+.stats .stat-card { --c:#0f2342; --t:#e2e8f0; position:relative; overflow:hidden; background:linear-gradient(135deg,#fff 50%,var(--t) 100%);
+  border:1px solid var(--t); border-top:6px solid var(--c); border-radius:4px 20px 4px 20px; padding:20px 18px 16px; box-shadow:0 4px 14px rgba(15,35,66,.10);
+  transition:transform .2s, box-shadow .2s, background .2s; }
+.stats .stat-card::after { content:""; position:absolute; right:-18px; top:-18px; width:56px; height:56px; background:var(--c); opacity:.14; transform:rotate(45deg); transition:opacity .2s; }
+.stats .stat-card strong { font-family:Georgia,serif; font-size:1.55rem; font-weight:800; letter-spacing:-.5px; color:var(--c); margin-bottom:6px; transition:color .2s; }
+.stats .stat-card span { display:block; font-size:.82rem; font-weight:700; letter-spacing:.3px; color:var(--c); opacity:.85; transition:color .2s; }
+.stats .stat-card:hover { transform:translateY(-4px) rotate(-.4deg); background:var(--c); box-shadow:0 12px 26px rgba(15,35,66,.22); }
+.stats .stat-card:hover strong, .stats .stat-card:hover span { color:#fff; opacity:1; }
+.stats .stat-card:hover::after { opacity:.25; }
+.stats .stat-card:nth-child(1) { --c:#be123c; --t:#ffe4e6; }
+.stats .stat-card:nth-child(2) { --c:#1e40af; --t:#dbeafe; }
+.stats .stat-card:nth-child(3) { --c:#6d28d9; --t:#ede9fe; }
+.stats .stat-card:nth-child(4) { --c:#0f766e; --t:#ccfbf1; }
+</style>
 </head>
 <body>
 
@@ -387,17 +429,17 @@ section [id^="ab-"], section [id^="mm-"] { scroll-margin-top: 90px; }
 <div class="home-menu home-only">
   <div class="sec-head"><small>MENU</small><h2 data-i18n="menu_title">홈페이지 안내</h2></div>
   <div class="menu-grid">
-    <a class="menu-card" href="#about"><span class="num">01</span><span data-i18n="mn_1">협회소개</span><span class="go">›</span></a>
-    <a class="menu-card" href="#history"><span class="num">02</span><span data-i18n="mn_2">우키시마호 역사</span><span class="go">›</span></a>
-    <a class="menu-card" href="#rite"><span class="num">03</span><span data-i18n="mn_3">추모위령제</span><span class="go">›</span></a>
-    <a class="menu-card" href="#memorial"><span class="num">04</span><span data-i18n="mn_4">추모사업</span><span class="go">›</span></a>
-    <a class="menu-card" href="#conference"><span class="num">05</span><span data-i18n="mn_5">국제컨퍼런스</span><span class="go">›</span></a>
-    <a class="menu-card" href="#archive"><span class="num">06</span><span data-i18n="mn_6">언론보도 자료실</span><span class="go">›</span></a>
-    <a class="menu-card" href="#gallery"><span class="num">07</span><span data-i18n="mn_7">사진첩</span><span class="go">›</span></a>
-    <a class="menu-card" href="#notice"><span class="num">08</span><span data-i18n="mn_8">공지사항</span><span class="go">›</span></a>
-    <a class="menu-card" href="#sns"><span class="num">09</span><span data-i18n="mn_9">SNS 채널</span><span class="go">›</span></a>
-    <a class="menu-card" href="#support"><span class="num">10</span><span data-i18n="mn_10">후원·참여안내</span><span class="go">›</span></a>
-    <a class="menu-card" href="#japan" style="border-left-color:#0d9488;"><span class="num" style="color:#0f766e;">11</span><span data-i18n="mn_11">일본 추모협회</span><span class="go" style="color:#0f766e;">›</span></a>
+    <a class="menu-card" href="#about"><span class="num">01</span><span data-i18n="mn_1">협회소개</span><span class="en">ABOUT</span><span class="go">›</span></a>
+    <a class="menu-card" href="#history"><span class="num">02</span><span data-i18n="mn_2">우키시마호 역사</span><span class="en">HISTORY</span><span class="go">›</span></a>
+    <a class="menu-card" href="#rite"><span class="num">03</span><span data-i18n="mn_3">추모위령제</span><span class="en">MEMORIAL RITE</span><span class="go">›</span></a>
+    <a class="menu-card" href="#memorial"><span class="num">04</span><span data-i18n="mn_4">추모사업</span><span class="en">PROJECTS</span><span class="go">›</span></a>
+    <a class="menu-card" href="#conference"><span class="num">05</span><span data-i18n="mn_5">국제컨퍼런스</span><span class="en">CONFERENCE</span><span class="go">›</span></a>
+    <a class="menu-card" href="#archive"><span class="num">06</span><span data-i18n="mn_6">언론보도 자료실</span><span class="en">PRESS ARCHIVE</span><span class="go">›</span></a>
+    <a class="menu-card" href="#gallery"><span class="num">07</span><span data-i18n="mn_7">사진첩</span><span class="en">GALLERY</span><span class="go">›</span></a>
+    <a class="menu-card" href="#notice"><span class="num">08</span><span data-i18n="mn_8">공지사항</span><span class="en">NOTICE</span><span class="go">›</span></a>
+    <a class="menu-card" href="#sns"><span class="num">09</span><span data-i18n="mn_9">SNS 채널</span><span class="en">SNS</span><span class="go">›</span></a>
+    <a class="menu-card" href="#support"><span class="num">10</span><span data-i18n="mn_10">후원·참여안내</span><span class="en">SUPPORT</span><span class="go">›</span></a>
+    <a class="menu-card" href="#japan"><span class="num">11</span><span data-i18n="mn_11">일본 추모협회</span><span class="en">JAPAN</span><span class="go">›</span></a>
   </div>
 </div>
 
