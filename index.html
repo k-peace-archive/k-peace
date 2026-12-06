@@ -396,6 +396,46 @@ section [id^="ab-"], section [id^="mm-"] { scroll-margin-top: 90px; }
     #conference .card { padding: 16px; }
   }
 </style>
+<style id="kp-page-bg">
+/* 징검다리 배경: 두 가지 바탕(A: 협회소개형 / B: 일본추모협회형)을 페이지마다 번갈아 사용. 눈 피로를 줄이기 위해 저채도·저대비 */
+body { transition: background-color .4s ease; }
+body[data-page="about"],
+body[data-page="rite"],
+body[data-page="conference"],
+body[data-page="archive"],
+body[data-page="sns"],
+body[data-page="japan"] { background-color:#e9eff7; background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27%3E%3Cg fill=%27%231e40af%27 fill-opacity=%27.12%27 stroke=%27none%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%271.3%27/%3E%3C/g%3E%3C/svg%3E"); background-repeat:repeat; }
+body[data-page="history"],
+body[data-page="memorial"],
+body[data-page="gallery"],
+body[data-page="notice"],
+body[data-page="support"] { background-color:#e6e9f4; background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2720%27 viewBox=%270 0 40 20%27%3E%3Cg fill=%27none%27 stroke=%27%233730a3%27 stroke-opacity=%27.10%27 stroke-width=%271%27%3E%3Cpath d=%27M0 20a20 20 0 0 1 40 0%27/%3E%3Cpath d=%27M10 20a10 10 0 0 1 20 0%27/%3E%3C/g%3E%3C/svg%3E"); background-repeat:repeat; }
+body[data-page="about"] .sec-head small,
+body[data-page="rite"] .sec-head small,
+body[data-page="conference"] .sec-head small,
+body[data-page="archive"] .sec-head small,
+body[data-page="sns"] .sec-head small,
+body[data-page="japan"] .sec-head small { color:#1e40af; }
+body[data-page="history"] .sec-head small,
+body[data-page="memorial"] .sec-head small,
+body[data-page="gallery"] .sec-head small,
+body[data-page="notice"] .sec-head small,
+body[data-page="support"] .sec-head small { color:#3730a3; }
+body[data-page="about"] .sec-head h2::after,
+body[data-page="rite"] .sec-head h2::after,
+body[data-page="conference"] .sec-head h2::after,
+body[data-page="archive"] .sec-head h2::after,
+body[data-page="sns"] .sec-head h2::after,
+body[data-page="japan"] .sec-head h2::after { background:linear-gradient(90deg,#1e40af,transparent); }
+body[data-page="history"] .sec-head h2::after,
+body[data-page="memorial"] .sec-head h2::after,
+body[data-page="gallery"] .sec-head h2::after,
+body[data-page="notice"] .sec-head h2::after,
+body[data-page="support"] .sec-head h2::after { background:linear-gradient(90deg,#3730a3,transparent); }
+/* 8.24 추모의 날(흑백 모드)에는 차분한 회색 배경 유지 */
+html.kp-day body[data-page] { background-color:#e6e4de; background-image:none; }
+@media print { body[data-page] { background:#fff !important; } }
+</style>
 </head>
 <body>
 
@@ -1761,6 +1801,7 @@ renderGallery();
     let id = (location.hash || '#home').slice(1);
     if (!PAGES.includes(id)) id = 'home';
     document.body.classList.toggle('on-home', id === 'home');
+    document.body.setAttribute('data-page', id);
     document.querySelectorAll('section').forEach(s => s.classList.toggle('cur', s.id === id));
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
     if (typeof closeModal === 'function') closeModal();
