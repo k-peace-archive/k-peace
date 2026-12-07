@@ -349,7 +349,7 @@ section [id^="ab-"], section [id^="mm-"] { scroll-margin-top: 90px; }
 .stats .stat-card:nth-child(2) { --c:#1e40af; --t:#dbeafe; }
 .stats .stat-card:nth-child(3) { --c:#6d28d9; --t:#ede9fe; }
 .stats .stat-card:nth-child(4) { --c:#0369a1; --t:#e0f2fe; }
-.stats .stat-card:nth-child(5) { --c:#c2410c; --t:#ffedd5; }
+.stats .stat-card:nth-child(5) { --c:#0f766e; --t:#ccfbf1; }
 .stats a.stat-card { display:block; text-decoration:none; cursor:pointer; }
 .stats a.stat-card strong { font-size:1.4rem; }
 .stats a.stat-card span::after { content:"  ›"; font-weight:800; }
@@ -522,7 +522,7 @@ html.kp-day body[data-page] { background-color:#e6e4de; background-image:none; }
   <a class="stat-card" href="#history"><strong>1998~2026</strong><span data-i18n="stat_2">부산·마이즈루 한일 합동 추모 여정</span></a>
   <a class="stat-card" href="#rite"><strong data-i18n="stat_5_val">제16회 봉행</strong><span data-i18n="stat_5">우키시마호 희생자 합동위령제</span></a>
   <a class="stat-card" href="#conference"><strong data-i18n="stat_3_val">제5회 개최</strong><span data-i18n="stat_3">동북아평화국제컨퍼런스</span></a>
-  <a class="stat-card" href="#archive"><strong id="statDbCount">30건 등재</strong><span data-i18n="stat_4">디지털 아카이브 DB</span></a>
+  <a class="stat-card" href="#japan"><strong data-i18n="stat_6_val">한·일 연대</strong><span data-i18n="stat_6">일본 추모협회와 함께하는 추모</span></a>
 </div>
 
 
@@ -1383,6 +1383,8 @@ const I18N = {
     stat_1: "교토부 마이즈루만 침몰 비극", stat_2: "부산·마이즈루 한일 합동 추모 여정", stat_3_val: "제5회 개최", stat_3: "동북아평화국제컨퍼런스", stat_4: "디지털 아카이브 DB",
     stat_5_val: "제16회 봉행",
     stat_5: "우키시마호 희생자 합동위령제",
+    stat_6_val: "한·일 연대",
+    stat_6: "일본 추모협회와 함께하는 추모",
     sec1_title: "협회소개 및 설립 목적",
     sec1_desc: "&ldquo;미래세대 공존을 위한 한일국교 정상화 및 동북아평화를 위하여&rdquo; &mdash; 동북아평화 K-Peace 범국민운동과 부산평화도시 범시민운동의 취지 아래, 김영주 회장과 김문길 고문을 비롯한 국내외 학자&middot;유족&middot;7대 주관단체 및 부산 90여 시민사회단체가 연대하여 진상규명, 유해봉환, 사자인권 확립 및 국립일제강제동원역사관 연계 인권&middot;평화 교육을 추진하고 있습니다.",
     m1_t: "진상규명 및 사자인권 특별법", m1_d: "승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.",
@@ -1414,6 +1416,8 @@ const I18N = {
     stat_1: "京都府舞鶴湾沈没の悲劇", stat_2: "釜山・舞鶴 韓日合同追悼の歩み", stat_3_val: "第5回開催", stat_3: "東北アジア平和国際カンファレンス", stat_4: "デジタルアーカイブDB",
     stat_5_val: "第16回 執り行い",
     stat_5: "浮島丸犠牲者 合同慰霊祭",
+    stat_6_val: "日韓連帯",
+    stat_6: "日本の追悼の会と共に歩む追悼",
     sec1_title: "協会紹介および設立目的",
     sec1_desc: "金永柱（キム・ヨンジュ）会長と金文吉（キム・ムンギル）顧問をはじめ、韓国内外の学者・遺族・釜山90余りの市民社会団体が連帯し、浮島丸真相究明と死者人権の確立を推進しています。",
     m1_t: "真相究明および死者人権特別法", m1_d: "乗船者名簿の検証、爆沈原因の究明、「浮島丸犠牲者真相究明および死者人権特別法」制定と東北アジア平和支援法の立法を推進します。",
@@ -1445,6 +1449,8 @@ const I18N = {
     stat_1: "Maizuru Bay Sinking Tragedy", stat_2: "Busan-Maizuru Joint Memorial Journey", stat_3_val: "5th Session", stat_3: "Intl. Peace Conference", stat_4: "Digital Archive Records",
     stat_5_val: "16th Rite",
     stat_5: "Ukishima-maru Memorial Rite",
+    stat_6_val: "Korea–Japan Solidarity",
+    stat_6: "Together with Japan’s memorial association",
     sec1_title: "About the Association & Founding Mission",
     sec1_desc: "Led by Chairman Kim Young-joo, Advisor Prof. Kim Moon-gil, scholars, bereaved families, and over 90 civic organizations in Busan working together for historical justice.",
     m1_t: "Truth-Finding & Posthumous Human Rights Act", m1_d: "Verifying passenger manifests, investigating the sinking, and advocating for the Special Act on Ukishima-maru Truth-Finding & Posthumous Human Rights.",
@@ -2301,10 +2307,6 @@ function riteOpenArchive(){
   if (typeof setMediaTab === 'function') setMediaTab('ALL'); else if (typeof renderTable === 'function') renderTable();
 }
 riteYear('2026');
-</script>
-<script>
-/* 대문 '등재 건수'는 자료실 DB 건수와 자동으로 맞춤 */
-(function(){ try { var el=document.getElementById('statDbCount'); if (el && typeof ARCHIVE_DATA!=='undefined') el.textContent = ARCHIVE_DATA.length + '건 등재'; } catch(e){} })();
 </script>
 </body>
 </html>
