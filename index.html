@@ -1971,14 +1971,28 @@ renderGallery();
     const cv = ban.querySelector('canvas');
     banners.push({ id, sec, th, ban, cv, ctx: cv.getContext('2d'), w: 0, h: 0, P: null });
 
-    // 사진이 있으면 배경에 은은하게 (파일명 접두어: maizuru_ / memorial_ / conf_ ; 사진첩은 전체)
-    if (th.photo !== null && typeof GALLERY_ITEMS !== 'undefined') {
-      const pics = GALLERY_ITEMS.map(g => g.src).filter(s => th.photo === '' || s.split('/').pop().toLowerCase().startsWith(th.photo)).sort(() => Math.random() - .5).slice(0, 6);
-      const ok = []; let left = pics.length; const box = ban.querySelector('.pb-bg');
-      const go = () => { if (!ok.length) return; const sl = ok.map(s => { const d = document.createElement('div'); d.className = 'slide'; d.style.backgroundImage = `url("${s}")`; box.appendChild(d); return d; }); let i = 0; sl[0].classList.add('on'); if (sl.length > 1 && !reduce) setInterval(() => { sl[i].classList.remove('on'); i = (i + 1) % sl.length; sl[i].classList.add('on'); }, 7000); };
-      if (!left) return;
-      pics.forEach(s => { const im = new Image(); im.onload = () => { ok.push(s); if (!--left) go(); }; im.onerror = () => { if (!--left) go(); }; im.src = s; });
-    }
+    // 사진 배경(은은하게): 해당 분류 사진을 우선 쓰고, 없으면 사진첩 전체에서 무작위 선택. 페이지를 처음 열 때 불러와 속도를 보호함
+    const bn = banners[banners.length - 1];
+    bn.load = () => {
+      if (typeof GALLERY_ITEMS === 'undefined' || !GALLERY_ITEMS.length) return;
+      const CAT = { history: '03_', japan: '03_', rite: '01_', memorial: '02_', conference: '04_', about: '05_' };
+      const want = CAT[id] || '';
+      let pool = GALLERY_ITEMS.filter(g => (want && (g.cat || '').indexOf(want) === 0) || (th.photo && g.src.split('/').pop().toLowerCase().indexOf(th.photo) === 0));
+      if (!pool.length) pool = GALLERY_ITEMS.slice();
+      pool = pool.sort(() => Math.random() - .5).slice(0, 6);
+      const box = ban.querySelector('.pb-bg'), ok = []; let left = pool.length;
+      const go = () => {
+        if (!ok.length) return;
+        const sl = ok.map(s => { const d = document.createElement('div'); d.className = 'slide'; d.style.backgroundImage = `url("${s}")`; box.appendChild(d); return d; });
+        let i = 0; sl[0].classList.add('on');
+        if (sl.length > 1 && !reduce) setInterval(() => { sl[i].classList.remove('on'); i = (i + 1) % sl.length; sl[i].classList.add('on'); }, 7000);
+      };
+      const done = () => { if (!--left) go(); };
+      pool.forEach(g => {
+        const tryLoad = (src, alt) => { const im = new Image(); im.onload = () => { ok.push(src); done(); }; im.onerror = () => { if (alt) tryLoad(alt, ''); else done(); }; im.src = src; };
+        tryLoad(g.src, g.alt || '');
+      });
+    };
   });
 
   function fit(b) {
@@ -1992,6 +2006,7 @@ renderGallery();
   const t0 = performance.now();
   function frame(now) {
     const b = banners.find(x => x.sec.classList.contains('cur'));
+    if (b && b.load && !b.loaded) { b.loaded = true; b.load(); }
     if (b && !document.hidden && fit(b)) { b.ctx.clearRect(0, 0, b.w, b.h); b.th.draw(b.ctx, b.w, b.h, (now - t0) / 1000, b.P); }
     if (!reduce) requestAnimationFrame(frame);
   }
