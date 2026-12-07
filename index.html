@@ -292,7 +292,7 @@ section .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35
  .sec-head h2::after{transform:scaleX(1);transition:none}}
 </style><style id="kp-update-css">
 /* ===== 홈페이지 업데이트: 협회소개/연혁/사업 카테고리 ===== */
-section [id^="ab-"], section [id^="mm-"] { scroll-margin-top: 90px; }
+section [id^="ab-"], section [id^="mm-"], section [id^="hs-"] { scroll-margin-top: 90px; }
 .kp-subnav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
 .kp-subnav a { background:#fff; border:1px solid var(--border); color:var(--navy); text-decoration:none; font-size:.84rem; font-weight:600; padding:6px 14px; border-radius:20px; cursor:pointer; transition:.15s; }
 .kp-subnav a:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
@@ -676,8 +676,59 @@ html.kp-day body[data-page] { background-color:#e6e4de; background-image:none; }
 </section>
 
 <section id="history">
-  <div class="sec-head"><small>02. UKISHIMA-MARU HISTORY</small><h2 data-i18n="sec2_title">우키시마호 사건과 한·일 시민 추모 연표</h2></div>
-  <div class="timeline">
+  <div class="sec-head"><small>02. UKISHIMA-MARU HISTORY</small><h2 data-i18n="sec2_title">우키시마호 사건의 전말과 한·일 시민 추모 연표</h2></div>
+  <p class="sec-desc">1945년 8월 24일 오후 5시 20분경, 광복의 기쁨 속에 조국 부산으로 향하던 귀국선 우키시마호(浮島丸, 4,730톤)가 일본 교토부 마이즈루만 시모사바카 앞바다에서 원인 모를 대폭발과 함께 침몰하여 수천 명의 강제동원 조선인 노동자와 가족이 희생된 해방 직후 최대의 비극입니다.</p>
+  <div class="kp-subnav" aria-label="우키시마호 역사 바로가기">
+    <a onclick="document.getElementById('hs-overview').scrollIntoView({behavior:'smooth'})">사건 개요·제원</a>
+    <a onclick="document.getElementById('hs-chrono').scrollIntoView({behavior:'smooth'})">출항에서 폭침까지 (전말)</a>
+    <a onclick="document.getElementById('hs-issues').scrollIntoView({behavior:'smooth'})">5대 핵심 쟁점·진상규명</a>
+    <a onclick="document.getElementById('hs-timeline').scrollIntoView({behavior:'smooth'})">사건·추모 핵심 연표</a>
+    <a onclick="document.getElementById('hs-monument').scrollIntoView({behavior:'smooth'})">마이즈루 순난의 비</a>
+  </div>
+
+  <!-- 사건 개요 -->
+  <div class="card" id="hs-overview" style="border-left:4px solid #be123c;">
+    <span class="tag" style="color:#be123c;">INCIDENT OVERVIEW · 우키시마호 사건 개요</span>
+    <h3>해방 9일 만의 비극: 우키시마호(浮島丸)는 어떤 배였는가</h3>
+    <div class="kp-prose">
+      <p>우키시마호(浮島丸)는 1937년 오사카상선(大阪商船)의 오키나와 항로 여객·화물선(총톤수 4,730톤, 전장 113.5m)으로 건조된 뒤, 태평양전쟁 시기 구 일본 해군에 징용되어 특설함정(해군 수송선)으로 개조·운용된 선박입니다.</p>
+      <p>1945년 8월 15일 일제 패망 직후, 일본 아오모리현 시모키타반도(오미나토 해군경비부 관할 군사시설·비행장·철도 공사장 등)에 강제동원되었던 조선인 노동자와 그 가족들은 조국 해방의 소식을 듣고 귀국길에 올랐습니다. 일본 해군은 &ldquo;부산항으로 직접 귀환시켜 주겠다&rdquo;며 이들을 우키시마호에 승선시켰으나, 배는 당초 목적지인 부산이 아닌 교토부 마이즈루만(舞鶴湾)으로 뱃머리를 돌렸고, 1945년 8월 24일 오후 5시 20분경 기항 직전 선체 중앙부의 거대한 폭발과 함께 두 동강 나며 침몰했습니다.</p>
+    </div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card"><span class="tag">발생 일시 및 장소</span><p><strong>1945년 8월 24일 17:20경</strong><br>일본 교토부 마이즈루만 시모사바카(下佐波賀) 앞바다 약 300~500m 해상</p></div>
+      <div class="card"><span class="tag">선박 제원 및 소속</span><p><strong>구 일본 해군 특설함정 우키시마마루</strong><br>총톤수 4,730톤 · 전장 113.5m · 오미나토 해군경비부 관할</p></div>
+      <div class="card"><span class="tag">출항지 및 항로 이탈</span><p><strong>아오모리현 오미나토항 출항 (8.22)</strong><br>당초 부산항 직행 안내 → 동해 연안 남하 중 마이즈루만으로 급선회</p></div>
+      <div class="card"><span class="tag">승선 및 희생 규모 (추모협회·유족 추산)</span><p><strong>승선 약 7,500~8,000여 명 · 희생 수천 명</strong><br>일 정부 공식 발표(승선 3,735명·사망 524명)와 큰 괴리 → 명부 검증 진행</p></div>
+    </div>
+  </div>
+
+  <!-- 사건의 전말 -->
+  <div id="hs-chrono" style="margin-top:34px;">
+    <div class="sec-head"><small>CHRONOLOGY OF THE TRAGEDY · 사건의 전말 (출항에서 침몰까지)</small><h2 style="font-size:1.2rem;">1945년 8월 21일 ~ 8월 24일, 나흘간의 행적</h2></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">1단계 · 승선 집결 (8월 21일~22일)</div><div><strong>오미나토항 집결과 부산 귀국 약속</strong><p style="margin-top:5px;font-size:.91rem;color:#475569;">일제 패망 직후 시모키타반도 군사기지 건설 현장에 동원됐던 조선인 노동자와 부녀자·어린이 등 가족들이 &ldquo;부산으로 데려다준다&rdquo;는 일본 해군의 통보에 따라 아오모리현 오미나토(大湊)항에 집결했습니다. 정원을 크게 초과한 수천 명이 선창(화물칸)과 갑판까지 가득 메운 채 승선했습니다.</p></div></div>
+      <div class="tl-item"><div class="tl-date">2단계 · 출항과 의문의 회항 (8월 22일~24일)</div><div><strong>쓰가루 해협 통과 후 마이즈루만 진입</strong><p style="margin-top:5px;font-size:.91rem;color:#475569;">8월 22일 밤 오미나토항을 출항한 우키시마호는 쓰가루 해협을 지나 동해 연안을 따라 남하했습니다. 그러나 부산으로 향해야 할 배가 8월 24일 돌연 혼슈 중부 교토부의 군항 마이즈루만 안쪽으로 방향을 틀어 진입했습니다.</p></div></div>
+      <div class="tl-item"><div class="tl-date">3단계 · 대폭발과 침몰 (8월 24일 17:20경)</div><div><strong>시모사바카 앞바다 폭침 참극</strong><p style="margin-top:5px;font-size:.91rem;color:#475569;">마이즈루만 시모사바카 해안에서 약 300~500m 떨어진 해상에 이르렀을 때, 선체 중앙부(기관실·선창 부근)에서 굉음과 함께 거대한 물기둥이 치솟았습니다. 선체는 순식간에 V자로 꺾여 두 동강 난 채 가라앉았고, 선창에 있던 수많은 조선인들이 탈출하지 못한 채 수장되었습니다.</p></div></div>
+      <div class="tl-item"><div class="tl-date">4단계 · 사고 직후와 은폐 의혹 (1945년 8월 말~)</div><div><strong>해안 표류 시신과 일본 정부의 축소 발표</strong><p style="margin-top:5px;font-size:.91rem;color:#475569;">사고 직후 마이즈루 현지 주민들이 필사적으로 구조에 나섰으나 희생자는 수천 명에 달했습니다. 그러나 일본 정부는 &ldquo;미군이 부설한 기뢰에 접촉해 침몰한 우발 사고&rdquo;이자 &ldquo;조선인 사망자 524명, 일본 해군 승무원 25명 사망&rdquo;이라고 축소 발표하고 진상 자료를 장기간 비공개했습니다.</p></div></div>
+    </div>
+  </div>
+
+  <!-- 5대 핵심 쟁점 -->
+  <div id="hs-issues" style="margin-top:34px;">
+    <div class="sec-head"><small>KEY ISSUES &amp; FACT-FINDING · 5대 핵심 쟁점과 진상규명 과제</small><h2 style="font-size:1.2rem;">왜 &lsquo;우발적 기뢰 사고&rsquo;가 아닌 &lsquo;계획적 폭침&rsquo;인가 — 미해결 진실</h2></div>
+    <div class="kp-stack">
+      <div class="card"><h3>① 기뢰 접촉설 vs. 선체 내부 고의 폭침설</h3><p>일본 정부는 미군 기뢰(자기감응기뢰) 접촉 사고라 주장해 왔으나, 생존자들과 현지 목격자들은 &ldquo;선체 밑바닥 외부 충격이 아니라 배 내부(선창·기관실)에서 폭발이 일어났고, 폭발 직전 일부 일본 해군 승무원들이 구명정과 짐을 챙겨 먼저 이탈했다&rdquo;고 일관되게 증언했습니다. 일본 해군 기밀 문서 파기 의혹과 맞물려 고의 폭침 여부는 핵심 규명 과제입니다.</p></div>
+      <div class="card"><h3>② 부산 직행 약속을 어긴 마이즈루만 회항 미스터리</h3><p>출항 당시 &lsquo;부산 직항&rsquo;을 공언했던 우키시마호가 왜 항로를 이탈해 기뢰 위험 해역으로 알려진 마이즈루만에 들어갔는지 명확한 명령 계통과 사유가 밝혀지지 않았습니다. 연합군(GHQ)의 항해 금지 지시 때문이라는 일본 측 해명과, 기밀 시설 노동자 송환 회피 및 선박 처분 목적이었다는 의혹이 첨예하게 대립합니다.</p></div>
+      <div class="card"><h3>③ 승선 인원 및 희생자 규모 축소와 &lsquo;승선자 명부&rsquo; 검증</h3><p>일본 정부는 1950년대 조사에서 승선자 3,735명·사망자 524명이라 발표했으나, 생존자와 유족회·추모협회는 승선 인원이 7,500~8,000여 명, 희생자가 수천 명(약 5,000명 이상)에 이른다고 봅니다. 일본 정부가 80년 가까이 &ldquo;소실됐다&rdquo;고 주장하던 승선자 명부 문건(75건)이 2024년 9월 이후 일부 공개되면서, 누락·중복·오기를 가려내는 정밀 검증이 진행 중입니다.</p></div>
+      <div class="card"><h3>④ 1950년 인양 선체 처리와 미수습 유해의 조국 봉환</h3><p>1950년(쇼와 25년) 침몰한 우키시마호 선체가 인양되어 고철로 해체·매각되는 과정에서 발견된 수많은 유골은 유족에게 온전히 인도되지 못한 채 도쿄 유텐지(祐天寺)와 마이즈루 서광사(瑞光寺) 등에 분산 안치되거나 해저에 남았습니다. 추모협회는 한·일 공동 해저·유골 조사 및 조국 봉환을 촉구하고 있습니다.</p></div>
+      <div class="card"><h3>⑤ 교토지법 판결(2001)과 &lsquo;사자(死者)인권 특별법&rsquo; 입법 과제</h3><p>1992년 한국인 생존자·유족 80명이 제기한 손해배상·공식사죄 소송에서 2001년 교토지방재판소는 일본 정부의 안전배려의무 위반을 인정해 생존자 15명에게 배상을 명령했으나, 2003년 오사카고등재판소가 이를 파기하고 2004년 최고재판소가 상고를 기각했습니다. 이에 한국 국회 차원의 「우키시마호 희생자 진상규명 및 사자(死者)인권 특별법」 제정이 시급한 과제로 추진되고 있습니다.</p></div>
+    </div>
+  </div>
+
+  <!-- 연표 -->
+  <div id="hs-timeline" style="margin-top:34px;">
+    <div class="sec-head"><small>CHRONOLOGICAL TIMELINE</small><h2 style="font-size:1.2rem;">우키시마호 사건과 한·일 시민 추모 연표</h2></div>
+    <div class="timeline">
     <div class="tl-item"><div class="tl-date">1945. 08. 24 (오후 5시 20분경)</div><div data-i18n="tl_1">오미나토항 출항 귀국선 우키시마호(4,730톤) 교토부 마이즈루만 시모사바카(下佐波賀) 앞바다 폭침 — 강제동원 조선인 노동자와 가족 수천 명 희생</div></div>
     <div class="tl-item" style="border-left:4px solid #0f766e;"><div class="tl-date" style="color:#0f766e;">1978. 08. 24 · 일본 마이즈루 시민사회 건립</div><div data-i18n="tl_2">사건 33년 만에 「우키시마마루 순난자 추도의 비 건립실행위원회」(현 「우키시마마루 순난자를 추도하는 모임」)와 마이즈루 시민·모금·교토부·마이즈루시 지원, 현지 중학교 미술교사들의 조각 제작으로 시모사바카 해변에 『우키시마마루 순난자 추도의 비』 건립</div></div>
     <div class="tl-item"><div class="tl-date">1998. 08. 24 이후 · 한국 내 위령제 시작</div><div data-i18n="tl_2b">김문길(고문) 교수 주관으로 위령제를 매년 봉행하며, 그동안 30여 년간 연구</div></div>
@@ -698,8 +749,9 @@ html.kp-day body[data-page] { background-color:#e6e4de; background-image:none; }
     <div class="tl-item"><div class="tl-date">2023. 09. 19</div><div>추모협회 전략워크숍(가덕도희망농원)에서 ‘사자(死者)인권’ 집중 논의</div></div>
     <div class="tl-item"><div class="tl-date">2024 ~ 2026</div><div data-i18n="tl_5">승선자 명부 검증 대응, 제5회 동북아평화국제컨퍼런스 개최 및 K-PEACE AI 디지털 아카이브 구축</div></div>
   </div>
+  </div>
 
-  <div class="card" style="margin-top:22px; border-left:4px solid #0f766e;">
+  <div class="card" id="hs-monument" style="margin-top:22px; border-left:4px solid #0f766e;">
     <span class="tag" style="color:#0f766e;">1978. 08. 24 · 일본 마이즈루 시민단체 건립 기록 (浮島丸殉難者を追悼する会)</span>
     <h3 data-i18n="mon_title">일본 「우키시마마루 순난자 추도의 비」 건립 의의 (마이즈루 시모사바카)</h3>
     <p style="margin-bottom:10px;" data-i18n="mon_p1">사건 발생 33년 후인 <strong>1978년(쇼와 53년) 8월 24일</strong>, 우키시마호가 침몰한 바다가 내려다보이는 일본 교토부 마이즈루시 시모사바카(下佐波賀)에 일본 시민들의 손으로 <strong>『우키시마마루 순난자 추도의 비(浮島丸殉難者追悼の碑)』</strong>가 건립되었습니다. 이 추도비는 한국 협회가 세운 것이 아니라, <em>&ldquo;마이즈루만을 영원히 평화의 바다로 만들고 싶다&rdquo;</em>고 염원한 <strong>일본 현지 「우키시마마루 순난자 추도의 비 건립실행위원회」(현 「우키시마마루 순난자를 추도하는 모임」)</strong>와 마이즈루 시민·동네회·노동조합의 자발적 모금, 교토부·마이즈루시의 지원, 그리고 마이즈루 시내 중학교 미술교사들의 조각 제작 참여로 완성되었습니다.</p>
@@ -1390,7 +1442,7 @@ const I18N = {
     m1_t: "진상규명 및 사자인권 특별법", m1_d: "승선자 명부 검증, 폭침 원인 규명, 「우키시마호 희생자 진상규명 및 사자(死者) 인권 특별법」 제정 및 동북아평화지원법 입법을 추진합니다.",
     m2_t: "마이즈루 유해 발굴 및 조국 봉환", m2_d: "일본 교토부 마이즈루 서광사(瑞光寺) 및 해저·유골 봉안소 조사를 통해 방치된 희생자 유해의 조국 봉환과 추모평화공원 건립을 추진합니다.",
     m3_t: "K-Peace 파트너즈 및 AI 기록보존", m3_d: "마이즈루 추도모임 등 한·일 민간평화교류를 확대하고, 30여 년간 축적된 연구·추모 기록물을 AI 디지털 아카이브로 영구 보존합니다.",
-    sec2_title: "우키시마호 사건과 협회 핵심 연표",
+    sec2_title: "우키시마호 사건의 전말과 한·일 시민 추모 연표",
     tl_1: "오미나토항 출항 귀국선 우키시마호 교토부 마이즈루만 폭침 — 강제동원 조선인 노동자와 가족 수천 명 희생",
     tl_2: "사건 33년 만에 「우키시마마루 순난자 추도의 비 건립실행위원회」(현 「우키시마마루 순난자를 추도하는 모임」)와 마이즈루 시민·모금·교토부·마이즈루시 지원, 현지 중학교 미술교사들의 조각 제작으로 시모사바카 해변에 『우키시마마루 순난자 추도의 비』 건립",
     tl_2b: "김문길(고문) 교수 주관으로 위령제를 매년 봉행하며, 그동안 30여 년간 연구",
