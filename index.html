@@ -2708,7 +2708,53 @@ window.kpCheckAssets=function(){if(typeof GALLERY_ITEMS==='undefined'){console.w
  function fin(){if(++done===tot){console.log('사진 점검 완료: 총 '+tot+'장, 열리지 않는 파일 '+bad.length+'장');if(bad.length)console.table(bad)}}};
 })();
 </script>
+<style id="kp-font-btn-style">
+button.kp-font-renamed, a.kp-font-renamed {
+  width: auto !important;
+  min-width: 74px !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.3px !important;
+  white-space: nowrap !important;
+}
+</style>
+<script id="kp-font-btn-label">
+(function () {
+  var labels = { ko: '편의기능', ja: '便利機能', en: 'Tools' };
+
+  function updateFontBtnLabel() {
+    var lang = (document.documentElement.lang || 'ko').slice(0, 2);
+    var label = labels[lang] || labels.ko;
+
+    document.querySelectorAll('button, a').forEach(function (el) {
+      var txt = (el.textContent || '').trim();
+      if (txt === 'Aa' || txt === 'AA' || txt === '큰글씨' || txt === '화면·공유' || el.classList.contains('kp-font-renamed')) {
+        el.classList.add('kp-font-renamed');
+        if (el.textContent.trim() !== label) {
+          el.textContent = label;
+        }
+        el.setAttribute('title', label + ' 열기');
+        el.setAttribute('aria-label', label + ' 열기');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateFontBtnLabel);
+  } else {
+    updateFontBtnLabel();
+  }
+
+  new MutationObserver(updateFontBtnLabel).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang']
+  });
+})();
+</script>
 </body>
 </html>
+
 
 
