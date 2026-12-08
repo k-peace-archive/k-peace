@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -469,6 +469,28 @@ html.kp-day body[data-page] { background-color:#e6e4de; background-image:none; }
 .ab-hero { margin:0 0 22px; border-radius:14px; overflow:hidden; box-shadow:0 8px 24px rgba(15,35,66,.18); background:#0f2342; }
 .ab-hero img { display:block; width:100%; height:auto; max-height:480px; object-fit:cover; }
 @media print { .ab-hero { box-shadow:none; } }
+</style>
+<style id="kp-nav-colors">
+/* 어두운 남색 헤더 위에서 선명하게 보이는 10가지 글자색 (여백·버튼 없음, 1줄 유지) */
+header nav a:nth-child(10n+1)  { color: #fde047 !important; } /* 1. 노랑 */
+header nav a:nth-child(10n+2)  { color: #7dd3fc !important; } /* 2. 하늘 */
+header nav a:nth-child(10n+3)  { color: #86efac !important; } /* 3. 연두 */
+header nav a:nth-child(10n+4)  { color: #fdba74 !important; } /* 4. 살구/주황 */
+header nav a:nth-child(10n+5)  { color: #f9a8d4 !important; } /* 5. 분홍 */
+header nav a:nth-child(10n+6)  { color: #c4b5fd !important; } /* 6. 연보라 */
+header nav a:nth-child(10n+7)  { color: #5eead4 !important; } /* 7. 민트 */
+header nav a:nth-child(10n+8)  { color: #fca5a5 !important; } /* 8. 산호/코랄 */
+header nav a:nth-child(10n+9)  { color: #bef264 !important; } /* 9. 라임 */
+header nav a:nth-child(10n+10) { color: #f0abfc !important; } /* 10. 자홍/마젠타 */
+
+header nav a:hover,
+header nav a.active {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+}
+
+/* 8·24 추모의 날(흑백 테마) 대응 */
+html.kp-day header nav a { color: #e2e8f0 !important; }
 </style>
 </head>
 <body>
@@ -2678,3 +2700,4 @@ window.kpCheckAssets=function(){if(typeof GALLERY_ITEMS==='undefined'){console.w
 </script>
 </body>
 </html>
+
