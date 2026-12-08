@@ -492,6 +492,16 @@ header nav a.active {
 /* 8·24 추모의 날(흑백 테마) 대응 */
 html.kp-day header nav a { color: #e2e8f0 !important; }
 </style>
+<style id="kp-banner-fix">
+/* 대표 이미지 배너(main-banner.jpg) 상·하단 잘림 방지 */
+img[src*="main-banner.jpg"] {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+}
+</style>
 </head>
 <body>
 <button type="button" class="kp-skip" id="kpSkip">본문 바로가기</button>
@@ -2700,4 +2710,5 @@ window.kpCheckAssets=function(){if(typeof GALLERY_ITEMS==='undefined'){console.w
 </script>
 </body>
 </html>
+
 
