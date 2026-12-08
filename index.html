@@ -14,13 +14,12 @@
 <meta property="og:title" content="동북아평화&amp;우키시마호희생자추모협회 | K-PEACE DIGITAL ARCHIVE">
 <meta property="og:description" content="1945년 8월 24일 마이즈루만 우키시마호 폭침 희생자를 기리고, 진상규명·유해봉환·사자인권과 동북아 평화를 기록하는 동북아평화&amp;우키시마호희생자추모협회의 K-PEACE 디지털 아카이브입니다.">
 <meta property="og:url" content="https://k-peace-archive.github.io/k-peace/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="동북아평화&amp;우키시마호희생자추모협회 | K-PEACE DIGITAL ARCHIVE">
 <meta name="twitter:description" content="1945년 8월 24일 마이즈루만 우키시마호 폭침 희생자를 기리고, 진상규명·유해봉환·사자인권과 동북아 평화를 기록하는 동북아평화&amp;우키시마호희생자추모협회의 K-PEACE 디지털 아카이브입니다.">
-<!-- [대표 이미지 자리] 이미지를 확정해 저장소(예: assets/og-image.jpg, 1200x630)에 올린 뒤 아래 두 줄의 주석을 풀고 파일명을 맞추세요. 카카오톡·페이스북 링크 미리보기에 쓰입니다.
-<meta property="og:image" content="https://k-peace-archive.github.io/k-peace/assets/og-image.jpg">
-<meta name="twitter:image" content="https://k-peace-archive.github.io/k-peace/assets/og-image.jpg">
--->
+<meta property="og:image" content="https://k-peace-archive.github.io/k-peace/assets/gallery/main-banner.jpg">
+<meta property="og:image:alt" content="동북아평화&amp;우키시마호희생자추모협회 대표 이미지">
+<meta name="twitter:image" content="https://k-peace-archive.github.io/k-peace/assets/gallery/main-banner.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "동북아평화&우키시마호희생자추모협회", "alternateName": "K-PEACE DIGITAL ARCHIVE", "url": "https://k-peace-archive.github.io/k-peace/", "description": "우키시마호 폭침 희생자 추모, 진상규명·유해봉환·사자인권, 동북아 평화 교류 활동", "address": {"@type": "PostalAddress", "postalCode": "46714", "addressCountry": "KR", "addressRegion": "부산광역시", "addressLocality": "강서구", "streetAddress": "공항앞길 209 남광 101호"}, "telephone": "+82-51-971-9605", "faxNumber": "+82-51-971-2107", "email": "main4705@naver.com"}</script>
 <style>
   :root {
@@ -1923,23 +1922,32 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 renderTable();
 renderGallery();
 
-/* ===== 대문 배경 사진 슬라이드 (GALLERY_ITEMS는 읽기만 함) ===== */
+/* ===== 대문 배경 사진 슬라이드: 협회 대표 이미지(main-banner.jpg)를 항상 첫 장으로 고정, 이어서 사진첩 사진을 무작위로 교체 ===== */
 (function () {
   const box = document.getElementById('heroBg');
-  if (!box || typeof GALLERY_ITEMS === 'undefined' || !GALLERY_ITEMS.length) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const pool = GALLERY_ITEMS.map(g => g.src).sort(() => Math.random() - 0.5).slice(0, 8);
+  if (!box) return;
+  const BANNER = 'assets/gallery/main-banner.jpg';
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gal = (typeof GALLERY_ITEMS !== 'undefined' && GALLERY_ITEMS.length) ? GALLERY_ITEMS : [];
+  const pool = reduce ? [] : gal.map(g => g.src).sort(() => Math.random() - 0.5).slice(0, 7);
+  let bannerOk = null;                       /* 대표 이미지 로드 결과 */
   const ok = [];
-  let pending = pool.length;
+  let pending = pool.length + 1;
+  const settle = () => { if (--pending === 0) start(); };
+  const bi = new Image();
+  bi.onload = () => { bannerOk = BANNER; settle(); };
+  bi.onerror = () => settle();
+  bi.src = BANNER;
   pool.forEach(src => {
     const im = new Image();
-    im.onload = () => { ok.push(src); if (--pending === 0) start(); };
-    im.onerror = () => { if (--pending === 0) start(); };
+    im.onload = () => { ok.push(src); settle(); };
+    im.onerror = () => settle();
     im.src = src;
   });
   function start() {
-    if (!ok.length) return;
-    const slides = ok.map(src => { const d = document.createElement('div'); d.className = 'slide'; d.style.backgroundImage = `url("${src}")`; box.appendChild(d); return d; });
+    const list = (bannerOk ? [bannerOk] : []).concat(ok);   /* 대표 이미지가 항상 맨 앞 */
+    if (!list.length) return;
+    const slides = list.map(src => { const d = document.createElement('div'); d.className = 'slide'; d.style.backgroundImage = `url("${src}")`; box.appendChild(d); return d; });
     let i = 0; slides[0].classList.add('on');
     if (slides.length < 2) return;
     setInterval(() => { slides[i].classList.remove('on'); i = (i + 1) % slides.length; slides[i].classList.add('on'); }, 6500);
