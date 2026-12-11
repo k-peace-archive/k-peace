@@ -1490,6 +1490,16 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 11</span>
     </div>
+        <div class="notice-item" style="border-left-color:#0284c7;">
+      <div>
+        <span class="notice-badge" style="background:#e0f2fe; color:#0369a1; font-weight:800;">업데이트</span>
+        <strong>[업데이트] K-PEACE 디지털 아카이브 12월 2주차 시스템·콘텐츠 대규모 업데이트 안내</strong>
+        <div style="font-size:0.86rem; color:#475569; margin-top:6px; line-height:1.75;">
+          12월 8일~10일 진행: 사건의 전말 실사 지도 인포그래픽 탑재, 언론보도 38건 확충, 대문 3D 밤바다·추모 3D 촛불·3D 버튼 고도화 및 방문자 도구함·다국어 시스템 개선
+        </div>
+      </div>
+      <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 10</span>
+    </div>
     <div class="notice-item" style="border-left-color:#be123c;">
       <div>
         <span class="notice-badge" style="background:#ffe4e6; color:#9f1239;">업데이트</span>
@@ -1514,6 +1524,14 @@ img[src*="main-banner.jpg"] {
         </div>
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 07</span>
+    </div>
+    <div class="notice-item">
+      <div>
+        <span class="notice-badge">추모행사</span>
+        <strong>제16회 우키시마호 희생자 추모 위령제 봉행 (국립일제강제동원역사관 추모탑 앞)</strong>
+        <div style="font-size:0.86rem; color:#475569; margin-top:4px;">부산시 후원, 4대 종단(불교·천주교·기독교·천도교) 대표와 시민사회가 함께한 합동 추모 의식이 엄숙히 거행되었습니다.</div>
+      </div>
+      <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 08</span>
     </div>
     <div class="notice-item" style="border-left-color:#1e40af;">
       <div>
@@ -1558,7 +1576,7 @@ img[src*="main-banner.jpg"] {
     <div class="notice-item">
       <div>
         <span class="notice-badge">아카이브</span>
-        <strong>K-PEACE 디지털 아카이브 v5.0 개편 — 발간물·기증도서 분류 및 한·일 연대 채널 연계</strong>
+        <strong>K-PEACE 디지털 아카이브 개편 — 발간물·기증도서 분류 및 한·일 연대 채널 연계</strong>
         <div style="font-size:0.86rem; color:#475569; margin-top:4px;">추모위령제 자료집, 협회 공식 팜플렛, 일본 「우키시마마루 순난자를 추도하는 모임(浮島丸殉難者を追悼する会)」 기증 책자 전용 분류 탭과 공식 홈페이지 링크가 반영되었습니다.</div>
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12</span>
@@ -1579,15 +1597,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 09</span>
     </div>
-    <div class="notice-item">
-      <div>
-        <span class="notice-badge">추모행사</span>
-        <strong>제16회 우키시마호 희생자 추모 위령제 봉행 (국립일제강제동원역사관 추모탑 앞)</strong>
-        <div style="font-size:0.86rem; color:#475569; margin-top:4px;">부산시 후원, 4대 종단(불교·천주교·기독교·천도교) 대표와 시민사회가 함께한 합동 추모 의식이 엄숙히 거행되었습니다.</div>
-      </div>
-      <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 08</span>
     </div>
-  </div>
 </section>
 
 <section id="sns">
@@ -3347,64 +3357,6 @@ button.kp-font-renamed, a.kp-font-renamed {
     });
   })();
 </script>
-<script id="kp-notice-only-inject">
-  (function () {
-    function mountNoticeOnly() {
-      if (document.getElementById('kp-v5-notice-card')) return;
-
-      // 홈(#home) 영역은 제외하고, 실제 '공지사항' 전용 섹션/탭 컨테이너만 탐색
-      const candidates = document.querySelectorAll('#notice, #notices, #sec-notice, [data-tab="notice"], [data-page="notice"], section, div');
-      let noticeSection = null;
-
-      for (const el of candidates) {
-        if (el.id === 'home' || el.closest('#home')) continue;
-        const heading = el.querySelector('h1, h2, h3');
-        const hText = heading ? (heading.textContent || '').trim() : '';
-        if ((hText === '공지사항' || hText.startsWith('공지사항') || el.id === 'notice' || el.id === 'notices') && el.offsetWidth >= 260) {
-          noticeSection = el;
-          break;
-        }
-      }
-      if (!noticeSection) return;
-
-      const listBox = noticeSection.querySelector('ul, tbody, [class*="list"], [class*="grid"], [class*="cards"]') || noticeSection;
-
-      const card = document.createElement('div');
-      card.id = 'kp-v5-notice-card';
-      card.style.cssText = 'margin:14px 0 18px; padding:18px 20px; border-radius:12px; background:rgba(15,23,42,0.94); border:1px solid rgba(251,191,36,0.6); box-shadow:0 8px 22px rgba(0,0,0,0.45); color:#f8fafc; text-align:left;';
-      card.innerHTML =
-        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">' +
-          '<span style="background:#f59e0b;color:#0f172a;font-weight:800;font-size:11px;padding:2px 9px;border-radius:999px;">NEW · 업데이트</span>' +
-          '<span style="color:#94a3b8;font-size:13px;">2026-12-10</span>' +
-        '</div>' +
-        '<div style="font-size:17px;font-weight:800;color:#fef3c7;margin-bottom:6px;">[V5.0 업데이트] K-PEACE 디지털 아카이브 12월 2주차 시스템·콘텐츠 대규모 업데이트 안내</div>' +
-        '<div style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">12월 8일~10일 진행: 사건의 전말 실사 지도 인포그래픽 탑재, 언론보도 38건 확충, 대문 3D 밤바다·추모 3D 촛불·3D 버튼 고도화 및 방문자 도구함·다국어 시스템 개선</div>' +
-        '<details style="cursor:pointer;"><summary style="color:#38bdf8;font-weight:700;font-size:13px;">상세 업데이트 내역 펼치기</summary><div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.25);">' + '<div style="line-height:1.75; font-size:15px;">  <p>동북아평화&amp;우키시마호희생자추모협회 디지털 아카이브(K-PEACE DIGITAL ARCHIVE)를 찾아주시는 회원 및 시민 여러분께 감사드립니다.<br>  보다 생생한 역사 기록 전달과 편리한 열람 환경을 제공하기 위해 <strong>2026년 12월 8일(화)부터 12월 10일(목)까지</strong> 아카이브 시스템과 역사 콘텐츠를 전면 개편·보완하였습니다.</p>  <h4 style="margin:14px 0 6px; color:#fbbf24;">1. 역사·추모 콘텐츠 및 시각화 고도화</h4>  <ul style="margin:0 0 10px 18px;">    <li><strong>사건의 전말 실사 지도 인포그래픽 탑재:</strong> 1945년 8월 21일 오미나토항 집결부터 8월 24일 마이즈루만 폭침과 은폐 의혹까지 나흘간의 행적을 한눈에 볼 수 있는 실사 지도 인포그래픽을 신설했습니다.</li>    <li><strong>희생자 규모 비교 시각화:</strong> 일본 정부 공식 발표 수치와 유족·추모협회 추산 규모를 직관적으로 비교하는 막대 그래프를 반영했습니다.</li>    <li><strong>언론보도 자료실 확충 및 연표 검증 보강:</strong> 2005~2026년 주요 언론 기사 8건을 심층 분석·수록해 총 38건으로 확충하고, 주요 연표의 출처와 사료를 보강했습니다.</li>    <li><strong>제1회 국제컨퍼런스 자료집 표지 및 사진첩 정비:</strong> 자료집 표지 경로를 복구하고 사진첩 연동을 완료했습니다.</li>  </ul>  <h4 style="margin:14px 0 6px; color:#fbbf24;">2. 3D 입체 시각 효과 및 추모 인터랙션 강화</h4>  <ul style="margin:0 0 10px 18px;">    <li><strong>대문(Hero) 3D 밤바다 배경 구현:</strong> Three.js를 적용해 일렁이는 3D 밤바다 물결과 추모의 금빛 입자 효과를 구현했습니다.</li>    <li><strong>추모 81주년 D-day 3D 입체 촛불 &amp; 추모 버튼 개선:</strong> 상단 추모 배지에 살아 움직이는 3D 입체 촛불을 적용하고, 파도소리·헌화·1분 묵념 버튼에 입체 3D 모션과 발광 효과를 더했습니다.</li>    <li><strong>다가오는 기록일 3D 배너 개편:</strong> 밤바다 물결·달빛 성운 배경과 골드 엣지 디자인을 입혀 시인성을 대폭 강화했습니다.</li>  </ul>  <h4 style="margin:14px 0 6px; color:#fbbf24;">3. 방문자 편의성·접근성 및 다국어 시스템 개선 (V5.0)</h4>  <ul style="margin:0 0 10px 18px;">    <li><strong>방문자 전용 도구함 신설:</strong> 글자 크기 조절, 야간 모드, 링크 공유, 페이지별 인쇄/PDF 저장 기능을 원클릭으로 이용할 수 있습니다.</li>    <li><strong>열람 편의 기능 및 다국어(한·일·영)·SEO 정비:</strong> 사진첩 확대창 이전/다음 버튼·키보드 방향키·모바일 스와이프 넘김, 맨 위로 이동 버튼 및 언어 전환 안정화·검색 노출 최적화를 완료했습니다.</li>  </ul>  <p style="margin-top:12px; color:#94a3b8; font-size:13px;">※ 작성 및 시스템 관리: 강서AI시스템센터 (디지털 아카이브 구축팀) / 적용일자: 2026. 12. 10.</p></div>' + '</div></details>';
-
-      if (listBox.tagName === 'TBODY') {
-        const tr = document.createElement('tr');
-        const td = document.createElement('td');
-        td.colSpan = 5;
-        td.appendChild(card);
-        tr.appendChild(td);
-        listBox.insertBefore(tr, listBox.firstChild);
-      } else {
-        const heading = listBox.querySelector('h1, h2, h3');
-        if (heading && heading.nextSibling) {
-          listBox.insertBefore(card, heading.nextSibling);
-        } else {
-          listBox.insertBefore(card, listBox.firstChild);
-        }
-      }
-    }
-
-    mountNoticeOnly();
-    // 공지사항 메뉴 탭 클릭 시 동적으로 열리는 SPA 구조도 대응
-    document.addEventListener('click', function () {
-      setTimeout(mountNoticeOnly, 80);
-    });
-  })();
-</script>
 <script id="kp-sns-yt-script">
   (function () {
     const ytUrl = "https://www.youtube.com/@%EB%8F%99%EB%B6%81%EC%95%84%ED%8F%89%ED%99%94%EC%9A%B0%ED%82%A4%EC%8B%9C%EB%A7%88%ED%98%B8";
@@ -3855,6 +3807,33 @@ footer .kp-wave{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;
 })();
 </script>
 <!-- KP-PROMO-END -->
+<!-- KP-CLEAN-OLD-NEW-START -->
+<script id="kp-clean-old-new">
+(function () {
+  function stripOldNoticeNew() {
+    var items = document.querySelectorAll('.notice-list .notice-item, .notice-item');
+    items.forEach(function (item) {
+      var txt = item.textContent || '';
+      if (txt.indexOf('v5.1') !== -1 || txt.indexOf('V5.1') !== -1) return;
+      item.querySelectorAll('span, badge, .badge, .notice-badge').forEach(function (el) {
+        var t = (el.textContent || '').trim();
+        if (/^NEW$/i.test(t)) {
+          el.remove();
+        } else if (/NEW\s*[·•\-\|]/i.test(t)) {
+          el.textContent = t.replace(/NEW\s*[·•\-\|]\s*/gi, '').trim();
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', stripOldNoticeNew);
+  } else {
+    stripOldNoticeNew();
+  }
+  setTimeout(stripOldNoticeNew, 300);
+})();
+</script>
+<!-- KP-CLEAN-OLD-NEW-END -->
 </body>
 </html>
 
