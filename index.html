@@ -798,6 +798,47 @@ img[src*="main-banner.jpg"] {
     100%    { left: 160%; }
   }
 </style>
+<style id="kp-sns-yt-style">
+  .kp-sns-yt-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #991b1b 100%) !important;
+    border: 1px solid rgba(254, 202, 202, 0.55) !important;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none !important;
+    box-shadow:
+      0 5px 0 #7f1d1d,
+      0 10px 20px rgba(220, 38, 38, 0.38),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    cursor: pointer;
+  }
+  .kp-sns-yt-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+      0 7px 0 #7f1d1d,
+      0 14px 26px rgba(239, 68, 68, 0.52),
+      inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  }
+  .kp-sns-yt-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #7f1d1d, 0 4px 10px rgba(0, 0, 0, 0.45);
+  }
+  .kp-sns-yt-sub {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    color: #e2e8f0;
+  }
+</style>
 </head>
 <body>
 <button type="button" class="kp-skip" id="kpSkip">본문 바로가기</button>
@@ -1571,7 +1612,7 @@ img[src*="main-banner.jpg"] {
         <h3><a href="https://www.youtube.com/@%EB%8F%99%EB%B6%81%EC%95%84%ED%8F%89%ED%99%94%EC%9A%B0%ED%82%A4%EC%8B%9C%EB%A7%88%ED%98%B8" target="_blank" rel="noopener" style="color:#dc2626;text-decoration:underline;font-weight:700;">유튜브 공식 채널 · @동북아평화우키시마호 ↗</a></h3>
         <p>추모위령제 실황, 추모 헌시 영상, 국제컨퍼런스 기록 영상을 모으는 협회 공식 유튜브 채널이 개설되었습니다. (<a href="https://www.youtube.com/@%EB%8F%99%EB%B6%81%EC%95%84%ED%8F%89%ED%99%94%EC%9A%B0%ED%82%A4%EC%8B%9C%EB%A7%88%ED%98%B8" target="_blank" rel="noopener" style="color:#dc2626;font-weight:700;">채널 바로가기 ↗</a>)</p>
       </div>
-      <span class="sns-btn yt-pending">공식 유튜브 채널 준비 중</span>
+      <span class="sns-btn yt-pending"><span class="kp-sns-yt-sub">추모위령제·국제컨퍼런스·역사 아카이브 공식 영상 채널</span><a class="kp-sns-yt-btn" href="https://www.youtube.com/@%EB%8F%99%EB%B6%81%EC%95%84%ED%8F%89%ED%99%94%EC%9A%B0%ED%82%A4%EC%8B%9C%EB%A7%88%ED%98%B8" target="_blank" rel="noopener noreferrer">▶ 공식 유튜브 채널 바로가기</a></span>
     </div>
     <div class="card sns-card" style="border-top:4px solid #0f766e;">
       <div>
@@ -3350,6 +3391,27 @@ button.kp-font-renamed, a.kp-font-renamed {
     // 공지사항 메뉴 탭 클릭 시 동적으로 열리는 SPA 구조도 대응
     document.addEventListener('click', function () {
       setTimeout(mountNoticeOnly, 80);
+    });
+  })();
+</script>
+<script id="kp-sns-yt-script">
+  (function () {
+    const ytUrl = "https://www.youtube.com/@%EB%8F%99%EB%B6%81%EC%95%84%ED%8F%89%ED%99%94%EC%9A%B0%ED%82%A4%EC%8B%9C%EB%A7%88%ED%98%B8";
+    function replaceYtPrepText() {
+      const targets = document.querySelectorAll('p, span, div, li, td, small, em, strong');
+      targets.forEach((el) => {
+        if (el.querySelector('.kp-sns-yt-btn')) return;
+        const txt = (el.textContent || '').trim();
+        if (/공식\s*유튜브\s*채널\s*준비\s*중|유튜브\s*채널\s*준비\s*중/.test(txt) && txt.length < 80) {
+          el.innerHTML =
+            '<span class="kp-sns-yt-sub">추모위령제·국제컨퍼런스·역사 아카이브 공식 영상 채널</span>' +
+            '<a class="kp-sns-yt-btn" href="' + ytUrl + '" target="_blank" rel="noopener noreferrer">▶ 공식 유튜브 채널 바로가기</a>';
+        }
+      });
+    }
+    replaceYtPrepText();
+    document.addEventListener('click', function () {
+      setTimeout(replaceYtPrepText, 80);
     });
   })();
 </script>
