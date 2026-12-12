@@ -3079,15 +3079,15 @@ var REC=[
 [4,5,2021,'우키시마호희생자 추모비를 국립일제강제동원역사관 추모공원으로 이전']];
 var MD={ko:function(m,d){return m+'월 '+d+'일'},ja:function(m,d){return m+'月'+d+'日'},en:function(m,d){return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+d}};
 function renderToday(){var box=$('#kpToday');if(!box)return;var L=lg(),x=T[L],now=new Date(),y=now.getFullYear(),t0=new Date(y,now.getMonth(),now.getDate());
- var hit=REC.filter(function(r){return r[0]===now.getMonth()+1&&r[1]===now.getDate()}),head,sub,rows;
- if(hit.length){head=x.td;sub=MD[L](now.getMonth()+1,now.getDate());rows=hit}
- else{var best=null;REC.forEach(function(r){var d=new Date(y,r[0]-1,r[1]);if(d<t0)d=new Date(y+1,r[0]-1,r[1]);var k=d-t0;if(!best||k<best.k)best={k:k,m:r[0],d:r[1]}});
-  if(!best){box.hidden=true;return}var n=Math.round(best.k/864e5);head=x.nx;sub=MD[L](best.m,best.d)+' (D-'+n+')';rows=REC.filter(function(r){return r[0]===best.m&&r[1]===best.d})}
- rows=rows.slice().sort(function(a,b){return b[2]-a[2]});
- box.innerHTML='<div class="kt"><small>'+head.toUpperCase()+'</small><h3>'+sub+'</h3><ul>'+rows.map(function(r){var ago=y-r[2];return '<li><b>'+r[2]+'</b>'+r[3].replace(/&/g,'&amp;')+'<em>'+(ago>0?(L==='en'?ago+x.ago:ago+x.ago):'')+'</em></li>'}).join('')+'</ul></div>';
+ var hit=REC.filter(function(r){return r[0]===now.getMonth()+1&&r[1]===now.getDate()}),head,sub,rows,dn=0,dtxt='',ty=y;
+ if(hit.length){head=x.td;sub=MD[L](now.getMonth()+1,now.getDate());dtxt=sub;rows=hit}
+ else{var best=null;REC.forEach(function(r){var d=new Date(y,r[0]-1,r[1]);if(d<t0)d=new Date(y+1,r[0]-1,r[1]);var k=d-t0;if(!best||k<best.k)best={k:k,m:r[0],d:r[1],yy:d.getFullYear()}});
+  if(!best){box.hidden=true;return}var n=Math.round(best.k/864e5);head=x.nx;sub=MD[L](best.m,best.d)+' (D-'+n+')';dn=n;dtxt=MD[L](best.m,best.d);ty=best.yy;rows=REC.filter(function(r){return r[0]===best.m&&r[1]===best.d})}
+ rows=rows.slice().sort(function(a,b){return b[2]-a[2]});if(typeof window.kpMemBanner==='function'&&window.kpMemBanner(box,{head:head,date:dtxt,n:dn,year:ty,rows:rows,L:L,ago:x.ago})){box.hidden=false;return}
+ box.innerHTML='<div class="kt"><small>'+head.toUpperCase()+'</small><h3>'+sub+'</h3><ul>'+rows.map(function(r){var ago=ty-r[2];return '<li><b>'+r[2]+'</b>'+r[3].replace(/&/g,'&amp;')+'<em>'+(ago>0?(L==='en'?ago+x.ago:ago+x.ago):'')+'</em></li>'}).join('')+'</ul></div>';
  box.hidden=false}
 
-/* ---- 사진 확대창: 이전/다음 · 방향키 · 스와이프 ---- */
+window.kpRenderToday=renderToday;/* ---- 사진 확대창: 이전/다음 · 방향키 · 스와이프 ---- */
 if(typeof window.openPhotoModal==='function'){var orig=window.openPhotoModal;
  window.openPhotoModal=function(src){orig.apply(this,arguments);decoratePhoto(src)};
  function cardsList(){return $$('.photo-card')}
@@ -3358,58 +3358,68 @@ button.kp-font-renamed, a.kp-font-renamed {
   })();
 </script>
 <script id="kp-memorial3d-script">
+  /* [KP-BANNER] START : 다가오는 기록일 3D 배너 (기록 데이터 REC 기반 자동 생성 · 매일 자정 자동 갱신) */
   (function () {
-    const blocks = document.querySelectorAll('section, div, article, aside');
-    let targetBanner = null;
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
 
-    for (const el of blocks) {
-      if (el.id === 'kp-chronology-map' || el.id === 'abHero') continue;
-      const txt = (el.textContent || '').trim();
-      if (!txt || txt.length > 450) continue;
-      if (txt.includes('다가오는 기록일')) {
-        if (el.offsetHeight >= 45 && el.offsetWidth >= 220) {
-          targetBanner = el;
-          break;
-        }
+    function setup3D(box) {
+      if (box._kp3d) return;
+      box._kp3d = true;
+      box.classList.add('kp-memorial-3d');
+      if (box.parentElement) {
+        box.parentElement.style.perspective = '1100px';
       }
+      box.addEventListener('mousemove', function (e) {
+        var rect = box.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        box.style.transform =
+          'perspective(1100px) translateY(-3px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg) scale3d(1.015, 1.015, 1.015)';
+      });
+      box.addEventListener('mouseleave', function () {
+        box.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
     }
 
-    if (!targetBanner) return;
+    /* renderToday()가 계산한 값(d)으로 배너를 그린다: 날짜 · D-Day · 몇 년 전 · 해당일 기록 전부 */
+    window.kpMemBanner = function (box, d) {
+      setup3D(box);
+      var rows = d.rows || [];
+      var ago = rows.length ? d.year - rows[0][2] : 0;
+      var dd = d.n === 0 ? 'D-DAY' : 'D-' + d.n;
+      box.innerHTML =
+        '<div class="kp-mem-top">' +
+          '<span class="kp-mem-badge">✦ ' + esc(d.head) + '</span>' +
+          (ago > 0 ? '<span class="kp-mem-ago">' + ago + d.ago + '</span>' : '') +
+        '</div>' +
+        '<div class="kp-mem-date-row">' +
+          '<span class="kp-mem-date">' + esc(d.date) + '</span>' +
+          '<span class="kp-mem-dday">(' + dd + ')</span>' +
+        '</div>' +
+        rows.map(function (r) {
+          return '<div class="kp-mem-desc-row"><span>- ' + r[2] + ' ' + esc(r[3]) + '</span></div>';
+        }).join('');
+      return true;
+    };
 
-    targetBanner.classList.add('kp-memorial-3d');
-    if (targetBanner.parentElement) {
-      targetBanner.parentElement.style.perspective = '1100px';
+    function refresh() {
+      if (typeof window.kpRenderToday === 'function') window.kpRenderToday();
     }
 
-    // 요청하신 정확한 문구와 구조로 배너 내용 구성
-    targetBanner.innerHTML =
-      '<div class="kp-mem-top">' +
-        '<span class="kp-mem-badge">✦ 다가오는 기록일</span>' +
-        '<span class="kp-mem-ago">4년 전</span>' +
-      '</div>' +
-      '<div class="kp-mem-date-row">' +
-        '<span class="kp-mem-date">12월 13일</span>' +
-        '<span class="kp-mem-dday">(D-3)</span>' +
-      '</div>' +
-      '<div class="kp-mem-desc-row">' +
-        '<span>- 2022제2회 동북아국제컨퍼런스 (일본 우키시마마루순난자추도모임 대표 초청)</span>' +
-      '</div>';
+    /* 매일 자정(+5초)에 다시 계산 · 다른 탭에서 돌아오면 즉시 다시 계산 */
+    function schedule() {
+      var now = new Date();
+      var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+      setTimeout(function () { refresh(); schedule(); }, next - now);
+    }
 
-    // 마우스 3D 틸트 반응
-    targetBanner.addEventListener('mousemove', (e) => {
-      const rect = targetBanner.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      const rx = (-y * 8).toFixed(2);
-      const ry = (x * 8).toFixed(2);
-      targetBanner.style.transform =
-        'perspective(1100px) translateY(-3px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale3d(1.015, 1.015, 1.015)';
-    });
-
-    targetBanner.addEventListener('mouseleave', () => {
-      targetBanner.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    });
+    refresh();
+    schedule();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
   })();
+  /* [KP-BANNER] END */
 </script>
 <script id="kp-sns-yt-script">
   (function () {
