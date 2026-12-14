@@ -844,6 +844,37 @@ img[src*="main-banner.jpg"] {
     color: #e2e8f0;
   }
 </style>
+<!-- K-PEACE MEMORIAL READABILITY FIX START -->
+<style>
+  :root {
+    --kp-mz-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(248, 250, 252, 0.94));
+  }
+  [data-theme="dark"], body.dark {
+    --kp-mz-overlay: linear-gradient(135deg, rgba(15, 23, 42, 0.89), rgba(15, 23, 42, 0.94));
+  }
+
+  /* 추모사업(#memorial) 내 합동위령제 카드 및 마이즈루 박스의 배경 이미지 은은하게 처리 */
+  #memorial [style*="background-image"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--kp-mz-overlay);
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  #memorial [style*="background-image"] > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 마이즈루 슬라이드 배경 레이어 자체도 부드럽게 톤 다운 */
+  #maizuru-field-report > div:nth-child(1),
+  #maizuru-field-report > div:nth-child(2) {
+    filter: blur(1px) saturate(0.85);
+  }
+</style>
+<!-- K-PEACE MEMORIAL READABILITY FIX END -->
 </head>
 <!-- [HEAD] END -->
 <body>
@@ -3813,7 +3844,7 @@ document.addEventListener('DOMContentLoaded', function() {
   layerB.style.cssText = baseStyle + 'opacity:0;';
 
   const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:absolute; inset:0; background:linear-gradient(135deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-sub) 90%, transparent)); z-index:1; pointer-events:none;';
+  overlay.style.cssText = 'position:absolute; inset:0; background:var(--kp-mz-overlay, linear-gradient(135deg, rgba(255,255,255,0.91), rgba(248,250,252,0.94))); z-index:1; pointer-events:none;';
 
   mzBox.prepend(overlay);
   mzBox.prepend(layerB);
