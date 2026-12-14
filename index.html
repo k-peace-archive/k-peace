@@ -3418,7 +3418,7 @@ button.kp-font-renamed, a.kp-font-renamed {
       box._kp3d = true;
       box.classList.add('kp-memorial-3d');
       if (box.parentElement) {
-        box.parentElement.style.perspective = '1100px';
+        /* kp-fix */
       }
       box.addEventListener('mousemove', function (e) {
         var rect = box.getBoundingClientRect();
@@ -3765,6 +3765,79 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
+<!-- K-PEACE FINAL CLEAN PATCH START -->
+<style>
+  /* 모달이 .open 상태일 때만 화면 정중앙에 배치 (평상시 클릭 간섭 0%) */
+  #docModal.open,
+  .modal-backdrop.open {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px 16px !important;
+  }
+  #docModal.open .modal-box,
+  .modal-backdrop.open .modal-box {
+    margin: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    max-height: 86dvh !important;
+  }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 추모사업(#memorial) 내 마이즈루 보고서 박스 배경 자동 전환
+  const mzBox = document.getElementById('maizuru-field-report');
+  if (!mzBox || typeof GALLERY_ITEMS === 'undefined' || !Array.isArray(GALLERY_ITEMS)) return;
+
+  const mzPhotos = GALLERY_ITEMS
+    .filter(item => (item.cat && item.cat.includes('마이즈루')) || (item.title && item.title.includes('마이즈루')))
+    .map(item => item.src || item.img || item.url)
+    .filter(Boolean);
+
+  if (mzPhotos.length === 0) return;
+
+  mzBox.style.position = 'relative';
+  mzBox.style.overflow = 'hidden';
+
+  Array.from(mzBox.children).forEach(child => {
+    child.style.position = 'relative';
+    child.style.zIndex = '2';
+  });
+
+  const layerA = document.createElement('div');
+  const layerB = document.createElement('div');
+  const baseStyle = 'position:absolute; inset:0; background-size:cover; background-position:center; transition:opacity 1.5s ease-in-out; z-index:0; pointer-events:none;';
+  layerA.style.cssText = baseStyle + 'opacity:1;';
+  layerB.style.cssText = baseStyle + 'opacity:0;';
+
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:absolute; inset:0; background:linear-gradient(135deg, color-mix(in srgb, var(--bg-card) 85%, transparent), color-mix(in srgb, var(--bg-sub) 90%, transparent)); z-index:1; pointer-events:none;';
+
+  mzBox.prepend(overlay);
+  mzBox.prepend(layerB);
+  mzBox.prepend(layerA);
+
+  let idx = 0;
+  let active = layerA;
+  let standby = layerB;
+  active.style.backgroundImage = `url('${mzPhotos[0]}')`;
+
+  if (mzPhotos.length > 1) {
+    setInterval(() => {
+      idx = (idx + 1) % mzPhotos.length;
+      standby.style.backgroundImage = `url('${mzPhotos[idx]}')`;
+      standby.style.opacity = '1';
+      active.style.opacity = '0';
+      const tmp = active;
+      active = standby;
+      standby = tmp;
+    }, 4500);
+  }
+});
+</script>
+<!-- K-PEACE FINAL CLEAN PATCH END -->
 </body>
 </html>
 
