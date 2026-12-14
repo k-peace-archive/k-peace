@@ -844,37 +844,6 @@ img[src*="main-banner.jpg"] {
     color: #e2e8f0;
   }
 </style>
-<!-- K-PEACE MEMORIAL READABILITY FIX START -->
-<style>
-  :root {
-    --kp-mz-overlay: linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(248, 250, 252, 0.94));
-  }
-  [data-theme="dark"], body.dark {
-    --kp-mz-overlay: linear-gradient(135deg, rgba(15, 23, 42, 0.89), rgba(15, 23, 42, 0.94));
-  }
-
-  /* 추모사업(#memorial) 내 합동위령제 카드 및 마이즈루 박스의 배경 이미지 은은하게 처리 */
-  #memorial [style*="background-image"]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--kp-mz-overlay);
-    z-index: 1;
-    pointer-events: none;
-    border-radius: inherit;
-  }
-  #memorial [style*="background-image"] > * {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* 마이즈루 슬라이드 배경 레이어 자체도 부드럽게 톤 다운 */
-  #maizuru-field-report > div:nth-child(1),
-  #maizuru-field-report > div:nth-child(2) {
-    filter: blur(1px) saturate(0.85);
-  }
-</style>
-<!-- K-PEACE MEMORIAL READABILITY FIX END -->
 </head>
 <!-- [HEAD] END -->
 <body>
@@ -1366,7 +1335,7 @@ img[src*="main-banner.jpg"] {
 <section id="memorial">
   <div class="sec-head"><small>04. MEMORIAL PROJECTS</small><h2 data-i18n="sec3_title">주요 추모사업 및 평화공원 조성</h2></div>
   <div class="grid-2">
-    <div class="card"><span class="tag">MEMORIAL</span><h3 data-i18n="mem1_t">한·일 합동위령제 및 마이즈루 현지답사</h3><p data-i18n="mem1_d">매년 8월 24일 전후 부산과 교토부 마이즈루 현지를 오가며 유족과 한·일 시민사회가 함께하는 헌화·추모시 낭송·합동위령제를 개최하고 유골 매장지를 조사합니다.</p>
+    <div class="card" id="kp-memorial-card-1" style="position:relative; overflow:hidden;"><span class="tag">MEMORIAL</span><h3 data-i18n="mem1_t">한·일 합동위령제 및 마이즈루 현지답사</h3><p data-i18n="mem1_d">매년 8월 24일 전후 부산과 교토부 마이즈루 현지를 오가며 유족과 한·일 시민사회가 함께하는 헌화·추모시 낭송·합동위령제를 개최하고 유골 매장지를 조사합니다.</p>
         <div id="maizuru-field-report" style="position:relative; overflow:hidden; margin-top:16px; padding:22px 24px; border-radius:12px; border:1px solid var(--border-color); border-left:4px solid var(--c-gold); background-color:var(--bg-sub); background-size:cover; background-position:center; box-shadow:0 6px 20px rgba(0,0,0,0.08);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <span class="tag tag-gold">2023.04.03 ~ 04.05 · 공식 답사 보고</span>
@@ -3796,69 +3765,79 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<!-- K-PEACE FINAL CLEAN PATCH START -->
+<!-- K-PEACE MEMORIAL CARD BG START -->
 <style>
-  /* 모달이 .open 상태일 때만 화면 정중앙에 배치 (평상시 클릭 간섭 0%) */
-  #docModal.open,
-  .modal-backdrop.open {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 24px 16px !important;
+  :root {
+    --kp-mem-card-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.80), rgba(248, 250, 252, 0.85));
   }
-  #docModal.open .modal-box,
-  .modal-backdrop.open .modal-box {
-    margin: auto !important;
-    top: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    max-height: 86dvh !important;
+  [data-theme="dark"], body.dark {
+    --kp-mem-card-tint: linear-gradient(135deg, rgba(15, 23, 42, 0.80), rgba(15, 23, 42, 0.86));
+  }
+  /* 안쪽 보고서 박스는 바깥 카드 배경이 은은하게 비치도록 반투명 유리 질감 적용 */
+  #kp-memorial-card-1 #maizuru-field-report {
+    background: rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(2px);
+  }
+  [data-theme="dark"] #kp-memorial-card-1 #maizuru-field-report,
+  body.dark #kp-memorial-card-1 #maizuru-field-report {
+    background: rgba(15, 23, 42, 0.55) !important;
   }
 </style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  // 추모사업(#memorial) 내 마이즈루 보고서 박스 배경 자동 전환
-  const mzBox = document.getElementById('maizuru-field-report');
-  if (!mzBox || typeof GALLERY_ITEMS === 'undefined' || !Array.isArray(GALLERY_ITEMS)) return;
+  const card = document.getElementById('kp-memorial-card-1');
+  if (!card || typeof GALLERY_ITEMS === 'undefined' || !Array.isArray(GALLERY_ITEMS)) return;
 
+  // '03_2023마이즈루현장답사' 카테고리의 모든 사진 경로 수집
   const mzPhotos = GALLERY_ITEMS
-    .filter(item => (item.cat && item.cat.includes('마이즈루')) || (item.title && item.title.includes('마이즈루')))
-    .map(item => item.src || item.img || item.url)
+    .filter(item => (item.cat && item.cat.includes('마이즈루')) || (item.sub && item.sub.includes('마이즈루')))
+    .map(item => item.src)
     .filter(Boolean);
 
   if (mzPhotos.length === 0) return;
 
-  mzBox.style.position = 'relative';
-  mzBox.style.overflow = 'hidden';
-
-  Array.from(mzBox.children).forEach(child => {
-    child.style.position = 'relative';
-    child.style.zIndex = '2';
+  // 카드 내부 텍스트/요소들을 배경 레이어 위로 올리기
+  Array.from(card.children).forEach(el => {
+    el.style.position = 'relative';
+    el.style.zIndex = '2';
   });
 
-  const layerA = document.createElement('div');
-  const layerB = document.createElement('div');
-  const baseStyle = 'position:absolute; inset:0; background-size:cover; background-position:center; transition:opacity 1.5s ease-in-out; z-index:0; pointer-events:none;';
-  layerA.style.cssText = baseStyle + 'opacity:1;';
-  layerB.style.cssText = baseStyle + 'opacity:0;';
+  // 크로스페이드용 배경 레이어 2개 생성
+  const bgA = document.createElement('div');
+  const bgB = document.createElement('div');
+  const bgCss = 'position:absolute; inset:0; background-size:cover; background-position:center; transition:opacity 1.5s ease-in-out; z-index:0; pointer-events:none;';
+  bgA.style.cssText = bgCss + 'opacity:1;';
+  bgB.style.cssText = bgCss + 'opacity:0;';
 
-  const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:absolute; inset:0; background:var(--kp-mz-overlay, linear-gradient(135deg, rgba(255,255,255,0.91), rgba(248,250,252,0.94))); z-index:1; pointer-events:none;';
+  // 글자 가독성을 보장하면서 사진이 은은하게 비치는 오버레이 레이어
+  const tint = document.createElement('div');
+  tint.style.cssText = 'position:absolute; inset:0; background:var(--kp-mem-card-tint); z-index:1; pointer-events:none;';
 
-  mzBox.prepend(overlay);
-  mzBox.prepend(layerB);
-  mzBox.prepend(layerA);
+  card.prepend(tint);
+  card.prepend(bgB);
+  card.prepend(bgA);
+
+  // 로컬(Downloads)에서 열 때 assets 폴더가 없으면 GitHub 공식 주소에서 이미지를 불러오는 안전장치
+  const setBgWithFallback = (layer, rawSrc) => {
+    const tester = new Image();
+    tester.onload = () => { layer.style.backgroundImage = `url('${rawSrc}')`; };
+    tester.onerror = () => {
+      const ghUrl = 'https://k-peace-archive.github.io/k-peace/' + rawSrc.replace(/^\.?\//, '');
+      layer.style.backgroundImage = `url('${ghUrl}')`;
+    };
+    tester.src = rawSrc;
+  };
 
   let idx = 0;
-  let active = layerA;
-  let standby = layerB;
-  active.style.backgroundImage = `url('${mzPhotos[0]}')`;
+  let active = bgA;
+  let standby = bgB;
+  setBgWithFallback(active, mzPhotos[0]);
 
   if (mzPhotos.length > 1) {
     setInterval(() => {
       idx = (idx + 1) % mzPhotos.length;
-      standby.style.backgroundImage = `url('${mzPhotos[idx]}')`;
+      setBgWithFallback(standby, mzPhotos[idx]);
       standby.style.opacity = '1';
       active.style.opacity = '0';
       const tmp = active;
@@ -3868,7 +3847,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-<!-- K-PEACE FINAL CLEAN PATCH END -->
+<!-- K-PEACE MEMORIAL CARD BG END -->
 </body>
 </html>
 
