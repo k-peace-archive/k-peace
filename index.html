@@ -1715,7 +1715,8 @@ img[src*="main-banner.jpg"] {
         <!-- [제1편] 김영주 회장 -->
     <article class="person-feature-card">
       <div class="person-header">
-        <div>
+        <figure class="person-photo"><img src="assets/gallery/kim_young_joo.jpg" alt="김영주 공동회장 초상" width="600" height="800" loading="lazy" onerror="this.closest('figure').style.display='none'"></figure>
+        <div class="person-head-text">
           <span class="person-vol-badge">인물 열전 제1편 · K-Peace 평화운동 및 아카이브 총괄</span>
           <div class="person-title-row">
             <h4 class="person-name">김영주</h4>
@@ -4667,6 +4668,14 @@ body:not(.dark):not(.kp-dark) section:not(#home) table tbody tr:nth-child(even)>
 .kp-delta .kp-org3d-name{font-family:'Noto Serif KR','Nanum Myeongjo',serif !important;font-size:30px;letter-spacing:.06em;color:#fff !important}
 .kp-delta .kp-org3d-name b{font-size:40px;color:#ffd45a;text-shadow:0 0 14px rgba(255,212,90,.7)}
 .kp-delta .kp-org3d-aff{color:#bfeeea !important}
+</style>
+<!-- kp-person: 인물 열전 사진 -->
+<style id="kp-person-css">
+.person-header{justify-content:flex-start !important;align-items:center !important;gap:22px !important}
+.person-photo{margin:0;flex:0 0 150px;width:150px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:3px solid #c9971c;box-shadow:0 8px 20px rgba(15,35,66,.25),0 0 0 4px rgba(201,151,28,.18);background:#0f2342}
+.person-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.person-head-text{flex:1 1 260px;min-width:0}
+@media(max-width:560px){.person-photo{flex-basis:112px;width:112px}.person-header{gap:14px !important}}
 </style>
 </body>
 </html>
