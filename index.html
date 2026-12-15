@@ -844,6 +844,277 @@ img[src*="main-banner.jpg"] {
     color: #e2e8f0;
   }
 </style>
+<style id="kp-org3d-style">
+  /* ===== 마이즈루 연안 밤바다 3D 입체 조직도 ===== */
+  .kp-maizuru-org-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 32px 24px 38px;
+    margin-top: 14px;
+    background-color: #060d1f;
+    background-image:
+      radial-gradient(circle at 86% 14%, rgba(253, 224, 71, 0.28) 0%, rgba(251, 191, 36, 0.08) 18%, transparent 45%),
+      radial-gradient(circle at 15% 88%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+      radial-gradient(1.5px 1.5px at 12% 16%, rgba(255,255,255,0.85), transparent),
+      radial-gradient(1.2px 1.2px at 28% 9%, rgba(253,224,71,0.85), transparent),
+      radial-gradient(1.5px 1.5px at 46% 21%, rgba(255,255,255,0.75), transparent),
+      radial-gradient(1.3px 1.3px at 67% 11%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1.6px 1.6px at 78% 26%, rgba(253,224,71,0.75), transparent),
+      linear-gradient(180deg, #040916 0%, #0b1c3d 52%, #07142b 100%);
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    box-shadow:
+      0 18px 40px rgba(4, 9, 22, 0.65),
+      inset 0 1px 1px rgba(255, 255, 255, 0.16);
+    perspective: 1400px;
+  }
+  .kp-maizuru-org-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='90' viewBox='0 0 320 90'%3E%3Cpath d='M0 45 Q 80 22, 160 45 T 320 45' fill='none' stroke='rgba(125,211,252,0.13)' stroke-width='1.5'/%3E%3Cpath d='M0 68 Q 80 46, 160 68 T 320 68' fill='none' stroke='rgba(253,224,71,0.09)' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 320px 90px;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: kpOrgSeaDrift 28s linear infinite;
+  }
+  @keyframes kpOrgSeaDrift {
+    from { background-position: 0 0; }
+    to { background-position: 640px 0; }
+  }
+  .kp-org-header-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .kp-org-sea-title {
+    color: #fde047;
+    font-family: var(--serif, 'Noto Serif KR', serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+  }
+  .kp-org-sea-sub {
+    display: block;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #93c5fd;
+    margin-top: 2px;
+  }
+  .kp-org-view-btns {
+    display: inline-flex;
+    gap: 8px;
+  }
+  .kp-org-vbtn {
+    background: rgba(15, 35, 66, 0.75);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: #e2e8f0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .kp-org-vbtn.active, .kp-org-vbtn:hover {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #091124;
+    border-color: #fde047;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+  }
+
+  /* 3D 트리 계층 구조 */
+  .kp-org3d-tree {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    transform-style: preserve-3d;
+  }
+  .kp-org3d-tier {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .kp-org3d-tier-label {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    color: #7dd3fc;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .kp-org3d-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    justify-content: center;
+    transform-style: preserve-3d;
+  }
+  .kp-org3d-row.top-tier {
+    max-width: 660px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .kp-org3d-connector {
+    width: 2px;
+    height: 18px;
+    background: linear-gradient(180deg, rgba(253, 224, 71, 0.85), rgba(56, 189, 248, 0.45));
+    box-shadow: 0 0 8px rgba(253, 224, 71, 0.6);
+  }
+
+  /* 3D 입체 인물 카드 */
+  .kp-org3d-node {
+    position: relative;
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: linear-gradient(145deg, rgba(16, 36, 74, 0.92) 0%, rgba(8, 19, 42, 0.96) 100%);
+    border: 1px solid rgba(148, 197, 255, 0.34);
+    box-shadow:
+      0 8px 0 rgba(3, 8, 20, 0.92),
+      0 14px 24px rgba(0, 0, 0, 0.58),
+      inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    transform-style: preserve-3d;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    text-align: center;
+    will-change: transform;
+  }
+  .kp-org3d-node::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .kp-org3d-node:hover {
+    border-color: #fde047;
+    box-shadow:
+      0 10px 0 rgba(3, 8, 20, 0.96),
+      0 22px 34px rgba(0, 0, 0, 0.72),
+      0 0 22px rgba(253, 224, 71, 0.34),
+      inset 0 1px 2px rgba(254, 240, 138, 0.45);
+  }
+
+  /* 직급별 3D 포인트 컬러 */
+  .kp-org3d-node.n-gold {
+    background: linear-gradient(145deg, rgba(30, 52, 98, 0.96) 0%, rgba(12, 24, 52, 0.98) 100%);
+    border: 1.5px solid rgba(251, 191, 36, 0.85);
+    box-shadow:
+      0 10px 0 rgba(4, 9, 20, 0.95),
+      0 18px 30px rgba(0, 0, 0, 0.65),
+      0 0 20px rgba(251, 191, 36, 0.25),
+      inset 0 1px 1px rgba(254, 240, 138, 0.35);
+  }
+  .kp-org3d-node.n-teal {
+    border-color: rgba(45, 212, 191, 0.65);
+    background: linear-gradient(145deg, rgba(13, 56, 62, 0.92) 0%, rgba(7, 25, 34, 0.96) 100%);
+  }
+  .kp-org3d-node.n-purple {
+    border-color: rgba(192, 132, 252, 0.6);
+    background: linear-gradient(145deg, rgba(42, 24, 72, 0.92) 0%, rgba(15, 13, 36, 0.96) 100%);
+  }
+
+  .kp-org3d-role {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+    transform: translateZ(12px);
+  }
+  .n-gold .kp-org3d-role {
+    background: rgba(251, 191, 36, 0.22);
+    color: #fde047;
+  }
+  .n-teal .kp-org3d-role {
+    background: rgba(45, 212, 191, 0.2);
+    color: #5eead4;
+  }
+  .n-purple .kp-org3d-role {
+    background: rgba(192, 132, 252, 0.2);
+    color: #e9d5ff;
+  }
+  .kp-org3d-name {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    transform: translateZ(18px);
+  }
+  .kp-org3d-aff {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+    min-height: 1.2em;
+    word-break: keep-all;
+    transform: translateZ(10px);
+  }
+
+  /* 전체 임원 명단 표 뷰 */
+  .kp-org-table-box {
+    position: relative;
+    z-index: 2;
+    display: none;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .kp-org-table-box.open {
+    display: block;
+  }
+  .kp-org-table-box table {
+    min-width: 100%;
+  }
+  .kp-org-table-box th {
+    background: #0f2342;
+    color: #fde047;
+    font-size: 0.86rem;
+    padding: 11px 14px;
+  }
+  .kp-org-table-box td {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .kp-org-table-box tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .kp-org-role-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .kp-org-role-pill.r-top { background: #fef3c7; color: #92400e; }
+  .kp-org-role-pill.r-jp  { background: #ccfbf1; color: #115e59; }
+</style>
 </head>
 <!-- [HEAD] END -->
 <body>
@@ -960,12 +1231,14 @@ img[src*="main-banner.jpg"] {
   <p class="sec-desc" data-i18n="sec1_desc">&ldquo;미래세대 공존을 위한 한일국교 정상화 및 동북아평화를 위하여&rdquo; &mdash; 동북아평화 K-Peace 범국민운동과 부산평화도시 범시민운동의 취지 아래, 김영주 회장과 김문길 고문을 비롯한 국내외 학자&middot;유족&middot;7대 주관단체 및 부산 90여 시민사회단체가 연대하여 진상규명, 유해봉환, 사자인권 확립 및 국립일제강제동원역사관 연계 인권&middot;평화 교육을 추진하고 있습니다.</p>
   <div class="kp-subnav" aria-label="협회소개 바로가기">
     <a onclick="document.getElementById('ab-greeting').scrollIntoView({behavior:'smooth'})">인사말</a>
+    <a onclick="document.getElementById('ab-org').scrollIntoView({behavior:'smooth'})">조직도·임원</a>
+    
     <a onclick="document.getElementById('ab-intro').scrollIntoView({behavior:'smooth'})">협회 소개</a>
     <a onclick="document.getElementById('ab-purpose').scrollIntoView({behavior:'smooth'})">목적</a>
     <a onclick="document.getElementById('ab-orgs').scrollIntoView({behavior:'smooth'})">주관·참여단체</a>
     <a onclick="document.getElementById('ab-partners').scrollIntoView({behavior:'smooth'})">K-Peace 파트너즈</a>
     <a onclick="document.getElementById('ab-site').scrollIntoView({behavior:'smooth'})">홈페이지 안내</a>
-    <a onclick="document.getElementById('ab-org').scrollIntoView({behavior:'smooth'})">조직도·임원</a>
+    
     <a onclick="document.getElementById('officeMapCard').scrollIntoView({behavior:'smooth'})">오시는 길</a>
   </div>
   <div class="grid-3">
@@ -988,6 +1261,250 @@ img[src*="main-banner.jpg"] {
       <p>시대적으로 엄중한 역사의 정의를, AI의 집단지성과 통합지능을 시민정신의 인문학과 함께하는 메타버스 시스템으로 구현하여, UN의 이행기 정의에 따르는 세계시민정신을 지향하며 부산을 평화의 거점도시로 승화시키는 일에 여러분과 함께 일익을 담당하고자 합니다.</p>
       <p>우키시마호사건 희생자들의 추모사업을 통하여 이 나라 근대역사를 재창조하는 미래 지향의 K-Peace 평화운동을 여러분과 함께할 수 있기를 기원합니다. 감사합니다.</p>
     </div>
+    <div class="card" id="ab-org">
+      <span class="tag">ORGANIZATION · 조직도 · 임원구성</span>
+      <h3>조직도 및 임원구성</h3>
+      <p style="font-size:0.93rem; color:#475569; margin-bottom:10px;">
+        동북아평화&amp;우키시마호희생자추모협회의 집단지성 운영 체계와 한·일 평화교류 임원 구성을 <strong>마이즈루 연안 밤바다 3D 입체 조직도</strong>로 구현했습니다. 카드에 마우스를 올리면 입체 각도로 반응합니다.
+      </p>
+
+      <div class="kp-maizuru-org-stage" id="kpMaizuruOrgStage">
+        <div class="kp-org-header-bar">
+          <div>
+            <span class="kp-org-sea-title">✦ 동북아평화&amp;우키시마호희생자추모협회 3D 입체 조직도</span>
+            <span class="kp-org-sea-sub">MAIZURU NIGHT SEA · 진상규명 · 유해봉환 · 사자인권 · K-PEACE</span>
+          </div>
+          <div class="kp-org-view-btns">
+            <button type="button" class="kp-org-vbtn active" id="btnOrg3dView" onclick="switchOrgView('3d')">3D 입체 조직도</button>
+            <button type="button" class="kp-org-vbtn" id="btnOrgTableView" onclick="switchOrgView('table')">전체 명단 표 보기</button>
+          </div>
+        </div>
+
+        <!-- [VIEW 1] 3D 입체 조직도 -->
+        <div class="kp-org3d-tree" id="kpOrg3dTree">
+          <!-- 1단: 공동회장단 -->
+          <div class="kp-org3d-tier">
+            <span class="kp-org3d-tier-label">CO-PRESIDENTS · 공동회장단</span>
+            <div class="kp-org3d-row top-tier">
+              <div class="kp-org3d-node n-gold">
+                <span class="kp-org3d-role">공동회장</span>
+                <div class="kp-org3d-name">김영주</div>
+                <div class="kp-org3d-aff">서부산AI시민협의회 회장</div>
+              </div>
+              <div class="kp-org3d-node n-gold">
+                <span class="kp-org3d-role">공동회장</span>
+                <div class="kp-org3d-name">최옥주</div>
+                <div class="kp-org3d-aff">여성정책연구소 이사장</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kp-org3d-connector"></div>
+
+          <!-- 2단: 부회장단 -->
+          <div class="kp-org3d-tier">
+            <span class="kp-org3d-tier-label">VICE PRESIDENTS · 부회장단</span>
+            <div class="kp-org3d-row">
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">부회장</span>
+                <div class="kp-org3d-name">최상기</div>
+                <div class="kp-org3d-aff">인간성회복추진부산울산경남협의회 회장</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">부회장</span>
+                <div class="kp-org3d-name">류재옥</div>
+                <div class="kp-org3d-aff">여성문화인권센터 이사장</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">부회장</span>
+                <div class="kp-org3d-name">안명석</div>
+                <div class="kp-org3d-aff">한일문화연구소 부소장,<br>부산안실련 상임대표</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">부회장</span>
+                <div class="kp-org3d-name">김규태</div>
+                <div class="kp-org3d-aff">&nbsp;</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">부회장</span>
+                <div class="kp-org3d-name">지성호</div>
+                <div class="kp-org3d-aff">낙동강 메타율려포럼 대표,<br>더불어민주당 중앙당정책위원회 부의장</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kp-org3d-connector"></div>
+
+          <!-- 3단: 사무총장 및 감사 -->
+          <div class="kp-org3d-tier">
+            <span class="kp-org3d-tier-label">SECRETARIAT &amp; AUDITORS · 사무총장 · 감사</span>
+            <div class="kp-org3d-row" style="max-width:860px;">
+              <div class="kp-org3d-node n-gold">
+                <span class="kp-org3d-role">사무총장</span>
+                <div class="kp-org3d-name">박헌중</div>
+                <div class="kp-org3d-aff">행정사법인 베스트 공동대표</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">감사</span>
+                <div class="kp-org3d-name">장미숙</div>
+                <div class="kp-org3d-aff">&nbsp;</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">감사</span>
+                <div class="kp-org3d-name">지명락</div>
+                <div class="kp-org3d-aff">지명락세무회계사무소 소장</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kp-org3d-connector"></div>
+
+          <!-- 4단: 명예회장 · 고문 · 자문위원단 -->
+          <div class="kp-org3d-tier">
+            <span class="kp-org3d-tier-label">HONORARY &amp; ADVISORY BOARD · 명예회장 · 고문 · 자문</span>
+            <div class="kp-org3d-row">
+              <div class="kp-org3d-node n-gold">
+                <span class="kp-org3d-role">명예회장</span>
+                <div class="kp-org3d-name">최소남</div>
+                <div class="kp-org3d-aff">청록사회복지재단 대표이사</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">고문</span>
+                <div class="kp-org3d-name">김문길</div>
+                <div class="kp-org3d-aff">한일문화연구소 소장</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">고문</span>
+                <div class="kp-org3d-name">김창주</div>
+                <div class="kp-org3d-aff">서부산AI시민협의회 고문</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">자문</span>
+                <div class="kp-org3d-name">왕호</div>
+                <div class="kp-org3d-aff">영화감독(천지무예도 창시)</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">자문</span>
+                <div class="kp-org3d-name">민병철</div>
+                <div class="kp-org3d-aff">환천학회 회장(정신문화)</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">자문</span>
+                <div class="kp-org3d-name">이용희</div>
+                <div class="kp-org3d-aff">전 가야대학교 교수(공학박사)</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">자문</span>
+                <div class="kp-org3d-name">황일천</div>
+                <div class="kp-org3d-aff">(주)베스트위너 대표이사</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kp-org3d-connector"></div>
+
+          <!-- 5단: 실무위원회 · 지역위원장 · 센터장 · 매니저 -->
+          <div class="kp-org3d-tier">
+            <span class="kp-org3d-tier-label">OPERATIONS &amp; CENTERS · 지역위원장 · 센터장 · 매니저</span>
+            <div class="kp-org3d-row" style="max-width:860px;">
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">지역위원장</span>
+                <div class="kp-org3d-name">강남주</div>
+                <div class="kp-org3d-aff">남구위원장(UN평화문화특구)</div>
+              </div>
+              <div class="kp-org3d-node n-gold">
+                <span class="kp-org3d-role">센터장</span>
+                <div class="kp-org3d-name">박철희</div>
+                <div class="kp-org3d-aff">강서AI시스템센터 센터장</div>
+              </div>
+              <div class="kp-org3d-node">
+                <span class="kp-org3d-role">매니저</span>
+                <div class="kp-org3d-name">황일천</div>
+                <div class="kp-org3d-aff">K-Peace서포터즈 매니저</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kp-org3d-connector"></div>
+
+          <!-- 6단: 한·일 평화교류단 -->
+          <div class="kp-org3d-tier">
+            <span class="kp-org3d-tier-label">PEACE EXCHANGE DELEGATION · 평화교류단</span>
+            <div class="kp-org3d-row top-tier">
+              <div class="kp-org3d-node n-teal">
+                <span class="kp-org3d-role">평화교류단</span>
+                <div class="kp-org3d-name">하시모토 에이지 (橋本榮治)</div>
+                <div class="kp-org3d-aff">우키시마호순난자추도모임 회장</div>
+              </div>
+              <div class="kp-org3d-node n-teal">
+                <span class="kp-org3d-role">평화교류단</span>
+                <div class="kp-org3d-name">후세 유진 (布施祐仁)</div>
+                <div class="kp-org3d-aff">저널리스트</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kp-org3d-connector"></div>
+
+          <!-- 7단: 특별회원 및 대의원 -->
+          <div class="kp-org3d-tier">
+            <span class="kp-org3d-tier-label">SPECIAL MEMBERS &amp; DELEGATES · 특별회원 · 대의원</span>
+            <div class="kp-org3d-row top-tier">
+              <div class="kp-org3d-node n-purple kp-delta">
+                <span class="kp-org3d-role">특별회원</span>
+                <div class="kp-org3d-name"><b>Δ</b> &amp; A</div>
+                <div class="kp-org3d-aff">AX(AI Transformation) 에이전트</div>
+              </div>
+              <div class="kp-org3d-node n-purple">
+                <span class="kp-org3d-role">대의원</span>
+                <div class="kp-org3d-name">30명</div>
+                <div class="kp-org3d-aff">회칙 제9조 제2항 이사회에서 선임한 대의원</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- [VIEW 2] 전체 임원 명단 표 보기 -->
+        <div class="kp-org-table-box" id="kpOrgTableBox">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:140px;">직함</th>
+                <th style="width:220px;">성명</th>
+                <th>소속 및 비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="kp-org-role-pill r-top">공동회장</span></td><td><strong>김영주</strong></td><td>서부산AI시민협의회 회장</td></tr>
+              <tr><td><span class="kp-org-role-pill r-top">공동회장</span></td><td><strong>최옥주</strong></td><td>여성정책연구소 이사장</td></tr>
+              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>최상기</strong></td><td>인간성회복추진부산울산경남협의회 회장</td></tr>
+              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>류재옥</strong></td><td>여성문화인권센터 이사장</td></tr>
+              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>안명석</strong></td><td>한일문화연구소 부소장,<br>부산안실련 상임대표</td></tr>
+              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>김규태</strong></td><td></td></tr>
+              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>지성호</strong></td><td>낙동강 메타율려포럼 대표, 더불어민주당 중앙당정책위원회 부의장</td></tr>
+              <tr><td><span class="kp-org-role-pill r-top">사무총장</span></td><td><strong>박헌중</strong></td><td>행정사법인 베스트 공동대표</td></tr>
+              <tr><td><span class="kp-org-role-pill">감사</span></td><td><strong>장미숙</strong></td><td></td></tr>
+              <tr><td><span class="kp-org-role-pill">감사</span></td><td><strong>지명락</strong></td><td>지명락세무회계사무소 소장</td></tr>
+              <tr><td><span class="kp-org-role-pill r-top">명예회장</span></td><td><strong>최소남</strong></td><td>청록사회복지재단 대표이사</td></tr>
+              <tr><td><span class="kp-org-role-pill">고문</span></td><td><strong>김문길</strong></td><td>한일문화연구소 소장</td></tr>
+              <tr><td><span class="kp-org-role-pill">고문</span></td><td><strong>김창주</strong></td><td>서부산AI시민협의회 고문</td></tr>
+              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>왕호</strong></td><td>영화감독(천지무예도 창시)</td></tr>
+              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>민병철</strong></td><td>환천학회 회장(정신문화)</td></tr>
+              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>이용희</strong></td><td>전 가야대학교 교수(공학박사)</td></tr>
+              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>황일천</strong></td><td>(주)베스트위너 대표이사</td></tr>
+              <tr><td><span class="kp-org-role-pill">지역위원장</span></td><td><strong>강남주</strong></td><td>남구위원장(UN평화문화특구)</td></tr>
+              <tr><td><span class="kp-org-role-pill r-top">센터장</span></td><td><strong>박철희</strong></td><td>강서AI시스템센터 센터장</td></tr>
+              <tr><td><span class="kp-org-role-pill">매니저</span></td><td><strong>황일천</strong></td><td>K-Peace서포터즈 매니저</td></tr>
+              <tr><td><span class="kp-org-role-pill r-jp">평화교류단</span></td><td><strong>하시모토 에이지(橋本榮治)</strong></td><td>우키시마호순난자추도모임 회장</td></tr>
+              <tr><td><span class="kp-org-role-pill r-jp">평화교류단</span></td><td><strong>후세 유진(布施祐仁)</strong></td><td>저널리스트</td></tr>
+              <tr><td><span class="kp-org-role-pill">특별회원</span></td><td><strong>Δ &amp; A</strong></td><td>AX(AI Transformation) 에이전트</td></tr>
+              <tr><td><span class="kp-org-role-pill">대의원</span></td><td><strong>30명</strong></td><td>회칙 제9조 제2항 이사회에서 선임한 대의원</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
 
     <div class="card kp-prose" id="ab-intro">
       <span class="tag">ABOUT · 협회 소개</span>
@@ -1041,11 +1558,7 @@ img[src*="main-banner.jpg"] {
       <div class="kp-note"><strong>요망사항</strong> — 개인이 보관하고 있는 협회 관련 사진이나 영상, 정보를 모아 센터로 연락해 주시기 바라며, 홈페이지 관련 많은 의견을 부탁드립니다.</div>
     </div>
 
-    <div class="card" id="ab-org">
-      <span class="tag">ORGANIZATION · 조직도 · 임원구성</span>
-      <h3>조직도 및 임원구성</h3>
-      <div class="kp-note">조직도와 임원 명단은 확정 자료를 받는 대로 게재합니다.</div>
-    </div>
+
 
   </div>
 
@@ -3864,6 +4377,84 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <!-- K-PEACE MEMORIAL CARD BG END -->
+<script id="kp-org3d-script">
+function switchOrgView(mode) {
+  const tree = document.getElementById('kpOrg3dTree');
+  const tbl = document.getElementById('kpOrgTableBox');
+  const btn3d = document.getElementById('btnOrg3dView');
+  const btnTbl = document.getElementById('btnOrgTableView');
+  if (!tree || !tbl) return;
+  if (mode === 'table') {
+    tree.style.display = 'none';
+    tbl.classList.add('open');
+    if (btn3d) btn3d.classList.remove('active');
+    if (btnTbl) btnTbl.classList.add('active');
+  } else {
+    tree.style.display = 'flex';
+    tbl.classList.remove('open');
+    if (btn3d) btn3d.classList.add('active');
+    if (btnTbl) btnTbl.classList.remove('active');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.kp-org3d-node').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 16).toFixed(1)}deg) translateZ(10px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+});
+</script>
+<!-- kp-tone: 추모 색감 (이 블록만 지우면 원상복구) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style id="kp-tone-css">
+body:not(.dark):not(.kp-dark){background-color:#e9eef5;background-image:radial-gradient(1100px 500px at 8% 0,rgba(201,151,28,.13),transparent 70%),radial-gradient(900px 600px at 100% 55%,rgba(31,111,122,.12),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cpath d='M0 20q40-12 80 0t80 0' fill='none' stroke='%23274a75' stroke-opacity='.09'/%3E%3C/svg%3E");background-attachment:scroll}
+body:not(.dark):not(.kp-dark) .kpx-t{--a:#a87a0c;--b:#fff6dc;background:linear-gradient(180deg,var(--b),#fffdf9 96px);border-color:#e4dccb;border-top:3px solid var(--a);box-shadow:0 6px 18px rgba(15,35,66,.08);color:#22324d}
+body:not(.dark):not(.kp-dark) .kpx-t.kpx-a1{--a:#1f6f7a;--b:#e6f4f4}
+body:not(.dark):not(.kp-dark) .kpx-t.kpx-a2{--a:#96213f;--b:#fbebee}
+body:not(.dark):not(.kp-dark) .kpx-t :is(h2,h3,h4):not([style*="color"]){font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-weight:800;color:#0f2342;word-break:keep-all}
+body:not(.dark):not(.kp-dark) .kpx-t :is(p,li):not([style*="color"]){color:#2b3a52;word-break:keep-all}
+body:not(.dark):not(.kp-dark) .kpx-t :is(p,li) :is(strong,b):not([style*="color"]){color:#7d1d36}
+body:not(.dark):not(.kp-dark) .kpx-lead{font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-weight:700;color:#1c3358;background:linear-gradient(90deg,rgba(255,246,220,.95),rgba(255,253,249,.4));border-left:4px solid #a87a0c;padding:14px 18px;border-radius:0 10px 10px 0;word-break:keep-all}
+body:not(.dark):not(.kp-dark) section:not(#home) table tbody tr:nth-child(even)>td{background-color:#f3f0e7}
+</style>
+<script id="kp-tone-js">
+(function(){
+  var W='rgb(255, 255, 255)', n=new Map();
+  document.querySelectorAll('section:not(#home) :is(.card,.notice-item,.ry-panel,.rh-wrap,.pub-card,.sns-card,.jp-news-card,.jp-yt-card)').forEach(function(e){
+    var s=getComputedStyle(e);
+    /* 이미 색 배경이나 굵은 색 테두리가 있는 상자는 그대로 둔다 */
+    if(s.backgroundColor!==W||s.backgroundImage!=='none'||parseFloat(s.borderTopWidth)>1.5||parseFloat(s.borderLeftWidth)>1.5) return;
+    if(e.parentElement.closest('.kpx-t')) return;
+    var i=n.get(e.parentElement)||0; n.set(e.parentElement,i+1);
+    e.classList.add('kpx-t','kpx-a'+(i%3));
+  });
+  document.querySelectorAll('section:not(#home)>p:not([style*="background"])').forEach(function(p){
+    if(getComputedStyle(p).backgroundColor==='rgba(0, 0, 0, 0)') p.classList.add('kpx-lead');
+  });
+})();
+</script>
+<!-- kp-font: 협회소개 글꼴 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap">
+<style id="kp-font-css">
+#about, #about :is(p,li,a,td,th,span,div,b,strong,em,button,small){font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif !important;word-break:keep-all}
+#about :is(p,li){line-height:1.85;letter-spacing:-.01em;font-weight:500}
+#about :is(h1,h2,h3,h4), #about :is(h1,h2,h3,h4) *{font-family:'Noto Serif KR','Nanum Myeongjo',serif !important;font-weight:900 !important;letter-spacing:-.02em;word-break:keep-all}
+</style>
+<!-- kp-delta: 특별회원 -->
+<style id="kp-delta-css">
+.kp-org3d-node.kp-delta{border:2px solid transparent !important;background:linear-gradient(160deg,#17305a,#0c1a36) padding-box,linear-gradient(120deg,#ffd45a,#56d6d0,#b58cff) border-box !important;box-shadow:0 0 22px rgba(86,214,208,.35),0 8px 0 rgba(0,0,0,.35)}
+.kp-delta .kp-org3d-name{font-family:'Noto Serif KR','Nanum Myeongjo',serif !important;font-size:30px;letter-spacing:.06em;color:#fff !important}
+.kp-delta .kp-org3d-name b{font-size:40px;color:#ffd45a;text-shadow:0 0 14px rgba(255,212,90,.7)}
+.kp-delta .kp-org3d-aff{color:#bfeeea !important}
+</style>
 </body>
 </html>
 
