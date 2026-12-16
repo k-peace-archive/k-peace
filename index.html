@@ -8,6 +8,13 @@
 <meta name="description" content="1945년 8월 24일 마이즈루만 우키시마호 폭침 희생자를 기리고, 진상규명·유해봉환·사자인권과 동북아 평화를 기록하는 동북아평화&amp;우키시마호희생자추모협회의 K-PEACE 디지털 아카이브입니다.">
 <meta name="theme-color" content="#0f2342">
 <link rel="canonical" href="https://k-peace-archive.github.io/k-peace/">
+<link rel="alternate" hreflang="ko" href="https://k-peace-archive.github.io/k-peace/">
+<link rel="alternate" hreflang="ja" href="https://k-peace-archive.github.io/k-peace/?lang=ja">
+<link rel="alternate" hreflang="en" href="https://k-peace-archive.github.io/k-peace/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://k-peace-archive.github.io/k-peace/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2342'/%3E%3Cpath d='M32 50V30' stroke='%23fbbf24' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30C25 24 25 14 32 8C39 14 39 24 32 30Z' fill='%23fbbf24'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="K-PEACE DIGITAL ARCHIVE">
@@ -261,9 +268,9 @@
   .jp-news-meta { font-size: 0.8rem; color: #0f766e; font-weight: 700; margin-bottom: 5px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .jp-news-badge { background: #ccfbf1; color: #115e59; padding: 2px 8px; border-radius: 4px; font-size: 0.74rem; }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet"><style id="kp-theme">/* [CSS 01: THEME] START : 한지 질감 · 세리프 서체 · 애니메이션 */
+<style id="kp-theme">/* [CSS 01: THEME] START : 한지 질감 · 세리프 서체 · 애니메이션 */
 /* K-PEACE design layer v0.1 — 표현 전용. 본문·데이터·링크·i18n 불변 */
-/* head에 추가: <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet"> */
+/* head에 추가:  */
 :root{--ink:#2b2a28;--hanji:#f4efe4;--candle:#f2b84b;--deep:#050d1a;--serif:'Noto Serif KR','Noto Serif JP','Batang',serif}
 body{background:linear-gradient(rgba(244,239,228,.88),rgba(244,239,228,.88)),
  repeating-linear-gradient(92deg,rgba(120,100,70,.035) 0 2px,transparent 2px 7px),var(--hanji)}
@@ -1114,7 +1121,8 @@ img[src*="main-banner.jpg"] {
   }
   .kp-org-role-pill.r-top { background: #fef3c7; color: #92400e; }
   .kp-org-role-pill.r-jp  { background: #ccfbf1; color: #115e59; }
-</style></head>
+</style><style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.photo-card:focus-visible,.doc-row:focus-visible{outline:3px solid #b45309;outline-offset:2px}</style>
+</head>
 <!-- [HEAD] END -->
 <body>
 <button type="button" class="kp-skip" id="kpSkip">본문 바로가기</button>
@@ -1124,7 +1132,7 @@ img[src*="main-banner.jpg"] {
   <div class="nav-wrap">
     <div class="brand">
       <div data-i18n="brand_name">동북아평화&amp;우키시마호희생자추모협회</div>
-      <span>K-PEACE DIGITAL ARCHIVE v5.3 · Northeast Asia Peace &amp; Ukishima-maru Memorial</span>
+      <span>K-PEACE DIGITAL ARCHIVE · Northeast Asia Peace &amp; Ukishima-maru Memorial</span>
     </div>
     <div class="nav-right">
       <nav>
@@ -1279,228 +1287,12 @@ img[src*="main-banner.jpg"] {
           </div>
         </div>
 
-        <!-- [VIEW 1] 3D 입체 조직도 -->
-        <div class="kp-org3d-tree" id="kpOrg3dTree">
-          <!-- 1단: 공동회장단 -->
-          <div class="kp-org3d-tier">
-            <span class="kp-org3d-tier-label">CO-PRESIDENTS · 공동회장단</span>
-            <div class="kp-org3d-row top-tier">
-              <div class="kp-org3d-node n-gold">
-                <span class="kp-org3d-role">공동회장</span>
-                <div class="kp-org3d-name">김영주</div>
-                <div class="kp-org3d-aff">서부산AI시민협의회 회장</div>
-              </div>
-              <div class="kp-org3d-node n-gold">
-                <span class="kp-org3d-role">공동회장</span>
-                <div class="kp-org3d-name">최옥주</div>
-                <div class="kp-org3d-aff">여성정책연구소 이사장</div>
-              </div>
-            </div>
-          </div>
+        <!-- [VIEW 1] 3D 입체 조직도: PEOPLE_DATA에서 자동 생성 -->
+        <div class="kp-org3d-tree" id="kpOrg3dTree"></div>
+        <noscript><p style="padding:16px;">조직도와 임원 명단을 보려면 JavaScript를 켜 주세요.</p></noscript>
 
-          <div class="kp-org3d-connector"></div>
-
-          <!-- 2단: 부회장단 -->
-          <div class="kp-org3d-tier">
-            <span class="kp-org3d-tier-label">VICE PRESIDENTS · 부회장단</span>
-            <div class="kp-org3d-row vp-row">
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">부회장</span>
-                <div class="kp-org3d-name">최상기</div>
-                <div class="kp-org3d-aff">인간성회복추진부산울산경남협의회 회장</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">부회장</span>
-                <div class="kp-org3d-name">류재옥</div>
-                <div class="kp-org3d-aff">여성문화인권센터 이사장</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">부회장</span>
-                <div class="kp-org3d-name">안명석</div>
-                <div class="kp-org3d-aff">한일문화연구소 부소장,<br>부산안실련 상임대표</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">부회장</span>
-                <div class="kp-org3d-name">김규태</div>
-                <div class="kp-org3d-aff">신익유치원 이사장,<br>효성파워텍 회장</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">부회장</span>
-                <div class="kp-org3d-name">지성호</div>
-                <div class="kp-org3d-aff">낙동강 메타율려포럼 대표,<br>더불어민주당 중앙당정책위원회 부의장</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="kp-org3d-connector"></div>
-
-          <!-- 3단: 사무총장 및 감사 -->
-          <div class="kp-org3d-tier">
-            <span class="kp-org3d-tier-label">SECRETARIAT &amp; AUDITORS · 사무총장 · 감사</span>
-            <div class="kp-org3d-row" style="max-width:860px;">
-              <div class="kp-org3d-node n-gold">
-                <span class="kp-org3d-role">사무총장</span>
-                <div class="kp-org3d-name">박헌중</div>
-                <div class="kp-org3d-aff">행정사법인 베스트 공동대표</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">감사</span>
-                <div class="kp-org3d-name">장미숙</div>
-                <div class="kp-org3d-aff">&nbsp;</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">감사</span>
-                <div class="kp-org3d-name">지명락</div>
-                <div class="kp-org3d-aff">지명락세무회계사무소 소장</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="kp-org3d-connector"></div>
-
-          <!-- 4단: 명예회장 · 고문 · 자문위원단 -->
-          <div class="kp-org3d-tier">
-            <span class="kp-org3d-tier-label">HONORARY &amp; ADVISORY BOARD · 명예회장 · 고문 · 자문</span>
-            <div class="kp-org3d-row">
-              <div class="kp-org3d-node n-gold">
-                <span class="kp-org3d-role">명예회장</span>
-                <div class="kp-org3d-name">최소남</div>
-                <div class="kp-org3d-aff">청록사회복지재단 대표이사</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">고문</span>
-                <div class="kp-org3d-name">김문길</div>
-                <div class="kp-org3d-aff">한일문화연구소 소장</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">고문</span>
-                <div class="kp-org3d-name">김창주</div>
-                <div class="kp-org3d-aff">서부산AI시민협의회 고문</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">자문</span>
-                <div class="kp-org3d-name">왕호</div>
-                <div class="kp-org3d-aff">영화감독(천지무예도 창시)</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">자문</span>
-                <div class="kp-org3d-name">민병철</div>
-                <div class="kp-org3d-aff">환천학회 회장(정신문화)</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">자문</span>
-                <div class="kp-org3d-name">이용희</div>
-                <div class="kp-org3d-aff">전 가야대학교 교수(공학박사)</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">자문</span>
-                <div class="kp-org3d-name">황일천</div>
-                <div class="kp-org3d-aff">(주)베스트위너 대표이사</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="kp-org3d-connector"></div>
-
-          <!-- 5단: 실무위원회 · 지역위원장 · 센터장 · 매니저 -->
-          <div class="kp-org3d-tier">
-            <span class="kp-org3d-tier-label">OPERATIONS &amp; CENTERS · 지역위원장 · 센터장 · 매니저</span>
-            <div class="kp-org3d-row" style="max-width:860px;">
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">지역위원장</span>
-                <div class="kp-org3d-name">강남주</div>
-                <div class="kp-org3d-aff">남구위원장(UN평화문화특구)</div>
-              </div>
-              <div class="kp-org3d-node n-gold">
-                <span class="kp-org3d-role">센터장</span>
-                <div class="kp-org3d-name">박철희</div>
-                <div class="kp-org3d-aff">강서AI시스템센터 센터장</div>
-              </div>
-              <div class="kp-org3d-node">
-                <span class="kp-org3d-role">매니저</span>
-                <div class="kp-org3d-name">황일천</div>
-                <div class="kp-org3d-aff">K-Peace서포터즈 매니저</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="kp-org3d-connector"></div>
-
-          <!-- 6단: 한·일 평화교류단 -->
-          <div class="kp-org3d-tier">
-            <span class="kp-org3d-tier-label">PEACE EXCHANGE DELEGATION · 평화교류단</span>
-            <div class="kp-org3d-row top-tier">
-              <div class="kp-org3d-node n-teal">
-                <span class="kp-org3d-role">평화교류단</span>
-                <div class="kp-org3d-name">하시모토 에이지 (橋本榮治)</div>
-                <div class="kp-org3d-aff">우키시마호순난자추도모임 회장</div>
-              </div>
-              <div class="kp-org3d-node n-teal">
-                <span class="kp-org3d-role">평화교류단</span>
-                <div class="kp-org3d-name">후세 유진 (布施祐仁)</div>
-                <div class="kp-org3d-aff">저널리스트</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="kp-org3d-connector"></div>
-
-          <!-- 7단: 특별회원 및 대의원 -->
-          <div class="kp-org3d-tier">
-            <span class="kp-org3d-tier-label">SPECIAL MEMBERS &amp; DELEGATES · 특별회원 · 대의원</span>
-            <div class="kp-org3d-row top-tier">
-              <div class="kp-org3d-node n-purple kp-delta">
-                <span class="kp-org3d-role">특별회원</span>
-                <div class="kp-org3d-name"><b>Δ</b> &amp; A</div>
-                <div class="kp-org3d-aff">AX(AI Transformation) 에이전트</div>
-              </div>
-              <div class="kp-org3d-node n-purple">
-                <span class="kp-org3d-role">대의원</span>
-                <div class="kp-org3d-name">30명</div>
-                <div class="kp-org3d-aff">회칙 제9조 제2항 이사회에서 선임한 대의원</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- [VIEW 2] 전체 임원 명단 표 보기 -->
-        <div class="kp-org-table-box" id="kpOrgTableBox">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:140px;">직함</th>
-                <th style="width:220px;">성명</th>
-                <th>소속 및 비고</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><span class="kp-org-role-pill r-top">공동회장</span></td><td><strong>김영주</strong></td><td>서부산AI시민협의회 회장</td></tr>
-              <tr><td><span class="kp-org-role-pill r-top">공동회장</span></td><td><strong>최옥주</strong></td><td>여성정책연구소 이사장</td></tr>
-              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>최상기</strong></td><td>인간성회복추진부산울산경남협의회 회장</td></tr>
-              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>류재옥</strong></td><td>여성문화인권센터 이사장</td></tr>
-              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>안명석</strong></td><td>한일문화연구소 부소장,<br>부산안실련 상임대표</td></tr>
-              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>김규태</strong></td><td>신익유치원 이사장,<br>효성파워텍 회장</td></tr>
-              <tr><td><span class="kp-org-role-pill">부회장</span></td><td><strong>지성호</strong></td><td>낙동강 메타율려포럼 대표, 더불어민주당 중앙당정책위원회 부의장</td></tr>
-              <tr><td><span class="kp-org-role-pill r-top">사무총장</span></td><td><strong>박헌중</strong></td><td>행정사법인 베스트 공동대표</td></tr>
-              <tr><td><span class="kp-org-role-pill">감사</span></td><td><strong>장미숙</strong></td><td></td></tr>
-              <tr><td><span class="kp-org-role-pill">감사</span></td><td><strong>지명락</strong></td><td>지명락세무회계사무소 소장</td></tr>
-              <tr><td><span class="kp-org-role-pill r-top">명예회장</span></td><td><strong>최소남</strong></td><td>청록사회복지재단 대표이사</td></tr>
-              <tr><td><span class="kp-org-role-pill">고문</span></td><td><strong>김문길</strong></td><td>한일문화연구소 소장</td></tr>
-              <tr><td><span class="kp-org-role-pill">고문</span></td><td><strong>김창주</strong></td><td>서부산AI시민협의회 고문</td></tr>
-              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>왕호</strong></td><td>영화감독(천지무예도 창시)</td></tr>
-              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>민병철</strong></td><td>환천학회 회장(정신문화)</td></tr>
-              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>이용희</strong></td><td>전 가야대학교 교수(공학박사)</td></tr>
-              <tr><td><span class="kp-org-role-pill">자문</span></td><td><strong>황일천</strong></td><td>(주)베스트위너 대표이사</td></tr>
-              <tr><td><span class="kp-org-role-pill">지역위원장</span></td><td><strong>강남주</strong></td><td>남구위원장(UN평화문화특구)</td></tr>
-              <tr><td><span class="kp-org-role-pill r-top">센터장</span></td><td><strong>박철희</strong></td><td>강서AI시스템센터 센터장</td></tr>
-              <tr><td><span class="kp-org-role-pill">매니저</span></td><td><strong>황일천</strong></td><td>K-Peace서포터즈 매니저</td></tr>
-              <tr><td><span class="kp-org-role-pill r-jp">평화교류단</span></td><td><strong>하시모토 에이지(橋本榮治)</strong></td><td>우키시마호순난자추도모임 회장</td></tr>
-              <tr><td><span class="kp-org-role-pill r-jp">평화교류단</span></td><td><strong>후세 유진(布施祐仁)</strong></td><td>저널리스트</td></tr>
-              <tr><td><span class="kp-org-role-pill">특별회원</span></td><td><strong>Δ &amp; A</strong></td><td>AX(AI Transformation) 에이전트</td></tr>
-              <tr><td><span class="kp-org-role-pill">대의원</span></td><td><strong>30명</strong></td><td>회칙 제9조 제2항 이사회에서 선임한 대의원</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <!-- [VIEW 2] 전체 임원 명단 표: PEOPLE_DATA에서 자동 생성 -->
+        <div class="kp-org-table-box" id="kpOrgTableBox"></div>
       </div>
     </div>
 
@@ -1551,31 +1343,7 @@ img[src*="main-banner.jpg"] {
     
 
   <div class="people-group-title">Ⅱ. 국경을 넘어선 양심 연대 · 일본 평화교류 파트너</div>
-  <div class="people-grid">
-    <div class="person-card jp-partner">
-      <div>
-        <span class="person-badge">일본 추모단체 · 48년 현장 연대</span>
-        <h4 class="person-name">하시모토 에이지 <span style="font-size:0.85rem; font-weight:500;">(橋本榮治)</span></h4>
-        <div class="person-role">우키시마마루 순난자를 추도하는 모임 회장 (교토 마이즈루)</div>
-        <p class="person-bio">1978년 마이즈루 시모사바가 해안 ‘우키시마마루 순난의 비’ 건립 마무리 작업에 참여한 이래 48년간 추도집회와 비석 보존을 이어왔으며, 시나다 시게루 전 회장의 뜻을 이어 한·일 시민 연대와 2028년 추도비 50주년 사업을 함께 준비하고 있습니다.</p>
-      </div>
-      <div class="person-links">
-      </div>
-    </div>
-
-    <div class="person-card jp-partner">
-      <div>
-        <span class="person-badge">탐사 저널리스트 · 공문서 발굴</span>
-        <h4 class="person-name">후세 유진 <span style="font-size:0.85rem; font-weight:500;">(布施祐仁)</span></h4>
-        <div class="person-role">일본 저널리스트 · 평화·안보 전문 기자</div>
-        <p class="person-bio">일본 후생노동성 정보공개 청구를 통해 장기간 비공개되었던 우키시마호 승선자 명부 75건과 1950년 인양 당시 유골 상자 기록 사진 17장을 발굴·보도하여 진상규명의 결정적 전기를 마련했습니다.</p>
-      </div>
-      <div class="person-links">
-        <button class="person-link-btn" type="button" onclick="if(typeof openModal==='function') openModal('2024-HANI-001');">한겨레 인터뷰 원문</button>
-        <button class="person-link-btn" type="button" onclick="if(typeof openModal==='function') openModal('2026-HANI-001');">유골 사진 단독보도</button>
-      </div>
-    </div>
-  </div>
+  <div class="people-grid" id="jpPartnerCards"></div>
 </div>
 
 <!-- PEOPLE_CHRONICLE_START -->
@@ -1710,50 +1478,7 @@ img[src*="main-banner.jpg"] {
     <p>1945년 8월 24일 마이즈루 앞바다의 비극 이후, 침묵의 시간을 뚫고 진상규명과 한·일 평화연대의 길을 열어온 주요 인물들의 발자취를 한 분씩 깊이 있게 기록합니다.</p>
   </div>
 
-  <div class="people-list" id="people-cards-container">
-        <!-- [제1편] 김영주 회장 -->
-    <article class="person-feature-card">
-      <div class="person-header">
-        <div>
-          <span class="person-vol-badge">인물 열전 제1편 · K-Peace 평화운동 및 아카이브 총괄</span>
-          <div class="person-title-row">
-            <h4 class="person-name">김영주</h4>
-            <span class="person-penname">공동회장 · 아호 남광(南光)</span>
-          </div>
-          <div class="person-role">동북아평화&amp;우키시마호희생자추모협회 공동회장 / 서부산AI시민협의회 회장</div>
-        </div>
-      </div>
-
-      <div class="person-quote">
-        “마이즈루 시민들이 보여준 순수한 휴머니티에 우리의 순수한 감사를 바칠 때, 두 인간애가 결합해 진정한 한·일 상생 문화가 창출됩니다.”
-      </div>
-
-      <div class="person-story">
-        <p>유족이 아닌 순수 시민운동가로서 <strong>2009년 일본 마이즈루 현지 추도식</strong>을 직접 참관한 것을 계기로 우키시마호 진상규명과 추모운동에 투신했습니다. 귀국 후 2년간의 준비를 거쳐 <strong>2011년 부산 연안부두(수미르공원)에서 첫 시민 추모 위령제</strong>를 열었으며, 창립 초기 상임이사로서 실무를 총괄한 이래 매년 8월 24일 범시민·범종교 합동위령추모문화제를 이끌어 왔습니다.</p>
-        <p>정치적 대립이나 반일 감정을 넘어, 전후 혼란 속에서도 연고 없는 희생자의 시신을 수습해 준 마이즈루 주민들의 숭고한 인간애에 감사와 연대로 화답하는 <strong>K-Peace 상생 평화운동</strong>을 정립했습니다. 나아가 해저 및 일본 현지 유골 봉환 추진, <strong>동북아평화국제컨퍼런스</strong> 개최, 그리고 16년 추모 기록의 <strong>디지털 아카이브 구축</strong>을 통해 미래 세대와 세계를 잇는 평화 플랫폼을 세우고 있습니다.</p>
-      </div>
-
-      <div class="person-highlights">
-        <div class="highlight-item">
-          <strong>① 2009 마이즈루 → 2011 부산 위령제</strong>
-          현지 추도식 참관 후 부산 시민사회와 함께 2011년 국내 추모 위령제를 창립하고 초기 상임이사부터 실무·운영 총괄
-        </div>
-        <div class="highlight-item">
-          <strong>② ‘순수 인간애’ 기반 한·일 상생론</strong>
-          마이즈루 시민들의 시신 수습 휴머니티에 감사로 화답하며 유골 봉환 협약·국제컨퍼런스·공동추모비 운동 주도
-        </div>
-        <div class="highlight-item">
-          <strong>③ 16년 추모 기록 디지털 아카이브</strong>
-          성명서·언론보도·위령제·컨퍼런스 사료를 체계화하여 영구 보존하는 K-Peace 디지털 아카이브 총괄
-        </div>
-      </div>
-
-      <div class="person-links">
-        <a class="person-link-btn" href="https://www.youtube.com/watch?v=ITWaKmHXHWQ" target="_blank" rel="noopener">▶ 대담 영상 보기 (양암TV · 2023.03.29)</a>
-      </div>
-    </article>
-    <!-- /제1편 끝 -->
-  </div>
+  <div class="people-list" id="people-cards-container"></div>
 
   <div class="people-next-notice" style="margin-top: 16px;">
     ※ 「추모협회 인물 열전」은 진상규명 사료 발굴자, 일본 평화교류 파트너, 주요 임원진의 기록을 순차적으로 연재·등재합니다.
@@ -2227,15 +1952,15 @@ img[src*="main-banner.jpg"] {
   <div class="media-tabs" id="mediaTabs"></div>
   <div class="kp-note" id="busanNote" style="display:none; margin-bottom:14px;"><strong>부산일보 우키시마호 보도 모음</strong> — 기획시리즈 ‘8000원혼’ 우키시마호의 비극(2023, 제397회 이달의 기자상 수상), 단독·사설·칼럼. 제목을 누르면 요약과 부산일보 원문 링크를 볼 수 있습니다. 보도 목록은 계속 추가됩니다.</div>
   <div class="toolbar">
-    <input type="text" id="searchInput" placeholder="자료ID, 자료명, 본문 내용, 출처 검색..." oninput="renderTable()">
-    <select id="catFilter" onchange="renderTable()">
+    <label class="sr-only" for="searchInput">자료 검색</label><input type="text" id="searchInput" aria-label="자료 검색" placeholder="자료ID, 자료명, 본문 내용, 출처 검색..." oninput="renderTable()">
+    <label class="sr-only" for="catFilter">주제 분류</label><select id="catFilter" aria-label="주제 분류" onchange="renderTable()">
       <option value="ALL">전체 주제분류 (ALL)</option>
       <option value="ORG">ORG (조직·운영)</option>
       <option value="MEM">MEM (추모·답사)</option>
       <option value="CONF">CONF (국제컨퍼런스)</option>
       <option value="MEDIA">MEDIA (언론·홍보)</option>
     </select>
-    <select id="sortOrder" onchange="renderTable()">
+    <label class="sr-only" for="sortOrder">정렬 순서</label><select id="sortOrder" aria-label="정렬 순서" onchange="renderTable()">
       <option value="DESC">최신순 (최근 날짜순)</option>
       <option value="ASC">과거순 (연대기순)</option>
     </select>
@@ -2262,9 +1987,23 @@ img[src*="main-banner.jpg"] {
 <section id="notice">
   <div class="sec-head"><small>08. NOTICE &amp; ANNOUNCEMENTS</small><h2 data-i18n="sec_notice_title">공지사항 및 협회 주요 소식</h2></div>
   <p class="sec-desc">동북아평화&amp;우키시마호희생자추모협회의 정기 위령제, 국제컨퍼런스, 발간물 안내 및 일본 우호단체 연대 소식을 전합니다.</p>
-  <div class="notice-list">
+
+  <style id="kp-notice-filter-css">
+    .kp-notice-filter { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+    .kp-notice-filter button { font:inherit; font-size:0.9rem; font-weight:700; padding:8px 16px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; }
+    .kp-notice-filter button[aria-pressed="true"] { background:var(--navy); border-color:var(--navy); color:#fff; }
+    .kp-notice-filter .kp-count { font-weight:600; opacity:0.75; margin-left:4px; }
+    #noticeList .notice-item[hidden] { display:none !important; }
+    .kp-notice-empty { padding:20px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:8px; }
+  </style>
+  <div class="kp-notice-filter" role="group" aria-label="공지 분류">
+    <button type="button" data-notice-filter="association" aria-pressed="true">협회 소식<span class="kp-count" data-count-for="association"></span></button>
+    <button type="button" data-notice-filter="site" aria-pressed="false">홈페이지 업데이트<span class="kp-count" data-count-for="site"></span></button>
+    <button type="button" data-notice-filter="all" aria-pressed="false">전체 보기<span class="kp-count" data-count-for="all"></span></button>
+  </div>
+  <div class="notice-list" id="noticeList">
         
-    <div class="card notice-item" style="border-left:4px solid var(--accent, #1d4ed8); margin-bottom:14px;">
+    <div class="card notice-item" style="border-left:4px solid var(--accent, #1d4ed8); margin-bottom:14px;" data-notice-category="site">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="badge" style="background:#dc2626; color:#fff; font-weight:700; padding:2px 8px; border-radius:999px; font-size:0.75rem;">NEW</span>
@@ -2278,7 +2017,7 @@ img[src*="main-banner.jpg"] {
         <li><b>섹션 구조 및 탐색 안정화</b>: 각 메뉴별 화면 전환 시 섹션 간 레이아웃 간섭을 해소하고, 추모위령제 연도별 자료 및 일본 추모협회 영상 바로가기 동선을 개선했습니다.</li>
       </ul>
     </div>
-<div class="notice-item card" style="border-left:4px solid var(--gold); margin-bottom:14px; padding:18px 22px;">
+<div class="notice-item card" style="border-left:4px solid var(--gold); margin-bottom:14px; padding:18px 22px;" data-notice-category="site">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <span class="tag tag-gold">UPDATE · 추모사업·갤러리</span>
           <span style="font-size:12px; color:var(--muted);">2026.12.14</span>
@@ -2294,7 +2033,7 @@ img[src*="main-banner.jpg"] {
           <a href="#gallery" onclick="const btn=Array.from(document.querySelectorAll('#gallery button')).find(b=>b.textContent.includes('마이즈루')); if(btn) btn.click();" style="font-size:13px; font-weight:700; color:var(--gold); text-decoration:none;">→ 2023 마이즈루 탐방 사진첩 보기</a>
         </div>
       </div>
-      <div class="notice-item" style="border-left-color:#d97706; background:rgba(254,243,199,0.22);">
+      <div class="notice-item" style="border-left-color:#d97706; background:rgba(254,243,199,0.22);" data-notice-category="site">
       <div>
         <span class="notice-badge" style="background:#fef3c7; color:#b45309; font-weight:800;">업데이트 v5.1</span>
         <strong>홈페이지 V5.1 업데이트 안내 — 협회 공식 유튜브 채널 연동·하단 3D 파도 연출 및 첫 화면 안내창 신설</strong>
@@ -2306,7 +2045,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 11</span>
     </div>
-    <div class="notice-item" style="border-left-color:#0284c7;">
+    <div class="notice-item" style="border-left-color:#0284c7;" data-notice-category="site">
       <div>
         <span class="notice-badge" style="background:#e0f2fe; color:#0369a1; font-weight:800;">업데이트</span>
         <strong>[업데이트] K-PEACE 디지털 아카이브 12월 2주차 시스템·콘텐츠 대규모 업데이트 안내</strong>
@@ -2316,7 +2055,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 10</span>
     </div>
-    <div class="notice-item" style="border-left-color:#b45309;">
+    <div class="notice-item" style="border-left-color:#b45309;" data-notice-category="site">
       <div>
         <span class="notice-badge" style="background:#fef3c7; color:#92400e;">사진 추가</span>
         <strong>제3·4·5회 동북아평화국제컨퍼런스 현장 사진을 추가했습니다</strong>
@@ -2326,7 +2065,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 07</span>
     </div>
-    <div class="notice-item" style="border-left-color:#1e40af;">
+    <div class="notice-item" style="border-left-color:#1e40af;" data-notice-category="site">
       <div>
         <span class="notice-badge" style="background:#dbeafe; color:#1e40af;">업데이트 v5.0</span>
         <strong>홈페이지 V5.0 업데이트 안내 — 국제컨퍼런스 회차별 기록 신설 및 자료실·소통 채널 보강</strong>
@@ -2339,7 +2078,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 06</span>
     </div>
-    <div class="notice-item" style="border-left-color:#be123c;">
+    <div class="notice-item" style="border-left-color:#be123c;" data-notice-category="site">
       <div>
         <span class="notice-badge" style="background:#ffe4e6; color:#9f1239;">업데이트</span>
         <strong>홈페이지 업데이트 안내 — 협회소개·연혁·위령제·사업 분야·부산일보 보도 모음 보강</strong>
@@ -2354,7 +2093,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12. 06</span>
     </div>
-    <div class="notice-item">
+    <div class="notice-item" data-notice-category="site">
       <div>
         <span class="notice-badge">아카이브</span>
         <strong>K-PEACE 디지털 아카이브 개편 — 발간물·기증도서 분류 및 한·일 연대 채널 연계</strong>
@@ -2362,7 +2101,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12</span>
     </div>
-    <div class="notice-item" style="border-left-color:#0f766e;">
+    <div class="notice-item" style="border-left-color:#0f766e;" data-notice-category="association">
       <div>
         <span class="notice-badge" style="background:#ccfbf1; color:#115e59;">자료 안내</span>
         <strong>제1~5회 동북아평화국제컨퍼런스 자료 보완 안내</strong>
@@ -2381,7 +2120,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12</span>
     </div>
-    <div class="notice-item" style="border-left-color:#b8860b;">
+    <div class="notice-item" style="border-left-color:#b8860b;" data-notice-category="site">
       <div>
         <span class="notice-badge" style="background:#fef3c7; color:#92400e;">안내</span>
         <strong>홈페이지 구축 작업 진행 중 — 자료·디자인·기능을 계속 업데이트합니다</strong>
@@ -2389,7 +2128,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 12</span>
     </div>
-    <div class="notice-item">
+    <div class="notice-item" data-notice-category="association">
       <div>
         <span class="notice-badge">국제행사</span>
         <strong>제5회 동북아평화국제컨퍼런스 및 한·일 시민사회 연대 포럼 개최 기록</strong>
@@ -2397,7 +2136,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 11</span>
     </div>
-    <div class="notice-item" style="border-left-color:#0f766e;">
+    <div class="notice-item" style="border-left-color:#0f766e;" data-notice-category="association">
       <div>
         <span class="notice-badge" style="background:#ccfbf1; color:#115e59;">한·일 교류</span>
         <strong>일본 「우키시마마루 순난자를 추도하는 모임」 신임 회장 취임 및 81주년 추도집회 보고 공유</strong>
@@ -2405,7 +2144,7 @@ img[src*="main-banner.jpg"] {
       </div>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 09</span>
     </div>
-    <div class="notice-item">
+    <div class="notice-item" data-notice-category="association">
       <div>
         <span class="notice-badge">추모행사</span>
         <strong>제16회 우키시마호 희생자 추모 위령제 봉행 (국립일제강제동원역사관 추모탑 앞)</strong>
@@ -2414,6 +2153,7 @@ img[src*="main-banner.jpg"] {
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">2026. 08</span>
     </div>
     </div>
+  <p class="kp-notice-empty" id="noticeEmpty" hidden>이 분류에 등록된 공지가 없습니다.</p>
 </section>
 <!-- [SECTION 08: NOTICE | 공지사항] END -->
 
@@ -2439,9 +2179,9 @@ img[src*="main-banner.jpg"] {
         2012년 1월 16일 게시된 「인사말씀」을 비롯해 우키시마호 폭침 희생자 추모와 진상규명, 부산 시민사회 중심의 추모회 활동 및 한일 민간평화교류의 출발 취지를 담고 있는 초기 기록 블로그입니다.</p>
       </div>
       <div style="display:flex; flex-direction:column; gap:6px;">
-        <a class="sns-btn blog" href="https://blog.naver.com/ukishimamio-memorial" target="_blank" rel="noopener">추모협회 공식 블로그 ↗</a>
-        <a class="sns-btn blog" style="background:#029e48;" href="https://blog.naver.com/main4705" target="_blank" rel="noopener">성명서·정책 자료 블로그 ↗</a>
-        <a class="sns-btn blog" style="background:#2563eb;" href="https://blog.naver.com/uksm3517" target="_blank" rel="noopener">초창기 공식 블로그 (2012년) ↗</a>
+        <a class="sns-btn blog" href="https://blog.naver.com/ukishimamio-memorial" target="_blank" rel="noopener">현재 공식 블로그 ↗</a>
+        <a class="sns-btn blog" style="background:#029e48;" href="https://blog.naver.com/main4705" target="_blank" rel="noopener">성명서·정책 자료 보관 블로그 ↗</a>
+        <a class="sns-btn blog" style="background:#2563eb;" href="https://blog.naver.com/uksm3517" target="_blank" rel="noopener">초기 기록 보관 블로그 (2012년) ↗</a>
         <a href="https://blog.naver.com/uksm3517/140149820139" target="_blank" rel="noopener" style="display:block; text-align:center; font-size:0.84rem; color:#2563eb; font-weight:700; padding:3px 0;">초기 「인사말씀」 원문 보기 ↗</a>
       </div>
     </div>
@@ -2673,14 +2413,14 @@ img[src*="main-banner.jpg"] {
 <!-- [SECTION 11: JAPAN | 일본 추모협회] END -->
 
 <!-- [MODAL] START : 자료실 원문 및 사진첩 확대 팝업창 -->
-<div class="modal-backdrop" id="docModal" onclick="if(event.target===this) closeModal()">
+<div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true" onclick="if(event.target===this) closeModal()">
   <div class="modal-box">
     <div class="modal-header">
       <div>
         <h3 id="mTitle">자료 제목</h3>
         <div class="modal-meta" id="mMeta">자료ID | 작성일 | 출처</div>
       </div>
-      <button class="modal-close" onclick="closeModal()" title="닫기 (ESC)">✕</button>
+      <button type="button" class="modal-close" onclick="closeModal()" title="닫기 (ESC)" aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
       <div class="modal-summary" id="mSummary"></div>
@@ -2702,7 +2442,7 @@ img[src*="main-banner.jpg"] {
 <footer>
   <div><strong>동북아평화 &amp; 우키시마호희생자추모협회</strong> &middot; K-Peace 범국민운동 / 부산평화도시 범시민운동</div>
   <div>(우)46714 부산광역시 강서구 공항앞길 209 남광 101호 &middot; Tel. 051) 971-9605 &middot; Fax. 051) 971-2107 &middot; E-mail: main4705@naver.com</div>
-  <div>교통 안내: 경전철(사상&ndash;김해) 공항역 인근 &middot; 노선버스 공항 1009, 강서 13 | K-PEACE Archive System v5.3</div>
+  <div>교통 안내: 경전철(사상&ndash;김해) 공항역 인근 &middot; 노선버스 공항 1009, 강서 13 | K-PEACE Archive System</div>
   <div>제작 안내: 기획·자료 수집·검증은 강서 AI시스템 센터, 구현은 생성형 AI의 도움을 받아 제작하였습니다.</div>
   <div>&copy; 2026 동북아평화&amp;우키시마호희생자추모협회 (K-PEACE). All Rights Reserved.</div>
 </footer>
@@ -2713,7 +2453,7 @@ img[src*="main-banner.jpg"] {
 const I18N = {
   ko: {
     brand_name: "동북아평화&우키시마호희생자추모협회",
-    nav_1: "1. 협회소개", nav_2: "2. 우키시마호 역사", nav_3: "3. 추모사업", nav_4: "4. 국제컨퍼런스", nav_5: "5. 언론보도 자료실",
+    nav_1: "1. 협회소개", nav_2: "2. 우키시마호 역사", nav_3: "3. 추모위령제", nav_4: "4. 추모사업", nav_5: "5. 국제컨퍼런스", nav_6: "6. 언론보도 자료실",
     hero_badge: "역사의 진실과 동북아 평화를 잇는 디지털 기록관",
     hero_title: "1945. 08. 24. 마이즈루만 폭침 비극을 넘어 평화로",
     hero_desc: "기억하지 않는 역사는 되풀이됩니다. 진상규명과 유해봉환, 동북아의 항구적 평화를 향한 기록 — 광복 직후 귀국길에 희생된 수천 명 영령의 넋을 기리고 한·일 시민연대와 특별법 제정을 통해 역사의 정의를 바로 세웁니다.",
@@ -2746,7 +2486,7 @@ const I18N = {
   },
   ja: {
     brand_name: "東北アジア平和＆浮島丸犠牲者追悼協会",
-    nav_1: "1. 協会紹介", nav_2: "2. 浮島丸の歴史", nav_3: "3. 追悼事業", nav_4: "4. 国際カンファレンス", nav_5: "5. 報道・デジタル資料室",
+    nav_1: "1. 協会紹介", nav_2: "2. 浮島丸の歴史", nav_3: "3. 追悼慰霊祭", nav_4: "4. 追悼事業", nav_5: "5. 国際カンファレンス", nav_6: "6. 報道・資料室",
     hero_badge: "歴史の真実と東北アジアの平和をつなぐデジタル記録館",
     hero_title: "1945. 08. 24. 舞鶴湾爆沈の悲劇を越えて平和へ",
     hero_desc: "記憶されない歴史は繰り返されます。真相究明と遺骨奉還、東北アジアの恒久平和に向けた記録 — 解放直後の帰国途上で犠牲となった数千名の御霊を追悼し、韓日市民連帯を通じて歴史の正義を確立します。",
@@ -2779,7 +2519,7 @@ const I18N = {
   },
   en: {
     brand_name: "Northeast Asia Peace & Ukishima-maru Victims Memorial Association",
-    nav_1: "1. About", nav_2: "2. History", nav_3: "3. Memorial", nav_4: "4. Conference", nav_5: "5. Digital Archive",
+    nav_1: "1. About", nav_2: "2. History", nav_3: "3. Memorial Rite", nav_4: "4. Projects", nav_5: "5. Conference", nav_6: "6. Digital Archive",
     hero_badge: "Digital Archive Bridging Historical Truth & Northeast Asian Peace",
     hero_title: "Beyond the Aug 24, 1945 Maizuru Bay Tragedy Toward Peace",
     hero_desc: "History unremembered repeats itself. Dedicated to truth-finding, repatriation of remains, and lasting peace in Northeast Asia through Korea-Japan civic solidarity and special legislation.",
@@ -2871,8 +2611,34 @@ function setLang(lang, btn) {
     else el.innerHTML = KO_SNAP.get(el);                    /* 한국어이거나 번역이 없으면 원문 복원 */
   });
   document.documentElement.lang = ({ ko: 'ko', ja: 'ja', en: 'en' })[lang] || 'ko';
+  /* 언어별 URL: ?lang=ja / ?lang=en (한국어는 파라미터 없음) + 해시 페이지 유지 */
+  try {
+    const url = new URL(location.href);
+    if (lang === 'ko') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+  } catch (e) { /* file:// 등에서는 URL 갱신 생략 */ }
+  const base = 'https://k-peace-archive.github.io/k-peace/';
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = lang === 'ko' ? base : base + '?lang=' + lang;
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.content = ({ ko: 'ko_KR', ja: 'ja_JP', en: 'en_US' })[lang] || 'ko_KR';
+  document.title = ({
+    ko: '동북아평화&우키시마호희생자추모협회 | K-PEACE DIGITAL ARCHIVE',
+    ja: '東北アジア平和＆浮島丸犠牲者追悼協会 | K-PEACE DIGITAL ARCHIVE',
+    en: 'Northeast Asia Peace & Ukishima-maru Victims Memorial Association | K-PEACE DIGITAL ARCHIVE'
+  })[lang] || document.title;
   document.dispatchEvent(new CustomEvent('kp:lang', { detail: { lang } }));
 }
+/* 진입 URL의 ?lang= 값을 초기 언어로 적용 (예: ?lang=ja#about) */
+(function () {
+  try {
+    const lang = new URLSearchParams(location.search).get('lang');
+    if (lang === 'ja' || lang === 'en') {
+      const btn = document.querySelector('.lang-btn[onclick*="setLang(\'' + lang + '\'"]');
+      setLang(lang, btn);
+    }
+  } catch (e) { /* 무시 */ }
+})();
 
 /* [JS 01: I18N] END */
 
@@ -2978,7 +2744,7 @@ function renderTable() {
       ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="display:inline-block; background:${linkBg}; color:#fff; font-size:0.76rem; padding:2px 9px; border-radius:4px; text-decoration:none; font-weight:600;">${linkLabel}</a>`
       : '';
     return `
-      <tr class="doc-row" onclick="openModal('${esc(item.id)}')">
+      <tr class="doc-row" tabindex="0" aria-label="${esc(item.title)} 열람" onclick="openModal('${esc(item.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${esc(item.id)}')}">
         <td><strong>${esc(item.id)}</strong></td>
         <td>
           <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
@@ -3006,7 +2772,7 @@ function renderTable() {
 
 /* [JS 03: GALLERY] START : 사진첩 이미지 DB */
 const GALLERY_ITEMS = [
-  { src: 'assets/gallery/conf1-01.jpg', cat: '04_국제컨퍼런스', sub: '제1회', title: '제1회 동북아평화 국제컨퍼런스 자료집 표지', desc: '동북아평화&우키시마호희생자추모협회 제1회 국제컨퍼런스 자료집 표지' },{"src": "assets/gallery/04_국제컨퍼런스/conf_202611_001.jpg", "alt": "assets/gallery/conf_202611_001.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (01)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_002.jpg", "alt": "assets/gallery/conf_202611_002.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (02)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_003.jpg", "alt": "assets/gallery/conf_202611_003.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (03)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_004.jpg", "alt": "assets/gallery/conf_202611_004.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (04)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_005.jpg", "alt": "assets/gallery/conf_202611_005.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (05)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_006.jpg", "alt": "assets/gallery/conf_202611_006.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (06)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_007.jpg", "alt": "assets/gallery/conf_202611_007.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (07)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_008.jpg", "alt": "assets/gallery/conf_202611_008.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (08)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_009.jpg", "alt": "assets/gallery/conf_202611_009.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (09)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_010.jpg", "alt": "assets/gallery/conf_202611_010.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (10)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_011.jpg", "alt": "assets/gallery/conf_202611_011.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (11)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_012.jpg", "alt": "assets/gallery/conf_202611_012.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (12)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_013.jpg", "alt": "assets/gallery/conf_202611_013.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (13)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_014.jpg", "alt": "assets/gallery/conf_202611_014.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (14)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_015.jpg", "alt": "assets/gallery/conf_202611_015.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (15)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_016.jpg", "alt": "assets/gallery/conf_202611_016.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (16)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_017.jpg", "alt": "assets/gallery/conf_202611_017.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (17)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_018.jpg", "alt": "assets/gallery/conf_202611_018.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (18)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_019.jpg", "alt": "assets/gallery/conf_202611_019.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (19)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_020.jpg", "alt": "assets/gallery/conf_202611_020.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (20)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_021.jpg", "alt": "assets/gallery/conf_202611_021.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (21)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_022.jpg", "alt": "assets/gallery/conf_202611_022.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (22)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_023.jpg", "alt": "assets/gallery/conf_202611_023.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (23)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_024.jpg", "alt": "assets/gallery/conf_202611_024.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (24)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_025.jpg", "alt": "assets/gallery/conf_202611_025.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (25)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_026.jpg", "alt": "assets/gallery/conf_202611_026.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (26)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_027.jpg", "alt": "assets/gallery/conf_202611_027.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (27)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_028.jpg", "alt": "assets/gallery/conf_202611_028.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (28)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_029.jpg", "alt": "assets/gallery/conf_202611_029.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (29)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_030.jpg", "alt": "assets/gallery/conf_202611_030.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (30)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-031.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-031.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (31)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-032.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-032.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (32)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-033.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-033.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (33)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-034.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-034.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (34)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-035.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-035.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (35)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-036.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-036.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (36)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-037.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-037.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (37)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-038.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-038.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (38)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-039.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-039.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (39)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-040.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-040.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (40)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-041.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-041.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (41)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-042.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-042.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (42)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-043.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-043.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (43)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-044.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-044.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (44)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-045.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-045.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (45)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2025-CONF04-001.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-001.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (01)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-002.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-002.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (02)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-003.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-003.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (03)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-004.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-004.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (04)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-005.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-005.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (05)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-006.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-006.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (06)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-007.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-007.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (07)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-008.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-008.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (08)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-009.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-009.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (09)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-010.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-010.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (10)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-011.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-011.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (11)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-012.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-012.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (12)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-013.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-013.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (13)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-014.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-014.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (14)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-015.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-015.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (15)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-016.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-016.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (16)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-017.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-017.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (17)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-018.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-018.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (18)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-019.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-019.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (19)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2024-CONF03-001.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-001.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (01)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-002.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-002.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (02)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-003.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-003.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (03)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-004.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-004.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (04)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-005.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-005.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (05)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-006.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-006.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (06)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-007.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-007.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (07)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-008.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-008.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (08)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-009.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-009.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (09)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-010.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-010.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (10)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-011.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-011.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (11)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-012.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-012.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (12)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-013.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-013.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (13)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-014.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-014.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (14)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-015.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-015.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (15)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-016.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-016.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (16)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-017.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-017.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (17)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-018.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-018.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (18)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-019.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-019.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (19)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-020.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-020.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (20)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-021.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-021.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (21)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/maizuru-2023-01.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-01.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (01)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-02.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-02.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (02)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-03.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-03.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (03)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-04.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-04.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (04)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-05.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-05.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (05)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-06.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-06.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (06)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-07.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-07.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (07)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-08.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-08.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (08)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-09.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-09.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (09)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-10.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-10.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (10)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-11.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-11.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (11)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-12.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-12.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (12)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-13.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-13.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (13)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-14.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-14.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (14)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-15.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-15.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (15)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-16.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-16.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (16)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-17.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-17.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (17)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-18.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-18.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (18)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-19.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-19.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (19)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-20.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-20.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (20)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-21.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-21.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (21)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-22.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-22.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (22)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-23.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-23.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (23)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-24.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-24.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (24)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-25.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-25.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (25)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-26.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-26.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (26)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-27.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-27.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (27)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-28.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-28.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (28)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-29.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-29.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (29)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-30.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-30.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (30)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-31.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-31.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (31)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-32.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-32.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (32)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-33.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-33.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (33)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-34.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-34.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (34)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-35.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-35.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (35)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-36.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-36.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (36)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-37.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-37.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (37)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-38.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-38.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (38)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-39.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-39.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (39)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-40.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-40.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (40)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-41.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-41.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (41)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-42.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-42.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (42)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-43.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-43.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (43)", "cap": "2023. 08 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}];
+  { src: 'assets/gallery/conf1-01.jpg', cat: '04_국제컨퍼런스', sub: '제1회', title: '제1회 동북아평화 국제컨퍼런스 자료집 표지', desc: '동북아평화&우키시마호희생자추모협회 제1회 국제컨퍼런스 자료집 표지' },{"src": "assets/gallery/04_국제컨퍼런스/conf_202611_001.jpg", "alt": "assets/gallery/conf_202611_001.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (01)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_002.jpg", "alt": "assets/gallery/conf_202611_002.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (02)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_003.jpg", "alt": "assets/gallery/conf_202611_003.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (03)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_004.jpg", "alt": "assets/gallery/conf_202611_004.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (04)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_005.jpg", "alt": "assets/gallery/conf_202611_005.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (05)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_006.jpg", "alt": "assets/gallery/conf_202611_006.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (06)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_007.jpg", "alt": "assets/gallery/conf_202611_007.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (07)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_008.jpg", "alt": "assets/gallery/conf_202611_008.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (08)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_009.jpg", "alt": "assets/gallery/conf_202611_009.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (09)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_010.jpg", "alt": "assets/gallery/conf_202611_010.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (10)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_011.jpg", "alt": "assets/gallery/conf_202611_011.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (11)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_012.jpg", "alt": "assets/gallery/conf_202611_012.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (12)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_013.jpg", "alt": "assets/gallery/conf_202611_013.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (13)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_014.jpg", "alt": "assets/gallery/conf_202611_014.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (14)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_015.jpg", "alt": "assets/gallery/conf_202611_015.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (15)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_016.jpg", "alt": "assets/gallery/conf_202611_016.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (16)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_017.jpg", "alt": "assets/gallery/conf_202611_017.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (17)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_018.jpg", "alt": "assets/gallery/conf_202611_018.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (18)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_019.jpg", "alt": "assets/gallery/conf_202611_019.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (19)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_020.jpg", "alt": "assets/gallery/conf_202611_020.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (20)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_021.jpg", "alt": "assets/gallery/conf_202611_021.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (21)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_022.jpg", "alt": "assets/gallery/conf_202611_022.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (22)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_023.jpg", "alt": "assets/gallery/conf_202611_023.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (23)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_024.jpg", "alt": "assets/gallery/conf_202611_024.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (24)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_025.jpg", "alt": "assets/gallery/conf_202611_025.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (25)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_026.jpg", "alt": "assets/gallery/conf_202611_026.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (26)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_027.jpg", "alt": "assets/gallery/conf_202611_027.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (27)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_028.jpg", "alt": "assets/gallery/conf_202611_028.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (28)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_029.jpg", "alt": "assets/gallery/conf_202611_029.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (29)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/04_국제컨퍼런스/conf_202611_030.jpg", "alt": "assets/gallery/conf_202611_030.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (30)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-031.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-031.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (31)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-032.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-032.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (32)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-033.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-033.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (33)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-034.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-034.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (34)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-035.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-035.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (35)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-036.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-036.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (36)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-037.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-037.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (37)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-038.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-038.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (38)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-039.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-039.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (39)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-040.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-040.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (40)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-041.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-041.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (41)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-042.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-042.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (42)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-043.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-043.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (43)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-044.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-044.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (44)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2026-CONF05-045.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2026-CONF05-045.jpg", "cat": "04_국제컨퍼런스", "sub": "제5회", "title": "제5회 국제컨퍼런스 현장 (45)", "cap": "2026. 11. 25 · 국립일제강제동원역사관 6층 멀티미디어실"}, {"src": "assets/gallery/2025-CONF04-001.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-001.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (01)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-002.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-002.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (02)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-003.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-003.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (03)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-004.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-004.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (04)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-005.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-005.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (05)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-006.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-006.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (06)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-007.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-007.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (07)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-008.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-008.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (08)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-009.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-009.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (09)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-010.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-010.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (10)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-011.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-011.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (11)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-012.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-012.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (12)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-013.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-013.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (13)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-014.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-014.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (14)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-015.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-015.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (15)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-016.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-016.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (16)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-017.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-017.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (17)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-018.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-018.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (18)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2025-CONF04-019.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2025-CONF04-019.jpg", "cat": "04_국제컨퍼런스", "sub": "제4회", "title": "제4회 국제컨퍼런스 현장 (19)", "cap": "2025. 12. 4 · 제4회 동북아평화국제컨퍼런스"}, {"src": "assets/gallery/2024-CONF03-001.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-001.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (01)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-002.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-002.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (02)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-003.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-003.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (03)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-004.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-004.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (04)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-005.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-005.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (05)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-006.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-006.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (06)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-007.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-007.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (07)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-008.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-008.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (08)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-009.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-009.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (09)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-010.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-010.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (10)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-011.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-011.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (11)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-012.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-012.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (12)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-013.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-013.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (13)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-014.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-014.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (14)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-015.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-015.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (15)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-016.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-016.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (16)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-017.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-017.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (17)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-018.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-018.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (18)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-019.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-019.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (19)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-020.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-020.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (20)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/2024-CONF03-021.jpg", "alt": "assets/gallery/04_국제컨퍼런스/2024-CONF03-021.jpg", "cat": "04_국제컨퍼런스", "sub": "제3회", "title": "제3회 국제컨퍼런스 현장 (21)", "cap": "2024. 11. 20 · 부산시의회 2층 회의실"}, {"src": "assets/gallery/maizuru-2023-01.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-01.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (01)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-02.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-02.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (02)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-03.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-03.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (03)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-04.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-04.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (04)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-05.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-05.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (05)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-06.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-06.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (06)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-07.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-07.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (07)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-08.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-08.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (08)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-09.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-09.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (09)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-10.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-10.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (10)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-11.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-11.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (11)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-12.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-12.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (12)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-13.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-13.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (13)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-14.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-14.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (14)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-15.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-15.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (15)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-16.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-16.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (16)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-17.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-17.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (17)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-18.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-18.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (18)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-19.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-19.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (19)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-20.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-20.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (20)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-21.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-21.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (21)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-22.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-22.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (22)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-23.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-23.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (23)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-24.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-24.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (24)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-25.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-25.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (25)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-26.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-26.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (26)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-27.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-27.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (27)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-28.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-28.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (28)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-29.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-29.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (29)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-30.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-30.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (30)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-31.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-31.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (31)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-32.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-32.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (32)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-33.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-33.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (33)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-34.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-34.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (34)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-35.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-35.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (35)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-36.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-36.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (36)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-37.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-37.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (37)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-38.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-38.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (38)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-39.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-39.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (39)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-40.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-40.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (40)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-41.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-41.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (41)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-42.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-42.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (42)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}, {"src": "assets/gallery/maizuru-2023-43.jpg", "alt": "assets/gallery/03_2023마이즈루현장답사/maizuru-2023-43.jpg", "cat": "03_2023마이즈루현장답사", "sub": "2023 마이즈루 답사", "title": "2023 마이즈루 현장 답사 (43)", "cap": "2023. 04. 03~05 · 일본 교토부 마이즈루만 우키시마호 순난자 추모공원 및 현지 답사"}];
 
 const GALLERY_CATS = [
   { code: 'ALL', label: '전체 보기' },
@@ -3055,10 +2821,11 @@ function renderGallery() {
   const lbl = document.getElementById('galleryToggleLabel');
   const items = Array.isArray(GALLERY_ITEMS) ? GALLERY_ITEMS : [];
 
-  if (lbl) lbl.textContent = `현장 기록 사진첩 (총 ${items.length}장 · 6개 분야) — 누르면 사진 보기`;
+  const visibleCats = GALLERY_CATS.filter(c => c.code === 'ALL' || items.some(x => (x.cat || '06_기타행사') === c.code));
+  if (lbl) lbl.textContent = `현장 기록 사진첩 (총 ${items.length}장 · ${visibleCats.length - 1}개 분야) — 누르면 사진 보기`;
 
   if (tabs) {
-    tabs.innerHTML = GALLERY_CATS.map(c => {
+    tabs.innerHTML = visibleCats.map(c => {
       const n = c.code === 'ALL' ? items.length : items.filter(x => (x.cat || '06_기타행사') === c.code).length;
       return `<button type="button" class="gal-tab ${curGalCat === c.code ? 'active' : ''}" onclick="setGalCat('${c.code}')">${esc(c.label)}<span class="cnt">(${n})</span></button>`;
     }).join('');
@@ -3071,7 +2838,7 @@ function renderGallery() {
     if (curGalCat === '04_국제컨퍼런스') {
       const subs = ['ALL', '제5회', '제4회', '제3회'];
       subWrap.style.display = 'flex';
-      subWrap.innerHTML = subs.map(s => {
+      subWrap.innerHTML = subs.filter(s => s === 'ALL' || filtered.some(x => x.sub === s)).map(s => {
         const n = s === 'ALL' ? filtered.length : filtered.filter(x => x.sub === s).length;
         return `<button type="button" class="gal-sub ${curGalSub === s ? 'active' : ''}" onclick="setGalSub('${s}')">${s === 'ALL' ? '전체 회차' : s}<span class="cnt">(${n})</span></button>`;
       }).join('');
@@ -3087,7 +2854,7 @@ function renderGallery() {
 
   const shown = filtered.slice(0, galVisibleCount);
   grid.innerHTML = shown.map(p => `
-    <div class="photo-card" onclick="openPhotoModal('${esc(p.src)}', '${esc(p.title)}', '${esc(p.cap)}', '${esc(p.alt || '')}')">
+    <div class="photo-card" tabindex="0" role="button" aria-label="${esc(p.title)} 크게 보기" onclick="openPhotoModal('${esc(p.src)}', '${esc(p.title)}', '${esc(p.cap)}', '${esc(p.alt || '')}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhotoModal('${esc(p.src)}', '${esc(p.title)}', '${esc(p.cap)}', '${esc(p.alt || '')}')}">
       <img src="${esc(p.src)}" data-alt="${esc(p.alt || '')}" alt="${esc(p.title)}" loading="lazy" onerror="if(this.dataset.alt){var a=this.dataset.alt;this.dataset.alt='';this.src=a;return;} this.style.display='none'; this.nextElementSibling.insertAdjacentHTML('afterbegin', '<div style=\\'padding:26px 12px;text-align:center;background:#f1f5f9;color:#64748b;font-size:0.82rem;margin-bottom:8px;border-radius:6px;\\'>이미지 준비중: ' + this.getAttribute('src') + '</div>');">
       <div class="photo-cap">
         <strong>${esc(p.title)}</strong>
@@ -3107,18 +2874,20 @@ function renderGallery() {
 }
 
 function openPhotoModal(src, title, cap, alt) {
+  if (!confirmSensitive(title + ' ' + cap)) return;
   currentDoc = null;
   document.getElementById('mTitle').textContent = title;
-  document.getElementById('mMeta').textContent = '현장 기록 사진첩 | ' + src;
+  document.getElementById('mMeta').textContent = '현장 기록 사진첩';
   document.getElementById('mSummary').innerHTML = '<strong>설명:</strong> ' + esc(cap);
   document.getElementById('mText').innerHTML = `<div style="text-align:center;"><img src="${esc(src)}" alt="${esc(title)}" data-alt="${esc(alt || '')}" onerror="if(this.dataset.alt){var a=this.dataset.alt;this.dataset.alt='';this.src=a;}" style="max-width:100%; max-height:60vh; border-radius:6px;"></div>`;
   document.getElementById('mLinkWrap').innerHTML = '';
-  document.getElementById('docModal').classList.add('open');
+  document.getElementById('docModal').classList.add('open'); modalOpened();
 }
 
 function openModal(id) {
   const item = ARCHIVE_DATA.find(d => d.id === id);
   if (!item) return;
+  if (!confirmSensitive(item.title + ' ' + item.summary + ' ' + item.fullText)) return;
   currentDoc = item;
   const mType = detectMediaType(item);
   const mName = MEDIA_LABEL[mType] || mType;
@@ -3141,11 +2910,28 @@ function openModal(id) {
   } else {
     linkWrap.innerHTML = '';
   }
-  document.getElementById('docModal').classList.add('open');
+  document.getElementById('docModal').classList.add('open'); modalOpened();
 }
 
+
+let modalReturnFocus = null;
+function modalOpened() {
+  const modal = document.getElementById('docModal');
+  if (!modalReturnFocus) modalReturnFocus = document.activeElement;
+  modal.setAttribute('aria-hidden', 'false');
+  const closeBtn = modal.querySelector('.modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+function confirmSensitive(text) {
+  return !/(유골\s*사진|유해\s*사진|유골이 한 상자)/.test(text || '') ||
+    window.confirm('이 자료에는 유해·유골 사진이 포함되어 있을 수 있습니다. 계속 열람하시겠습니까?');
+}
 function closeModal() {
-  document.getElementById('docModal').classList.remove('open');
+  const modal = document.getElementById('docModal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
+  modalReturnFocus = null;
 }
 
 function copyFullText() {
@@ -3155,7 +2941,17 @@ function copyFullText() {
   });
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => {
+  const modal = document.getElementById('docModal');
+  if (!modal || !modal.classList.contains('open')) return;
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (e.key !== 'Tab') return;
+  const focusable = Array.from(modal.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 renderTable();
 renderGallery();
 
@@ -4377,89 +4173,7 @@ footer .kp-wave{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;
 })();
 </script>
 <!-- KP-WAVE-END -->
-<!-- KP-V51-NOTICE-START -->
-<script id="kp-v51-notice-script">
-(function () {
-  var v51Title = '[업데이트] K-PEACE 디지털 아카이브 V5.3 개편 및 공식 유튜브 채널 연동 완료';
-  var v51Date  = '2026.12.11';
-  var v51Badge = '시스템 · 채널';
-  var v51Summary = '협회 공식 유튜브 채널(@동북아평화우키시마호) 개설·연동, 하단 마이즈루만 밤바다 3D 파도 연출, 첫 화면 안내 박스가 반영되었습니다.';
-  var v51BodyHtml =
-    '<p style="margin:0 0 10px;">동북아평화&amp;우키시마호희생자추모협회 디지털 아카이브가 <strong>V5.3 버전</strong>으로 한 단계 더 업데이트되었습니다.</p>' +
-    '<ul style="margin:0 0 10px 18px;padding:0;line-height:1.7;">' +
-    '<li><strong>협회 공식 유튜브 채널 개설 및 7대 재생목록 연동:</strong> 추모위령제, 동북아평화국제컨퍼런스, 일본 마이즈루 추모모임 및 현지 언론보도 등 7대 공식 아카이브 재생목록을 구축하고, 9번 SNS 채널란 및 상단 안내창에서 바로 접속할 수 있도록 연결했습니다.</li>' +
-    '<li><strong>하단 푸터 마이즈루만 밤바다 3D 추모 연출 적용:</strong> 홈페이지 최하단 영역에 조도·사도 섬과 달빛 물결이 잔잔하게 일렁이는 원근법 3D 파도 애니메이션을 구현했습니다.</li>' +
-    '<li><strong>첫 화면 개편·유튜브 안내창 신설:</strong> 접속 시 좌측 상단(11시 방면)에 주요 개편 소식과 공식 유튜브·공지사항 바로가기 안내창(20초 자동 닫힘)을 배치했습니다.</li>' +
-    '</ul>' +
-    '<p style="margin:0;color:#93c5fd;">▶ 공식 유튜브 채널: <a href="https://www.youtube.com/@%EB%8F%99%EB%B6%81%EC%95%84%ED%8F%89%ED%99%94%EC%9A%B0%ED%82%A4%EC%8B%9C%EB%A7%88%ED%98%B8" target="_blank" rel="noopener noreferrer" style="color:#fde68a;text-decoration:underline;">https://www.youtube.com/@동북아평화우키시마호</a></p>';
-
-  // 1) JS 공지 데이터 배열이 전역/window에 노출된 경우 최상단에 주입
-  var injectedToArray = false;
-  ['notices', 'NOTICES', 'noticeList', 'NOTICE_LIST', 'announcements'].forEach(function (key) {
-    var arr = window[key];
-    if (Array.isArray(arr) && arr.length > 0 && !arr.some(function (x) { return JSON.stringify(x).indexOf('V5.3') >= 0; })) {
-      var sample = arr[0];
-      var item = {};
-      if ('title' in sample) item.title = v51Title;
-      if ('subject' in sample) item.subject = v51Title;
-      if ('date' in sample) item.date = v51Date;
-      if ('createdAt' in sample) item.createdAt = v51Date;
-      if ('category' in sample) item.category = v51Badge;
-      if ('tag' in sample) item.tag = v51Badge;
-      if ('badge' in sample) item.badge = v51Badge;
-      if ('summary' in sample) item.summary = v51Summary;
-      if ('desc' in sample) item.desc = v51Summary;
-      if ('content' in sample) item.content = v51BodyHtml;
-      if ('body' in sample) item.body = v51BodyHtml;
-      if ('id' in sample) item.id = (typeof sample.id === 'number') ? (sample.id + 1) : 'notice-v51';
-      arr.unshift(item);
-      injectedToArray = true;
-    }
-  });
-
-  // 2) DOM에 렌더링된 공지사항 목록(V5.0 공지가 들어있는 컨테이너) 탐색 후 최상단에 V5.3 카드 삽입
-  function injectNoticeCard() {
-    if (document.getElementById('kp-notice-v51-card')) return;
-
-    var allEls = Array.from(document.querySelectorAll('article, li, div, details'));
-    var v50Card = allEls.find(function (el) {
-      if (el.id === 'kp-promo-box') return false;
-      var txt = (el.textContent || '');
-      return /V5\.0/.test(txt) && /2026\.12/.test(txt) && txt.length >= 40 && txt.length <= 1600;
-    });
-
-    if (v50Card && v50Card.parentNode) {
-      var card = document.createElement(v50Card.tagName.toLowerCase() === 'li' ? 'li' : 'div');
-      card.id = 'kp-notice-v51-card';
-      card.className = v50Card.className;
-      card.style.cssText = 'border:1px solid rgba(251,191,36,0.5);background:linear-gradient(135deg,rgba(15,28,56,0.92),rgba(8,17,36,0.95));border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 22px rgba(0,0,0,0.28);';
-      card.innerHTML =
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
-        '  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '    <span style="background:rgba(251,191,36,0.2);border:1px solid rgba(251,191,36,0.55);color:#fde68a;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;">NEW · V5.3</span>' +
-        '    <span style="background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;">' + v51Badge + '</span>' +
-        '    <strong style="font-size:15.5px;color:#fef3c7;">' + v51Title + '</strong>' +
-        '  </div>' +
-        '  <span style="font-size:12.5px;color:#94a3b8;font-weight:600;">' + v51Date + '</span>' +
-        '</div>' +
-        '<div style="font-size:13.5px;color:#e2e8f0;line-height:1.65;">' + v51BodyHtml + '</div>';
-
-      v50Card.parentNode.insertBefore(card, v50Card);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectNoticeCard);
-  } else {
-    injectNoticeCard();
-  }
-  setTimeout(injectNoticeCard, 400);
-  document.addEventListener('click', function () {
-    setTimeout(injectNoticeCard, 120);
-  });
-})();
-</script>
-<!-- KP-V51-NOTICE-END -->
+<!-- 공지 분류 분리로 중복 업데이트 카드 주입 스크립트 제거 -->
 <!-- KP-CLEAN-OLD-NEW-START -->
 <script id="kp-clean-old-new">
 (function () {
@@ -4604,7 +4318,178 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <!-- K-PEACE MEMORIAL CARD BG END -->
-<script id="kp-org3d-script">
+<script id="kp-people-data">
+/* ============================================================
+   인물·조직 단일 데이터 (Single Source of Truth)
+   - 조직도 카드, 전체 임원 명단 표, 일본 파트너 카드, 인물 열전은
+     모두 아래 PEOPLE_DATA / ORG_TIERS에서 자동 생성됩니다.
+   - 임원이 바뀌면 여기 한 곳만 고치면 네 화면에 모두 반영됩니다.
+   - 한 사람이 두 직책을 맡으면 roles 배열에 항목을 추가하세요.
+   ============================================================ */
+const PEOPLE_DATA = {
+  kimYoungJu: {
+    name: '김영주',
+    roles: [{ role: '공동회장', affiliation: '서부산AI시민협의회 회장', nodeClass: 'n-gold', pillClass: 'r-top' }],
+    chronicle: {
+      badge: '인물 열전 제1편 · K-Peace 평화운동 및 아카이브 총괄',
+      penname: '아호 남광(南光)',
+      quote: '“마이즈루 시민들이 보여준 순수한 휴머니티에 우리의 순수한 감사를 바칠 때, 두 인간애가 결합해 진정한 한·일 상생 문화가 창출됩니다.”',
+      storyHtml: '<p>유족이 아닌 순수 시민운동가로서 <strong>2009년 일본 마이즈루 현지 추도식</strong>을 직접 참관한 것을 계기로 우키시마호 진상규명과 추모운동에 투신했습니다. 귀국 후 2년간의 준비를 거쳐 <strong>2011년 부산 연안부두(수미르공원)에서 첫 시민 추모 위령제</strong>를 열었으며, 창립 초기 상임이사로서 실무를 총괄한 이래 매년 8월 24일 범시민·범종교 합동위령추모문화제를 이끌어 왔습니다.</p><p>정치적 대립이나 반일 감정을 넘어, 전후 혼란 속에서도 연고 없는 희생자의 시신을 수습해 준 마이즈루 주민들의 숭고한 인간애에 감사와 연대로 화답하는 <strong>K-Peace 상생 평화운동</strong>을 정립했습니다. 나아가 해저 및 일본 현지 유골 봉환 추진, <strong>동북아평화국제컨퍼런스</strong> 개최, 그리고 16년 추모 기록의 <strong>디지털 아카이브 구축</strong>을 통해 미래 세대와 세계를 잇는 평화 플랫폼을 세우고 있습니다.</p>',
+      highlights: [
+        { title: '① 2009 마이즈루 → 2011 부산 위령제', body: '현지 추도식 참관 후 부산 시민사회와 함께 2011년 국내 추모 위령제를 창립하고 초기 상임이사부터 실무·운영 총괄' },
+        { title: '② ‘순수 인간애’ 기반 한·일 상생론', body: '마이즈루 시민들의 시신 수습 휴머니티에 감사로 화답하며 유골 봉환 협약·국제컨퍼런스·공동추모비 운동 주도' },
+        { title: '③ 16년 추모 기록 디지털 아카이브', body: '성명서·언론보도·위령제·컨퍼런스 사료를 체계화하여 영구 보존하는 K-Peace 디지털 아카이브 총괄' }
+      ],
+      links: [{ label: '▶ 대담 영상 보기 (양암TV · 2023.03.29)', url: 'https://www.youtube.com/watch?v=ITWaKmHXHWQ' }]
+    }
+  },
+  choiOkJu: { name: '최옥주', roles: [{ role: '공동회장', affiliation: '여성정책연구소 이사장', nodeClass: 'n-gold', pillClass: 'r-top' }] },
+  choiSangGi: { name: '최상기', roles: [{ role: '부회장', affiliation: '인간성회복추진부산울산경남협의회 회장' }] },
+  ryuJaeOk: { name: '류재옥', roles: [{ role: '부회장', affiliation: '여성문화인권센터 이사장' }] },
+  ahnMyungSeok: { name: '안명석', roles: [{ role: '부회장', affiliation: '한일문화연구소 부소장, 부산안실련 상임대표' }] },
+  kimGyuTae: { name: '김규태', roles: [{ role: '부회장', affiliation: '신익유치원 이사장, 효성파워텍 회장' }] },
+  jiSeongHo: { name: '지성호', roles: [{ role: '부회장', affiliation: '낙동강 메타율려포럼 대표, 더불어민주당 중앙당정책위원회 부의장' }] },
+  parkHeonJung: { name: '박헌중', roles: [{ role: '사무총장', affiliation: '행정사법인 베스트 공동대표', nodeClass: 'n-gold', pillClass: 'r-top' }] },
+  jangMiSuk: { name: '장미숙', roles: [{ role: '감사', affiliation: '' }] },
+  jiMyungRak: { name: '지명락', roles: [{ role: '감사', affiliation: '지명락세무회계사무소 소장' }] },
+  choiSoNam: { name: '최소남', roles: [{ role: '명예회장', affiliation: '청록사회복지재단 대표이사', nodeClass: 'n-gold', pillClass: 'r-top' }] },
+  kimMoonGil: { name: '김문길', roles: [{ role: '고문', affiliation: '한일문화연구소 소장' }] },
+  kimChangJu: { name: '김창주', roles: [{ role: '고문', affiliation: '서부산AI시민협의회 고문' }] },
+  wangHo: { name: '왕호', roles: [{ role: '자문', affiliation: '영화감독(천지무예도 창시)' }] },
+  minByungChul: { name: '민병철', roles: [{ role: '자문', affiliation: '환천학회 회장(정신문화)' }] },
+  leeYongHee: { name: '이용희', roles: [{ role: '자문', affiliation: '전 가야대학교 교수(공학박사)' }] },
+  hwangIlCheon: {
+    name: '황일천',
+    roles: [
+      { role: '자문', affiliation: '(주)베스트위너 대표이사' },
+      { role: '매니저', affiliation: 'K-Peace서포터즈 매니저' }
+    ]
+  },
+  kangNamJu: { name: '강남주', roles: [{ role: '지역위원장', affiliation: '남구위원장(UN평화문화특구)' }] },
+  parkCheolHee: { name: '박철희', roles: [{ role: '센터장', affiliation: '강서AI시스템센터 센터장', nodeClass: 'n-gold', pillClass: 'r-top' }] },
+  hashimotoEiji: {
+    name: '하시모토 에이지', nameNative: '橋本榮治',
+    roles: [{ role: '평화교류단', affiliation: '우키시마호순난자추도모임 회장', nodeClass: 'n-teal', pillClass: 'r-jp' }],
+    profile: {
+      badge: '일본 추모단체 · 48년 현장 연대',
+      role: '우키시마마루 순난자를 추도하는 모임 회장 (교토 마이즈루)',
+      bio: '1978년 마이즈루 시모사바가 해안 ‘우키시마마루 순난의 비’ 건립 마무리 작업에 참여한 이래 48년간 추도집회와 비석 보존을 이어왔으며, 시나다 시게루 전 회장의 뜻을 이어 한·일 시민 연대와 2028년 추도비 50주년 사업을 함께 준비하고 있습니다.',
+      links: []
+    }
+  },
+  fuseYujin: {
+    name: '후세 유진', nameNative: '布施祐仁',
+    roles: [{ role: '평화교류단', affiliation: '저널리스트', nodeClass: 'n-teal', pillClass: 'r-jp' }],
+    profile: {
+      badge: '탐사 저널리스트 · 공문서 발굴',
+      role: '일본 저널리스트 · 평화·안보 전문 기자',
+      bio: '일본 후생노동성 정보공개 청구를 통해 장기간 비공개되었던 우키시마호 승선자 명부 75건과 1950년 인양 당시 유골 상자 기록 사진 17장을 발굴·보도하여 진상규명의 결정적 전기를 마련했습니다.',
+      links: [
+        { label: '한겨레 인터뷰 원문', modalId: '2024-HANI-001' },
+        { label: '유골 사진 단독보도', modalId: '2026-HANI-001' }
+      ]
+    }
+  },
+  deltaA: { name: 'Δ & A', nameHtml: '<b>Δ</b> &amp; A', roles: [{ role: '특별회원', affiliation: 'AX(AI Transformation) 에이전트', nodeClass: 'n-purple kp-delta' }] },
+  delegates: { name: '30명', roles: [{ role: '대의원', affiliation: '회칙 제9조 제2항 이사회에서 선임한 대의원', nodeClass: 'n-purple' }] }
+};
+
+/* 조직도 단(段) 구성: members는 [인물ID, 직책번호] 쌍 */
+const ORG_TIERS = [
+  { label: 'CO-PRESIDENTS · 공동회장단', rowClass: 'top-tier', members: [['kimYoungJu',0],['choiOkJu',0]] },
+  { label: 'VICE PRESIDENTS · 부회장단', rowClass: 'vp-row', members: [['choiSangGi',0],['ryuJaeOk',0],['ahnMyungSeok',0],['kimGyuTae',0],['jiSeongHo',0]] },
+  { label: 'SECRETARIAT & AUDITORS · 사무총장 · 감사', rowStyle: 'max-width:860px;', members: [['parkHeonJung',0],['jangMiSuk',0],['jiMyungRak',0]] },
+  { label: 'HONORARY & ADVISORY BOARD · 명예회장 · 고문 · 자문', members: [['choiSoNam',0],['kimMoonGil',0],['kimChangJu',0],['wangHo',0],['minByungChul',0],['leeYongHee',0],['hwangIlCheon',0]] },
+  { label: 'OPERATIONS & CENTERS · 지역위원장 · 센터장 · 매니저', rowStyle: 'max-width:860px;', members: [['kangNamJu',0],['parkCheolHee',0],['hwangIlCheon',1]] },
+  { label: 'PEACE EXCHANGE DELEGATION · 평화교류단', rowClass: 'top-tier', members: [['hashimotoEiji',0],['fuseYujin',0]] },
+  { label: 'SPECIAL MEMBERS & DELEGATES · 특별회원 · 대의원', rowClass: 'top-tier', members: [['deltaA',0],['delegates',0]] }
+];
+
+function kpEsc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function kpDisplayName(person) {
+  return person.name + (person.nameNative ? ' (' + person.nameNative + ')' : '');
+}
+function kpAssignment(id, roleIndex) {
+  const person = PEOPLE_DATA[id];
+  return { person, assignment: person.roles[roleIndex || 0] };
+}
+
+function renderOrgChart() {
+  const tree = document.getElementById('kpOrg3dTree');
+  if (!tree) return;
+  tree.innerHTML = ORG_TIERS.map((tier, i) => {
+    const nodes = tier.members.map(([id, ri]) => {
+      const { person, assignment } = kpAssignment(id, ri);
+      const nameHtml = person.nameHtml || kpEsc(kpDisplayName(person));
+      return '<div class="kp-org3d-node ' + kpEsc(assignment.nodeClass || '') + '">' +
+        '<span class="kp-org3d-role">' + kpEsc(assignment.role) + '</span>' +
+        '<div class="kp-org3d-name">' + nameHtml + '</div>' +
+        '<div class="kp-org3d-aff">' + (assignment.affiliation ? kpEsc(assignment.affiliation) : '&nbsp;') + '</div></div>';
+    }).join('');
+    return (i ? '<div class="kp-org3d-connector"></div>' : '') +
+      '<div class="kp-org3d-tier"><span class="kp-org3d-tier-label">' + kpEsc(tier.label) + '</span>' +
+      '<div class="kp-org3d-row ' + kpEsc(tier.rowClass || '') + '"' +
+      (tier.rowStyle ? ' style="' + kpEsc(tier.rowStyle) + '"' : '') + '>' + nodes + '</div></div>';
+  }).join('');
+}
+
+function renderOrgTable() {
+  const box = document.getElementById('kpOrgTableBox');
+  if (!box) return;
+  const rows = ORG_TIERS.flatMap(tier => tier.members).map(([id, ri]) => {
+    const { person, assignment } = kpAssignment(id, ri);
+    return '<tr><td><span class="kp-org-role-pill ' + kpEsc(assignment.pillClass || '') + '">' + kpEsc(assignment.role) + '</span></td>' +
+      '<td><strong>' + kpEsc(kpDisplayName(person)) + '</strong></td>' +
+      '<td>' + kpEsc(assignment.affiliation) + '</td></tr>';
+  }).join('');
+  box.innerHTML = '<table><thead><tr><th style="width:140px;">직함</th><th style="width:220px;">성명</th><th>소속 및 비고</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+function renderPartnerCards() {
+  const grid = document.getElementById('jpPartnerCards');
+  if (!grid) return;
+  grid.innerHTML = Object.values(PEOPLE_DATA).filter(p => p.profile).map(person => {
+    const prof = person.profile;
+    const links = (prof.links || []).map(l =>
+      '<button class="person-link-btn" type="button" data-modal-id="' + kpEsc(l.modalId) + '">' + kpEsc(l.label) + '</button>').join('');
+    return '<div class="person-card jp-partner"><div>' +
+      '<span class="person-badge">' + kpEsc(prof.badge) + '</span>' +
+      '<h4 class="person-name">' + kpEsc(person.name) +
+      (person.nameNative ? ' <span style="font-size:0.85rem; font-weight:500;">(' + kpEsc(person.nameNative) + ')</span>' : '') + '</h4>' +
+      '<div class="person-role">' + kpEsc(prof.role) + '</div>' +
+      '<p class="person-bio">' + kpEsc(prof.bio) + '</p></div>' +
+      '<div class="person-links">' + links + '</div></div>';
+  }).join('');
+  grid.querySelectorAll('[data-modal-id]').forEach(btn => {
+    btn.addEventListener('click', () => { if (typeof openModal === 'function') openModal(btn.dataset.modalId); });
+  });
+}
+
+function renderChronicle() {
+  const list = document.getElementById('people-cards-container');
+  if (!list) return;
+  list.innerHTML = Object.values(PEOPLE_DATA).filter(p => p.chronicle).map(person => {
+    const c = person.chronicle;
+    const main = person.roles[0];
+    const highlights = (c.highlights || []).map(h =>
+      '<div class="highlight-item"><strong>' + kpEsc(h.title) + '</strong>' + kpEsc(h.body) + '</div>').join('');
+    const links = (c.links || []).map(l =>
+      '<a class="person-link-btn" href="' + kpEsc(l.url) + '" target="_blank" rel="noopener">' + kpEsc(l.label) + '</a>').join('');
+    return '<article class="person-feature-card"><div class="person-header"><div>' +
+      '<span class="person-vol-badge">' + kpEsc(c.badge) + '</span>' +
+      '<div class="person-title-row"><h4 class="person-name">' + kpEsc(person.name) + '</h4>' +
+      '<span class="person-penname">' + kpEsc(main.role) + (c.penname ? ' · ' + kpEsc(c.penname) : '') + '</span></div>' +
+      '<div class="person-role">동북아평화&amp;우키시마호희생자추모협회 ' + kpEsc(main.role) + ' / ' + kpEsc(main.affiliation) + '</div>' +
+      '</div></div>' +
+      (c.quote ? '<div class="person-quote">' + kpEsc(c.quote) + '</div>' : '') +
+      '<div class="person-story">' + c.storyHtml + '</div>' +
+      '<div class="person-highlights">' + highlights + '</div>' +
+      '<div class="person-links">' + links + '</div></article>';
+  }).join('');
+}
+
 function switchOrgView(mode) {
   const tree = document.getElementById('kpOrg3dTree');
   const tbl = document.getElementById('kpOrgTableBox');
@@ -4624,22 +4509,25 @@ function switchOrgView(mode) {
   }
 }
 
+renderOrgChart();
+renderOrgTable();
+renderPartnerCards();
+renderChronicle();
+
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.kp-org3d-node').forEach(card => {
     card.addEventListener('mousemove', e => {
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(700px) rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 16).toFixed(1)}deg) translateZ(10px)`;
+      card.style.transform = 'perspective(700px) rotateX(' + (-y * 14).toFixed(1) + 'deg) rotateY(' + (x * 16).toFixed(1) + 'deg) translateZ(10px)';
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
 });
 </script>
 <!-- kp-tone: 추모 색감 (이 블록만 지우면 원상복구) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
+
 <style id="kp-tone-css">
 body:not(.dark):not(.kp-dark){background-color:#e9eef5;background-image:radial-gradient(1100px 500px at 8% 0,rgba(201,151,28,.13),transparent 70%),radial-gradient(900px 600px at 100% 55%,rgba(31,111,122,.12),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cpath d='M0 20q40-12 80 0t80 0' fill='none' stroke='%23274a75' stroke-opacity='.09'/%3E%3C/svg%3E");background-attachment:scroll}
 body:not(.dark):not(.kp-dark) .kpx-t{--a:#a87a0c;--b:#fff6dc;background:linear-gradient(180deg,var(--b),#fffdf9 96px);border-color:#e4dccb;border-top:3px solid var(--a);box-shadow:0 6px 18px rgba(15,35,66,.08);color:#22324d}
@@ -4669,7 +4557,7 @@ body:not(.dark):not(.kp-dark) section:not(#home) table tbody tr:nth-child(even)>
 </script>
 <!-- kp-font: 협회소개 글꼴 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap">
+
 <style id="kp-font-css">
 #about, #about :is(p,li,a,td,th,span,div,b,strong,em,button,small){font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif !important;word-break:keep-all}
 #about :is(p,li){line-height:1.85;letter-spacing:-.01em;font-weight:500}
@@ -4689,6 +4577,39 @@ body:not(.dark):not(.kp-dark) section:not(#home) table tbody tr:nth-child(even)>
 @media(min-width:1180px){.kp-org3d-row.vp-row>.kp-org3d-node{flex-basis:calc((100% - 56px)/5);padding-left:10px;padding-right:10px}}
 @media(max-width:820px){.kp-org3d-row.vp-row>.kp-org3d-node{flex-basis:calc((100% - 14px)/2)}}
 </style>
+
+<script id="kp-notice-filter-script">
+(function () {
+  var list = document.getElementById('noticeList');
+  if (!list) return;
+  var items = Array.from(list.querySelectorAll('.notice-item[data-notice-category]'));
+  var buttons = Array.from(document.querySelectorAll('[data-notice-filter]'));
+  var empty = document.getElementById('noticeEmpty');
+  buttons.forEach(function (btn) {
+    var key = btn.dataset.noticeFilter;
+    var count = key === 'all' ? items.length
+      : items.filter(function (it) { return it.dataset.noticeCategory === key; }).length;
+    var badge = btn.querySelector('[data-count-for]');
+    if (badge) badge.textContent = count;
+  });
+  function applyFilter(key) {
+    var visible = 0;
+    items.forEach(function (it) {
+      var show = key === 'all' || it.dataset.noticeCategory === key;
+      it.hidden = !show;
+      if (show) visible++;
+    });
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.noticeFilter === key));
+    });
+    if (empty) empty.hidden = visible !== 0;
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyFilter(btn.dataset.noticeFilter); });
+  });
+  applyFilter('association');
+})();
+</script>
 </body>
 </html>
 
