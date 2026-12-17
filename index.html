@@ -1225,6 +1225,15 @@ section .sec-desc strong{font-weight:800;color:#14243a}
 @media(prefers-reduced-motion:reduce){section .sec-head,section .sec-desc{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+
+<style id="kp-v4-home-only-visibility-fix">
+/* V4 FIX: 반응형 .stats의 display:grid!important가 홈 전용 숨김 규칙을
+   덮어쓰지 못하도록 페이지 상태 규칙을 최종 우선 적용한다. */
+body.paged:not(.on-home) .home-only {
+  display: none !important;
+}
+</style>
+
 </head>
 <!-- [HEAD] END -->
 <body>
