@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- K-PEACE DIGITAL ARCHIVE V9 · 기존 V8 구조 보존 및 영상 아카이브 확장 -->
+<!-- K-PEACE DIGITAL ARCHIVE 5.4 · 기존 V8 구조 보존 및 영상 아카이브 확장 -->
 <!-- [HEAD] START : 메타데이터 · SEO/OG 태그 · 스타일시트 -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>동북아평화&amp;우키시마호희생자추모협회 | K-PEACE DIGITAL ARCHIVE V9</title>
+<title>동북아평화&amp;우키시마호희생자추모협회 | K-PEACE DIGITAL ARCHIVE 5.4</title>
 <meta name="description" content="1945년 8월 24일 마이즈루만 우키시마호 폭침 희생자를 기리고, 진상규명·유해봉환·사자인권과 동북아 평화를 기록하는 동북아평화&amp;우키시마호희생자추모협회의 K-PEACE 디지털 아카이브입니다.">
 <meta name="theme-color" content="#0f2342">
 <link rel="canonical" href="https://k-peace-archive.github.io/k-peace/">
@@ -1329,7 +1329,7 @@ body.paged:not(.on-home) .home-only {
 </style>
 
 
-<style id="kp-v9-video-archive-css">
+<style id="kp-5-4-video-archive-css">
 .kp-video-archive{margin:22px 0 28px;padding:22px;background:linear-gradient(145deg,#f8fafc,#fff);border:1px solid #dbe3ee;border-radius:14px;box-shadow:0 5px 18px rgba(15,35,66,.06)}
 .kp-video-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
 .kp-video-kicker{display:block;color:#9a7413;font-size:.73rem;font-weight:800;letter-spacing:1.8px;margin-bottom:5px}
@@ -1369,6 +1369,8 @@ body.paged:not(.on-home) .home-only {
   <div class="nav-wrap">
     <div class="brand">
       <div data-i18n="brand_name">동북아평화&amp;우키시마호희생자추모협회</div>
+      <p class="brand-en">UKISHIMA MARU VICTIMS MEMORIAL ASSOCIATION</p>
+      <p class="brand-tagline">Remembering the Victims, Preserving the Truth.</p>
       <span>K-PEACE DIGITAL ARCHIVE · Northeast Asia Peace &amp; Ukishima-maru Memorial</span>
     </div>
     <div class="nav-right">
@@ -2267,6 +2269,21 @@ body.paged:not(.on-home) .home-only {
     <button type="button" data-notice-filter="all" aria-pressed="false">전체 보기<span class="kp-count" data-count-for="all"></span></button>
   </div>
   <div class="notice-list" id="noticeList">
+    <div class="card notice-item" style="border-left:4px solid #0f766e; margin-bottom:14px;" data-notice-category="site">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" style="background:#dc2626; color:#fff; font-weight:700; padding:2px 8px; border-radius:999px; font-size:0.75rem;">NEW</span>
+          <strong style="font-size:1.05rem; color:var(--text-main, #0f172a);">[홈페이지 5.4 업데이트] 영문 협회명 및 공식 슬로건 상단 표기</strong>
+        </div>
+        <span style="font-size:0.85rem; color:var(--text-muted, #64748b);">2026.12.18</span>
+      </div>
+      <ul style="margin:0; padding-left:18px; line-height:1.75; color:var(--text-body, #334155);">
+        <li><b>영문 협회명 추가</b>: 홈페이지 상단에 영문 명칭 후보인 <strong>UKISHIMA MARU VICTIMS MEMORIAL ASSOCIATION</strong>을 별도로 표기하여 해외 방문자도 협회의 활동 주체를 쉽게 알아볼 수 있도록 했습니다.</li>
+        <li><b>영문 슬로건 추가</b>: <em>“Remembering the Victims, Preserving the Truth.”</em>를 함께 배치하고, ‘희생자를 기억하고, 진실을 기록한다’는 협회의 추모·진상규명 활동 방향을 전달하도록 구성했습니다.</li>
+        <li><b>기존 홈페이지 구성 유지</b>: 한글 협회명과 기존 메뉴·자료실·영상 아카이브 등은 유지하면서 상단 브랜드 영역만 보완했습니다.</li>
+        <li><b>도메인 미반영</b>: <strong>ukishimamaru.org</strong>는 검토 중인 도메인 후보이며 아직 구매 전이므로 홈페이지에는 적용하지 않았습니다. 영문 명칭 역시 공식 확정 전의 브랜드 표기 후보입니다.</li>
+      </ul>
+    </div>
         
     <div class="card notice-item" style="border-left:4px solid var(--accent, #1d4ed8); margin-bottom:14px;" data-notice-category="site">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
@@ -3640,6 +3657,11 @@ header::after{content:"";position:absolute;left:-240px;bottom:0;width:240px;heig
 @keyframes kpsweep{to{left:100%}}
 @media (max-width:980px){header .nav-wrap{display:flex}header .nav-right{display:flex}.kp-badge{display:none}header nav{border-top:0;padding-top:0;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){header::after,.kp-fi2{animation:none}}
+
+/* 영문 협회명 및 추모 슬로건 */
+header .brand .brand-en{margin:5px 0 0!important;color:#f0e7d9!important;font-family:Arial,'Noto Sans',sans-serif!important;font-size:8.5px!important;font-weight:800!important;letter-spacing:.035em!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+header .brand .brand-tagline{margin:2px 0 0!important;color:#e5c79c!important;font-family:Georgia,serif!important;font-size:8.5px!important;font-style:italic!important;font-weight:500!important;letter-spacing:.01em!important;line-height:1.35!important}
+@media(max-width:760px){header .brand .brand-en{font-size:7.5px!important;letter-spacing:0!important}header .brand .brand-tagline{font-size:7.5px!important}}
 </style><script id="kp-stage4">(function(){
  var T={ko:{a:function(y){return '추모 '+y+'주년'},b:function(d){return d?'8·24까지 <b>D-'+d+'</b>':'<b>오늘은 추모일</b>'}},
   ja:{a:function(y){return '追悼'+y+'周年'},b:function(d){return d?'8·24まで <b>D-'+d+'</b>':'<b>本日は追悼の日</b>'}},
@@ -4896,7 +4918,7 @@ body:not(.dark):not(.kp-dark) section:not(#home) table tbody tr:nth-child(even)>
 })();
 </script>
 
-<script id="kp-v9-video-archive">
+<script id="kp-5-4-video-archive">
 (function(){
   "use strict";
   if (typeof ARCHIVE_DATA === "undefined") return;
