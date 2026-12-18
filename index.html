@@ -1359,6 +1359,89 @@ body.paged:not(.on-home) .home-only {
 @media(max-width:640px){.kp-video-archive{padding:15px;margin-left:-5px;margin-right:-5px}.kp-video-head h3{font-size:1.2rem}.kp-video-grid{grid-template-columns:1fr}.kp-video-filters button{font-size:.78rem;padding:7px 10px}}
 </style>
 
+
+<style id="kp-compact-header-2026">
+/* 상단 헤더: 협회명 가독성 강화, 영문은 협회명만, 추모 촛불·D-day는 오른쪽 */
+header .nav-wrap{
+  padding:8px 0 6px!important;
+  gap:7px 18px!important;
+  grid-template-columns:minmax(0,1fr) auto auto!important;
+  grid-template-areas:"brand badge lang" "nav nav nav"!important;
+  align-items:center!important;
+}
+header .brand{
+  grid-area:brand!important;
+  min-width:0!important;
+  max-width:none!important;
+  width:100%!important;
+  padding-left:43px!important;
+  min-height:42px!important;
+  justify-content:center!important;
+}
+header .brand>div{
+  font-size:17px!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+header .brand .brand-en{
+  display:block!important;
+  max-width:100%!important;
+  margin:4px 0 0!important;
+  color:#f0e7d9!important;
+  font-family:Arial,'Noto Sans',sans-serif!important;
+  font-size:10px!important;
+  font-weight:750!important;
+  letter-spacing:.025em!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+header .brand::before{width:33px!important;height:33px!important;margin-top:-16.5px!important}
+header .brand::after{left:33px!important;width:12px!important}
+header .kp-badge{
+  grid-area:badge!important;
+  justify-self:end!important;
+  padding:6px 12px!important;
+  gap:9px!important;
+  font-size:.82rem!important;
+  line-height:1.25!important;
+}
+header .kp-badge .kp-candle3d-stage{flex:0 0 auto!important;margin-left:3px!important;order:5!important}
+header .kp-badge .kp-fi2{order:5!important;margin-left:3px!important}
+header nav{grid-area:nav!important;padding-top:6px!important;gap:3px 5px!important}
+header nav a{padding:6px 8px!important;font-size:11.5px!important;line-height:1.25!important}
+@media(max-width:1100px){
+  header .nav-wrap{gap:7px 12px!important}
+  header .brand>div{font-size:16px!important}
+  header .brand .brand-en{font-size:9px!important}
+  header .kp-badge{padding:5px 9px!important;font-size:.76rem!important}
+}
+@media(max-width:980px){
+  header .nav-wrap{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+  header .brand{flex:1 1 auto!important;width:auto!important;max-width:calc(100% - 190px)!important;padding-left:40px!important}
+  header .kp-badge{display:flex!important;order:2!important;margin-left:auto!important;white-space:nowrap!important}
+  header .nav-right{display:flex!important;order:3!important;width:100%!important;justify-content:flex-end!important}
+  header nav{border-top:0!important;padding-top:0!important;justify-content:flex-start!important}
+}
+@media(max-width:760px){
+  header .nav-wrap{width:calc(100% - 28px)!important;padding:7px 0!important;gap:6px!important}
+  header .brand{max-width:100%!important;flex:1 1 100%!important;padding-left:0!important;min-height:0!important;order:1!important}
+  header .brand::before,header .brand::after{display:none!important}
+  header .brand>div{font-size:15px!important;line-height:1.3!important}
+  header .brand .brand-en{font-size:9px!important;line-height:1.3!important;letter-spacing:0!important}
+  header .kp-badge{order:2!important;margin:0 auto 0 0!important;padding:5px 9px!important;font-size:.75rem!important}
+  header .nav-right{order:3!important;width:auto!important;margin-left:auto!important;flex:0 0 auto!important}
+  header .nav-right nav{top:100%!important}
+  header .lang-switch{display:none!important}
+}
+@media(max-width:380px){
+  header .brand>div{font-size:13.5px!important}
+  header .brand .brand-en{font-size:8px!important}
+  header .kp-badge{font-size:.68rem!important;gap:6px!important;padding:4px 7px!important}
+}
+</style>
 </head>
 <!-- [HEAD] END -->
 <body>
@@ -1370,8 +1453,6 @@ body.paged:not(.on-home) .home-only {
     <div class="brand">
       <div data-i18n="brand_name">동북아평화&amp;우키시마호희생자추모협회</div>
       <p class="brand-en">UKISHIMA MARU VICTIMS MEMORIAL ASSOCIATION</p>
-      <p class="brand-tagline">Remembering the Victims, Preserving the Truth.</p>
-      <span>K-PEACE DIGITAL ARCHIVE · Northeast Asia Peace &amp; Ukishima-maru Memorial</span>
     </div>
     <div class="nav-right">
     <button class="kp-mobile-toggle" type="button" aria-expanded="false" aria-controls="kpPrimaryNav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
@@ -3641,7 +3722,7 @@ html.kp-day .kp-btn:first-child{animation:pulse 3.5s ease-in-out infinite}
  label();
 })();
 </script><style id="kp-stage4-css">/* ===== 4단계: 상단 헤더 엣지 ===== */
-header{overflow:hidden}
+header{overflow:visible}
 header .nav-wrap{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"brand badge lang" "nav nav nav";align-items:center;gap:10px 20px}
 header .nav-right{display:contents}
 header .brand{grid-area:brand;position:relative;padding-left:50px;min-height:38px;display:flex;flex-direction:column;justify-content:center}
@@ -3670,14 +3751,82 @@ header .brand .brand-tagline{margin:2px 0 0!important;color:#e5c79c!important;fo
   en:{a:function(y){var s=y%100>=11&&y%100<=13?'th':['th','st','nd','rd'][y%10<4?y%10:0];return y+s+' Remembrance'},b:function(d){return d?'Aug 24 in <b>D-'+d+'</b>':'<b>Day of Remembrance</b>'}}};
  function lg(){var b=document.querySelector('.lang-btn.active'),t=b?b.textContent:'';return /日/.test(t)?'ja':/Eng/i.test(t)?'en':'ko'}
  var w=document.querySelector('header .nav-wrap'),br=w&&w.querySelector('.brand');if(!br)return;
- var el=document.createElement('div');el.className='kp-badge';el.innerHTML='<i class="kp-fi2"></i><span class="a"></span><i class="sep"></i><span class="b"></span>';
+ var el=document.createElement('div');el.className='kp-badge';el.innerHTML='<span class="a"></span><i class="sep"></i><span class="b"></span><i class="kp-fi2"></i>';
  br.insertAdjacentElement('afterend',el);
  function render(){var n=new Date(),td=new Date(n.getFullYear(),n.getMonth(),n.getDate()),ann=new Date(n.getFullYear(),7,24),
   y=n.getFullYear()-1945-(td<ann?1:0),nx=td>ann?new Date(n.getFullYear()+1,7,24):ann,d=Math.round((nx-td)/864e5),t=T[lg()];
   el.querySelector('.a').textContent=t.a(y);el.querySelector('.b').innerHTML=t.b(d)}
  render();var ls=document.querySelector('.lang-switch');if(ls)ls.addEventListener('click',function(){setTimeout(render,0)});
 })();
-</script><style id="kp-stage5-css">/* ===== 5단계: 배경음(파도 소리) 토글 ===== */
+</script>
+<style id="kp-dday-top-right-fix-v2">
+/* 헤더 행 고정: 협회명 + D-Day/촛불은 첫째 줄, 카테고리 메뉴는 둘째 줄 */
+header{overflow:visible!important}
+header .nav-wrap{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto!important;
+  grid-template-areas:"brand lang badge" "nav nav nav"!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  column-gap:14px!important;
+  row-gap:7px!important;
+}
+header .brand{grid-area:brand!important;min-width:0!important;}
+header .nav-right{display:contents!important;}
+header .kp-badge{
+  grid-area:badge!important;display:flex!important;justify-self:end!important;
+  align-self:center!important;position:relative!important;order:initial!important;
+  margin:0!important;white-space:nowrap!important;z-index:2!important;
+}
+header .lang-switch{grid-area:lang!important;display:flex!important;justify-self:end!important;}
+header nav{
+  grid-area:nav!important;display:flex!important;position:relative!important;
+  width:100%!important;max-width:none!important;justify-content:flex-start!important;
+  align-self:stretch!important;clear:both!important;
+  border-top:1px solid rgba(251,191,36,.2)!important;
+  padding-top:7px!important;margin-top:0!important;
+}
+header .kp-mobile-toggle{display:none!important;}
+header .kp-badge .kp-candle3d-stage{
+  display:inline-flex!important;position:relative!important;flex:0 0 auto!important;
+  order:99!important;margin:0 0 0 5px!important;vertical-align:middle!important;
+}
+@media(max-width:980px){
+  header .nav-wrap{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto auto!important;
+    grid-template-areas:"brand lang badge" "nav nav nav"!important;
+    align-items:center!important;gap:7px 9px!important;
+  }
+  header .brand{grid-area:brand!important;max-width:none!important;width:auto!important;min-width:0!important;}
+  header .kp-badge{grid-area:badge!important;justify-self:end!important;margin:0!important;}
+  header .lang-switch{grid-area:lang!important;justify-self:end!important;}
+  header .nav-right{display:contents!important;}
+  header nav{grid-area:nav!important;display:flex!important;position:relative!important;}
+  header .kp-mobile-toggle{display:none!important;}
+}
+@media(max-width:760px){
+  header .nav-wrap{
+    grid-template-columns:minmax(0,1fr) auto auto!important;
+    grid-template-areas:"brand badge toggle" "nav nav nav"!important;
+    width:calc(100% - 28px)!important;column-gap:6px!important;row-gap:6px!important;
+  }
+  header .brand{grid-area:brand!important;min-width:0!important;max-width:100%!important;width:auto!important;padding-left:0!important;}
+  header .brand::before,header .brand::after{display:none!important;}
+  header .kp-badge{grid-area:badge!important;align-self:center!important;padding:4px 7px!important;font-size:.68rem!important;gap:6px!important;}
+  header .nav-right{display:contents!important;}
+  header .kp-mobile-toggle{grid-area:toggle!important;display:flex!important;position:relative!important;}
+  header nav{grid-area:nav!important;display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;border-top:0!important;padding-top:12px!important;}
+  header nav.kp-nav-open{display:flex!important;}
+  header .lang-switch{display:none!important;}
+}
+@media(max-width:420px){
+  header .nav-wrap{column-gap:4px!important;}
+  header .kp-badge{font-size:.61rem!important;padding:3px 5px!important;gap:4px!important;}
+  header .kp-mobile-toggle{width:38px!important;height:38px!important;}
+}
+</style>
+<style id="kp-stage5-css">/* ===== 5단계: 배경음(파도 소리) 토글 ===== */
 .kp-btn.kp-snd .bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:18px;flex:none}
 .kp-btn.kp-snd .bars i{display:block;width:3px;height:4px;border-radius:2px;background:#9aa6bd;transition:background .3s}
 .kp-btn.kp-snd.on{border-color:var(--candle);box-shadow:0 0 0 4px rgba(242,184,75,.14),0 4px 16px rgba(0,0,0,.25)}
@@ -4056,23 +4205,12 @@ button.kp-font-renamed, a.kp-font-renamed {
       return stage;
     }
 
-    const badgeNodes = document.querySelectorAll('span, div, p, strong, b, em, small, a, button');
-    for (const el of badgeNodes) {
-      if (el.children.length > 4) continue;
-      const txt = (el.textContent || '').trim();
-      if ((txt.includes('81주년') || txt.includes('D-')) && txt.length < 60) {
-        if (el.innerHTML.includes('🕯')) {
-          el.innerHTML = el.innerHTML.replace(/🕯️?/g, buildCandle3D().outerHTML);
-          break;
-        }
-        const smallIcon = el.querySelector('svg, i, img');
-        if (smallIcon) {
-          smallIcon.replaceWith(buildCandle3D());
-          break;
-        }
-        el.insertBefore(buildCandle3D(), el.firstChild);
-        break;
-      }
+    // D-Day 배지를 직접 대상으로 지정한다. 내부의 연도 텍스트(span.a)를
+    // 먼저 잡아 촛불이 엉뚱한 위치에 들어가는 문제를 방지한다.
+    const badge = document.querySelector('header .kp-badge');
+    if (badge) {
+      badge.querySelectorAll('.kp-candle3d-stage, .kp-fi2').forEach((node) => node.remove());
+      badge.appendChild(buildCandle3D());
     }
 
     /* [B] 파도소리 · 헌화 · 1분 묵념 3D 버튼 효과 */
