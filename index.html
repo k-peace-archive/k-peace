@@ -4974,6 +4974,68 @@ body:not(.dark):not(.kp-dark) section:not(#home) table tbody tr:nth-child(even)>
 })();
 </script>
 
+
+<style id="kp-scroll-responsive-header">
+/* 스크롤 방향에 따라 상단 내비게이션을 접고 다시 표시 */
+header.kp-header-hidden {
+  transform: translateY(-105%) !important;
+  transition: transform .28s ease !important;
+  pointer-events: none !important;
+}
+header.kp-header-visible {
+  transform: translateY(0) !important;
+  transition: transform .28s ease !important;
+  pointer-events: auto !important;
+}
+header {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  header.kp-header-hidden, header.kp-header-visible { transition: none !important; }
+}
+</style>
+<script id="kp-scroll-responsive-header-script">
+(function(){
+  'use strict';
+  function init(){
+    var header=document.querySelector('body > header') || document.querySelector('header');
+    if(!header) return;
+    var lastY=Math.max(0,window.pageYOffset||document.documentElement.scrollTop||0);
+    var ticking=false;
+    var threshold=8;
+    var revealAt=110;
+    function update(){
+      var y=Math.max(0,window.pageYOffset||document.documentElement.scrollTop||0);
+      var delta=y-lastY;
+      var menuOpen=!!document.querySelector('header nav.kp-nav-open');
+      if(y<=24 || menuOpen){
+        header.classList.remove('kp-header-hidden');
+        header.classList.add('kp-header-visible');
+      } else if(delta>threshold && y>revealAt){
+        header.classList.add('kp-header-hidden');
+        header.classList.remove('kp-header-visible');
+      } else if(delta < -threshold){
+        header.classList.remove('kp-header-hidden');
+        header.classList.add('kp-header-visible');
+      }
+      lastY=y;
+      ticking=false;
+    }
+    window.addEventListener('scroll',function(){
+      if(!ticking){window.requestAnimationFrame(update);ticking=true;}
+    },{passive:true});
+    window.addEventListener('resize',function(){
+      header.classList.remove('kp-header-hidden');
+      header.classList.add('kp-header-visible');
+      lastY=Math.max(0,window.pageYOffset||document.documentElement.scrollTop||0);
+    },{passive:true});
+    header.classList.add('kp-header-visible');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
 
