@@ -1782,6 +1782,102 @@ header nav#kpPrimaryNav a.active::after {
 }
 </script>
 <!-- [SEO: GOOGLE & NAVER] END -->
+<style id="kp-busan-archive-css">
+/* 부산일보 「마지막 항해」 외부 역사 아카이브 — 기존 사이트와 독립된 스타일 */
+.kp-external-archive{margin:0 0 30px;padding:clamp(20px,3vw,34px);color:#e8edf5;background:linear-gradient(128deg,#0b1b32 0%,#132b49 58%,#183b55 100%);border:1px solid rgba(213,178,105,.42);border-radius:18px;box-shadow:0 16px 38px rgba(9,25,46,.16);overflow:hidden;position:relative}
+.kp-external-archive:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#e8c982,#a77a35,#e8c982)}
+.kp-external-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.kp-external-kicker,.kp-external-index-head{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#d9c18e}
+.kp-external-label{font-size:.75rem;color:#f4dfb2;border:1px solid rgba(231,203,147,.48);padding:6px 10px;border-radius:999px}
+.kp-external-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:clamp(24px,4vw,52px);align-items:center}
+.kp-external-copy h3{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.25;letter-spacing:-.045em;color:#fff;margin:9px 0 12px}
+.kp-external-eyebrow{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:#d9bd83}
+.kp-external-lead{font-size:1.02rem;font-weight:700;color:#f0dfbb;margin-bottom:10px}
+.kp-external-desc{font-size:.9rem;line-height:1.85;color:#d3deeb;max-width:58ch}
+.kp-external-cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:12px 18px;border-radius:8px;background:linear-gradient(135deg,#e8cf98,#c49a54);color:#17263a;text-decoration:none;font-size:.88rem;font-weight:800;box-shadow:0 7px 18px rgba(0,0,0,.18);transition:transform .2s,filter .2s}
+.kp-external-cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.kp-external-credit{font-size:.72rem;color:#aebdd0;margin-top:12px}
+.kp-external-index{padding:19px 20px;border:1px solid rgba(220,202,164,.24);border-radius:13px;background:rgba(255,255,255,.055)}
+.kp-external-index-head{display:flex;justify-content:space-between;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.14)}
+.kp-external-item{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.11);color:#f2f5f8;text-decoration:none}
+.kp-external-item:last-child{border-bottom:0}
+.kp-external-num{font-size:.72rem;color:#d7bd87;font-weight:800;letter-spacing:.06em}
+.kp-external-item strong{display:block;font-size:.9rem;font-weight:750}
+.kp-external-item small{display:block;color:#b9c7d8;font-size:.73rem;margin-top:2px}
+.kp-external-item em{font-style:normal;color:#d9c18e;font-size:.85rem}
+.kp-external-item:hover strong{color:#f4d99f}
+.kp-external-notice{margin-top:17px;padding-top:13px;border-top:1px solid rgba(255,255,255,.14);font-size:.72rem;line-height:1.7;color:#b9c7d8}
+@media(max-width:760px){.kp-external-main{grid-template-columns:1fr;gap:22px}.kp-external-index{padding:15px}.kp-external-archive{border-radius:13px}.kp-external-item{grid-template-columns:29px 1fr auto;gap:7px}}
+@media(prefers-reduced-motion:reduce){.kp-external-cta{transition:none}.kp-external-cta:hover{transform:none}}
+
+/* 2026-12-22 visual revision: 부산일보 배너를 협회 배너와 구별하고 제목 가독성 강화 */
+.kp-external-archive{
+  color:#17263b !important;
+  background:linear-gradient(128deg,#fff7e9 0%,#f7e8d5 54%,#f1d9c2 100%) !important;
+  border:1px solid #d7a36b !important;
+  box-shadow:0 18px 42px rgba(71,43,22,.14) !important;
+}
+.kp-external-archive:before{
+  width:7px !important;
+  background:linear-gradient(180deg,#d64b32,#f0a44d,#d64b32) !important;
+}
+.kp-external-topline{margin-bottom:24px !important}
+.kp-external-kicker{
+  color:#a83d2b !important;
+  font-size:.76rem !important;
+  letter-spacing:.17em !important;
+}
+.kp-external-label{
+  color:#743322 !important;
+  background:#fffaf2 !important;
+  border:1px solid #d9a477 !important;
+  font-weight:800 !important;
+}
+.kp-external-copy h3{
+  color:#10243d !important;
+  font-size:clamp(2rem,4.1vw,3.15rem) !important;
+  line-height:1.18 !important;
+  letter-spacing:-.055em !important;
+  font-weight:900 !important;
+  margin:10px 0 15px !important;
+  text-shadow:none !important;
+}
+.kp-external-eyebrow{
+  color:#b54831 !important;
+  font-weight:900 !important;
+  letter-spacing:.15em !important;
+}
+.kp-external-lead{color:#593c2d !important;font-weight:800 !important}
+.kp-external-desc{color:#4c4b4a !important}
+.kp-external-cta{
+  color:#fffaf4 !important;
+  background:linear-gradient(135deg,#b83e2d,#8f2d27) !important;
+  box-shadow:0 8px 18px rgba(126,43,31,.22) !important;
+}
+.kp-external-credit{color:#75685f !important}
+.kp-external-index{
+  background:linear-gradient(145deg,#172b43,#203e56) !important;
+  border:1px solid rgba(27,48,70,.22) !important;
+  box-shadow:0 12px 28px rgba(25,43,61,.14) !important;
+}
+.kp-external-index-head{color:#f1c98d !important}
+.kp-external-item{color:#fffaf2 !important}
+.kp-external-item strong{color:#fffaf2 !important}
+.kp-external-item small{color:#d7e0e8 !important}
+.kp-external-num{color:#f2bd79 !important}
+.kp-external-item em{color:#f2bd79 !important}
+.kp-external-item:hover strong{color:#ffd89d !important}
+.kp-external-notice{
+  color:#66584d !important;
+  border-top:1px solid rgba(128,85,55,.24) !important;
+}
+@media(max-width:760px){
+  .kp-external-copy h3{font-size:2.15rem !important;line-height:1.2 !important}
+  .kp-external-archive{padding:21px 18px !important}
+}
+
+</style>
+
 </head>
 <!-- [HEAD] END -->
 <body>
@@ -2847,6 +2943,41 @@ header nav#kpPrimaryNav a.active::after {
 <section id="archive">
   <div class="sec-head"><small>PRESS &amp; DIGITAL ARCHIVE</small><h2 data-i18n="sec5_title">언론보도 및 디지털 아카이브 자료실 (클릭 시 원문 열람)</h2></div>
 
+  <!-- 부산일보 외부 역사 아카이브 연결: 원문은 부산일보 공식 사이트에서 열람 -->
+  <div class="kp-external-archive" aria-labelledby="kp-busan-archive-title">
+    <div class="kp-external-topline">
+      <span class="kp-external-kicker">BUSAN ILBO · SPECIAL INVESTIGATION</span>
+      <span class="kp-external-label">외부 역사 아카이브</span>
+    </div>
+    <div class="kp-external-main">
+      <div class="kp-external-copy">
+        <p class="kp-external-eyebrow">DIGITAL HISTORY PROJECT</p>
+        <h3 id="kp-busan-archive-title">우키시마호 마지막 항해</h3>
+        <p class="kp-external-lead">언론의 기록으로 되살린 생존자의 증언과 유족의 기억</p>
+        <p class="kp-external-desc">
+          부산일보가 기획·제작한 우키시마호 디지털 역사 아카이브입니다.
+          생존자의 증언과 개인기록, 유족의 이야기, 사건 관련 자료와 추모의 기록을
+          주제별로 살펴볼 수 있습니다. 협회가 직접 축적한 자료와 구분해 소개하며,
+          원문과 사진·영상은 부산일보 공식 사이트에서 열람하도록 연결합니다.
+        </p>
+        <a class="kp-external-cta" href="https://ukishima.busan.com/pages/main.php" target="_blank" rel="noopener noreferrer" aria-label="부산일보 우키시마호 마지막 항해 공식 아카이브 새 창에서 열기">
+          부산일보 공식 아카이브 열람 <span aria-hidden="true">↗</span>
+        </a>
+        <p class="kp-external-credit">제작·원문 저작권: 부산일보사 · 외부 사이트로 이동합니다.</p>
+      </div>
+      <div class="kp-external-index" aria-label="부산일보 아카이브 주요 구성">
+        <div class="kp-external-index-head"><span>ARCHIVE CONTENTS</span><span>01 — 05</span></div>
+        <a class="kp-external-item" href="https://ukishima.busan.com/pages/main.php" target="_blank" rel="noopener noreferrer"><span class="kp-external-num">01</span><span><strong>비극의 증언록</strong><small>사건을 겪은 생존자의 기억과 증언</small></span><em>↗</em></a>
+        <a class="kp-external-item" href="https://ukishima.busan.com/pages/main.php" target="_blank" rel="noopener noreferrer"><span class="kp-external-num">02</span><span><strong>생존자 개인기록부</strong><small>생존자 한 사람 한 사람의 기록</small></span><em>↗</em></a>
+        <a class="kp-external-item" href="https://ukishima.busan.com/pages/main.php" target="_blank" rel="noopener noreferrer"><span class="kp-external-num">03</span><span><strong>사무친 유족의 한</strong><small>희생자와 남겨진 가족의 이야기</small></span><em>↗</em></a>
+        <a class="kp-external-item" href="https://ukishima.busan.com/pages/main.php" target="_blank" rel="noopener noreferrer"><span class="kp-external-num">04</span><span><strong>놓쳐버린 기록</strong><small>사건과 유해, 한·일 추모의 기록</small></span><em>↗</em></a>
+        <a class="kp-external-item" href="https://ukishima.busan.com/pages/main.php" target="_blank" rel="noopener noreferrer"><span class="kp-external-num">05</span><span><strong>추모의 배</strong><small>기억과 애도를 잇는 추모 공간</small></span><em>↗</em></a>
+      </div>
+    </div>
+    <p class="kp-external-notice">※ 이 영역은 부산일보의 외부 아카이브를 안내하는 연결 페이지입니다. 기사·사진·영상·기록물의 원문과 저작권은 부산일보사에 있으며, 협회 홈페이지에는 원문 콘텐츠를 복제·재게시하지 않습니다.</p>
+  </div>
+
+
   <div class="kp-video-archive" aria-labelledby="kpVideoTitle">
     <div class="kp-video-head">
       <div>
@@ -2928,6 +3059,45 @@ header nav#kpPrimaryNav a.active::after {
     <button type="button" data-notice-filter="all" aria-pressed="true">전체 보기<span class="kp-count" data-count-for="all"></span></button>
   </div>
   <div class="notice-list" id="noticeList">
+    <div class="card notice-item" id="kp-notice-v57" data-notice-category="site" data-date="2026-12-22" style="border-left:4px solid #1d4ed8; margin-bottom:14px; padding:18px 22px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" style="background:#1d4ed8; color:#fff; font-weight:800; padding:3px 9px; border-radius:999px; font-size:0.75rem;">NEW · V5.7</span>
+          <strong style="font-size:1.05rem; color:var(--text-main, #0f172a);">[홈페이지 V5.7 종합 업데이트] 제12~16회 추모위령제 기록 대폭 보강 · 언론보도 자료실 전면 정비 · 부산일보 디지털 아카이브 연계</strong>
+        </div>
+        <span style="font-size:0.85rem; color:var(--text-muted, #64748b);">2026.12.22</span>
+      </div>
+      <p style="margin:0 0 9px; color:var(--text-body, #334155); line-height:1.7;">12월 19일 주말부터 12월 21일까지 홈페이지의 일부 화면만 손보는 데 그치지 않고, 추모위령제의 역사 기록과 언론 자료의 탐색 체계를 함께 보완했습니다. 특히 제12회부터 제16회까지 최근 5개 회차의 행사 내용을 회차별로 확장하고, 언론보도 자료실을 협회 자체 기록과 외부 언론 아카이브를 함께 살펴볼 수 있는 통합 기록 공간으로 정비했습니다.</p>
+      <ul style="margin:0; padding-left:18px; line-height:1.75; color:var(--text-body, #334155);">
+        <li><b>추모위령제 제12~16회 행사 기록 대폭 업그레이드</b>: 제12회(2022)부터 제16회(2026)까지 행사별 일시·장소·행사명·주최 및 후원 표기·의식 내용·참여 인사와 단체·현장 영상 및 사진·언론보도 등을 회차별로 정리하고 설명을 확충했습니다. 각 회차의 자료 확보 수준에 따라 확인된 사실과 추가 확인이 필요한 사항을 구분해 기록했습니다.</li>
+        <li><b>행사별 세부 서사와 사료 검증 기준 보강</b>: 제12회 추모 헌다와 진혼무, 제13회 추모평화제와 공연·현장 기록, 제14회 추모식 및 참여 단체·언론·영상 자료, 제15회 진혼위령제의 실제 진행 순서와 공동회장 인사말·성명서, 제16회 4대 종단 합동 추모의식과 관련 보도를 보다 상세히 담았습니다. 영상 설명·현수막·언론 기사·단체 공식 기록 등 출처의 성격을 구분하고, 확인되지 않은 참석자·식순·통계는 임의로 확정하지 않도록 정리했습니다.</li>
+        <li><b>언론보도 자료실 리뉴얼</b>: 기존 협회 보도자료와 외부 언론 기록을 구분하면서 자료 검색 영역을 정비했습니다. 자료ID·주제 분류·자료명 및 요약·작성/게시일·출처·언어를 기준으로 살펴볼 수 있도록 구성하고, 검색어 입력과 주제별 분류(조직·운영 / 추모·답사 / 국제컨퍼런스 / 언론·홍보), 최신순·과거순 정렬 기능을 배치했습니다.</li>
+        <li><b>영상 기록관 주제별 탐색 체계 보강</b>: 위령제·추모행사, 국제컨퍼런스, 마이즈루 현장, 명부·유골·봉환, 언론·역사 다큐, 일본 추모협회 영상 등 주제별 바로가기를 정리해 영상 기록을 목적에 맞게 찾아볼 수 있도록 했습니다.</li>
+        <li><b>부산일보 디지털 아카이브 「우키시마호 마지막 항해」 연계</b>: 부산일보가 제작한 특별기획을 별도의 외부 역사 아카이브로 소개하고 공식 사이트로 연결했습니다. ‘비극의 증언록’, ‘생존자 개인기록부’, ‘사무친 유족의 한’, ‘놓쳐버린 기록’, ‘추모의 배’ 등 5개 주제를 안내하며, 원문 기사·사진·영상은 복제하지 않고 부산일보 공식 사이트에서 열람하도록 저작권과 출처를 명시했습니다.</li>
+        <li><b>외부 아카이브 배너와 안내 화면 개선</b>: 밝은 아이보리 바탕, 짙은 남색 제목, 붉은 강조색을 적용해 협회 자체 자료와 부산일보 외부 기록을 시각적으로 구분하고 제목과 공식 연결 버튼의 가독성을 높였습니다.</li>
+        <li><b>기존 홈페이지 자료와 메뉴 구조 유지</b>: 협회 소개, 추모사업, 국제컨퍼런스, 사진첩, 일본 추모협회, SNS 등 기존 메뉴와 축적 자료를 유지하면서 이번에 보강한 기록이 기존 아카이브와 자연스럽게 이어지도록 정리했습니다.</li>
+      </ul>
+      <p style="margin:10px 0 0; color:var(--text-muted, #64748b); line-height:1.65; font-size:0.9rem;">※ 행사 관련 인원·희생자 규모 등 논쟁적 수치는 협회 측 추산, 언론 보도, 공식 자료를 구분해 표기합니다. 회차별 원본 식순·사진·영상이 추가 확보되면 계속 보완할 예정입니다.</p>
+    </div>
+
+    <div class="card notice-item" id="kp-notice-v56" data-notice-category="site" data-date="2026-12-21" style="border-left:4px solid #b45309; margin-bottom:14px; padding:18px 22px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" style="background:#b45309; color:#fff; font-weight:800; padding:3px 9px; border-radius:999px; font-size:0.75rem;">NEW · V5.6</span>
+          <strong style="font-size:1.05rem; color:var(--text-main, #0f172a);">[홈페이지 V5.6 업데이트] 부산일보 디지털 아카이브 「우키시마호 마지막 항해」 연계 및 배너 디자인 개선</strong>
+        </div>
+        <span style="font-size:0.85rem; color:var(--text-muted, #64748b);">2026.12.21</span>
+      </div>
+      <p style="margin:0 0 9px; color:var(--text-body, #334155); line-height:1.7;">지난 주말부터 12월 21일까지 부산일보의 우키시마호 디지털 역사 아카이브를 협회 홈페이지에서 편리하게 찾아볼 수 있도록 외부 기록관 연결과 안내 화면을 정비했습니다.</p>
+      <ul style="margin:0; padding-left:18px; line-height:1.75; color:var(--text-body, #334155);">
+        <li><b>부산일보 공식 디지털 아카이브 연결</b>: 언론보도 자료실에 부산일보 특별기획 「우키시마호 마지막 항해」를 별도의 외부 역사 아카이브로 소개하고 공식 원문 사이트로 연결했습니다.</li>
+        <li><b>5개 주제별 기록 안내</b>: ‘비극의 증언록’, ‘생존자 개인기록부’, ‘사무친 유족의 한’, ‘놓쳐버린 기록’, ‘추모의 배’ 등 부산일보 아카이브의 주요 콘텐츠를 한눈에 살펴볼 수 있도록 정리했습니다.</li>
+        <li><b>배너 가독성과 시각적 구분 개선</b>: 기존 협회 배너와 같은 색을 억지로 사용하지 않고 밝은 아이보리 계열 바탕, 짙은 남색 제목, 붉은 강조색을 적용해 ‘우키시마호 마지막 항해’ 제목과 공식 연결 버튼이 또렷하게 보이도록 개선했습니다.</li>
+        <li><b>저작권 및 기록 출처 표시</b>: 부산일보가 제작한 기사·사진·영상 등 원문 콘텐츠는 복제하지 않고 부산일보 공식 사이트에서 열람하도록 안내하며, 제작 주체와 저작권이 부산일보사에 있음을 명시했습니다.</li>
+        <li><b>기존 협회 자료실 보존</b>: 협회가 자체 축적한 언론보도·영상 기록과 부산일보 외부 아카이브를 구분해 소개하고, 기존 자료실 메뉴와 기록 데이터는 유지했습니다.</li>
+      </ul>
+    </div>
+    
     <div class="notice-item" data-notice-category="site" data-date="2026-12-19" id="kp-notice-v55">
       <div style="flex:1 1 100%;">
         <div style="margin-bottom:6px;">
