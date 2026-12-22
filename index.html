@@ -2923,6 +2923,12 @@ header nav#kpPrimaryNav a.active::after {
     <p class="sec-desc">분류 탭을 선택해 주제별로 보실 수 있으며, 사진 카드를 클릭하면 크게 확대됩니다.</p>
     <div class="gal-tabs" id="galleryTabs"></div>
     <div class="gal-subtabs" id="gallerySubTabs" style="display:none;"></div>
+    <div class="gal-subtabs" id="riteYearSubTabs" style="display:none; margin-top:6px;">
+      <button type="button" class="gal-sub active" onclick="filterRiteGallery('all', this)">추모위령제 전체 (18)</button>
+      <button type="button" class="gal-sub" onclick="filterRiteGallery('2013_3rd', this)">제3회 (2013년 · 7)</button>
+      <button type="button" class="gal-sub" onclick="filterRiteGallery('2014_4th', this)">제4회 (2014년 · 11)</button>
+    </div>
+    <div id="ritePhotoHolder" class="gallery-grid" style="display:none; margin-bottom:20px;"></div>
     <div id="maizuruGalleryBanner" style="display:none; background:var(--bg-card); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:12px; padding:20px 24px; margin-bottom:24px; box-shadow:0 4px 16px rgba(0,0,0,0.06);">
       <div style="font-size:15px; font-weight:800; color:var(--gold); margin-bottom:8px;">
         2023 한일평화민간교류 및 교토 마이즈루 유해 매장지 현장답사 (2023. 04. 03 ~ 04. 05)
@@ -5466,6 +5472,21 @@ document.addEventListener('DOMContentLoaded', function() {
       box.style.backgroundImage = `${overlay}, url('${imgSrc}')`;
     }
   }
+
+  // 4) 상단 아코디언 문구 "총 129장 · 2개 분야"를 "총 147장 · 3개 분야"로 자동 교체
+  const updateSummaryText = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.includes('총 129장')) {
+        node.nodeValue = node.nodeValue
+          .replace(/총\s*129장\s*·\s*2개\s*분야/g, '총 147장 · 3개 분야')
+          .replace(/129장/g, '147장');
+      }
+    }
+  };
+  updateSummaryText();
+  setTimeout(updateSummaryText, 300);
 });
 </script>
 <!-- K-PEACE MEMORIAL CARD BG START -->
@@ -5566,6 +5587,21 @@ document.addEventListener('DOMContentLoaded', function() {
       [rActive, rStandby] = [rStandby, rActive];
     }, 5500);
   }
+
+  // 4) 상단 아코디언 문구 "총 129장 · 2개 분야"를 "총 147장 · 3개 분야"로 자동 교체
+  const updateSummaryText = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.includes('총 129장')) {
+        node.nodeValue = node.nodeValue
+          .replace(/총\s*129장\s*·\s*2개\s*분야/g, '총 147장 · 3개 분야')
+          .replace(/129장/g, '147장');
+      }
+    }
+  };
+  updateSummaryText();
+  setTimeout(updateSummaryText, 300);
 });
 </script>
 <!-- K-PEACE MEMORIAL CARD BG END -->
@@ -5998,6 +6034,116 @@ header {
 })();
 </script>
 
+<script id="kp-rite-gallery-loader">
+/* 추모위령제 2013(7장) · 2014(11장) = 총 18장 */
+const RITE_GALLERY_ITEMS = [
+  { year: '2013_3rd', src: 'assets/gallery/rite/2013_3rd/2013-memorial-01.jpg', title: '제3회 우키시마호 희생자 합동위령제 (2013)', desc: '2013.08.24 부산항 수미르공원' },
+  { year: '2013_3rd', src: 'assets/gallery/rite/2013_3rd/2013-memorial-02.jpg', title: '제3회 우키시마호 희생자 합동위령제 (2013)', desc: '2013.08.24 부산항 수미르공원' },
+  { year: '2013_3rd', src: 'assets/gallery/rite/2013_3rd/2013-memorial-03.jpg', title: '제3회 우키시마호 희생자 합동위령제 (2013)', desc: '2013.08.24 부산항 수미르공원' },
+  { year: '2013_3rd', src: 'assets/gallery/rite/2013_3rd/2013-memorial-04.jpg', title: '제3회 우키시마호 희생자 합동위령제 (2013)', desc: '2013.08.24 부산항 수미르공원' },
+  { year: '2013_3rd', src: 'assets/gallery/rite/2013_3rd/2013-memorial-05.jpg', title: '제3회 우키시마호 희생자 합동위령제 (2013)', desc: '2013.08.24 부산항 수미르공원' },
+  { year: '2013_3rd', src: 'assets/gallery/rite/2013_3rd/2013-memorial-06.jpg', title: '제3회 우키시마호 희생자 합동위령제 (2013)', desc: '2013.08.24 부산항 수미르공원' },
+  { year: '2013_3rd', src: 'assets/gallery/rite/2013_3rd/2013-memorial-07.jpg', title: '제3회 우키시마호 희생자 합동위령제 (2013)', desc: '2013.08.24 부산항 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-01.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-02.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-03.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-04.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-05.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-06.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-07.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-08.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-09.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-10.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' },
+  { year: '2014_4th', src: 'assets/gallery/rite/2014_4th/2014-memorial-11.jpg', title: '제4회 우키시마호 희생자 합동위령제 (2014)', desc: '2014.08.22 부산 중구 수미르공원' }
+];
+
+function renderRiteCards(year) {
+  const box = document.getElementById('ritePhotoHolder');
+  if (!box) return;
+  const items = year === 'all' ? RITE_GALLERY_ITEMS : RITE_GALLERY_ITEMS.filter(it => it.year === year);
+  box.style.display = 'grid';
+  box.innerHTML = items.map(it => `
+    <div class="photo-card" onclick="window.open('${it.src}','_blank')">
+      <img src="${it.src}" alt="${it.title}" loading="lazy">
+      <div class="photo-cap"><strong>${it.title}</strong><span>${it.desc}</span></div>
+    </div>
+  `).join('');
+}
+
+function filterRiteGallery(year, btn) {
+  document.querySelectorAll('#riteYearSubTabs .gal-sub').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRiteCards(year);
+}
+
+function openRiteMainTab(btn) {
+  const mainGrid = document.querySelector('#gallery .gallery-grid:not(#ritePhotoHolder)');
+  const oldSubTabs = document.getElementById('gallerySubTabs');
+  const riteSubTabs = document.getElementById('riteYearSubTabs');
+  // 메인 탭 active 이동
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  if (oldSubTabs) oldSubTabs.style.display = 'none';
+  if (mainGrid) mainGrid.style.display = 'none';
+  if (riteSubTabs) {
+    riteSubTabs.style.display = 'flex';
+    const first = riteSubTabs.querySelector('.gal-sub');
+    filterRiteGallery('all', first);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const riteSubTabs = document.getElementById('riteYearSubTabs');
+  const riteHolder  = document.getElementById('ritePhotoHolder');
+  const mainGrid    = document.querySelector('#gallery .gallery-grid:not(#ritePhotoHolder)');
+
+  // 1) 상단 메인 탭 줄 찾기 ("전체 보기 (129)"가 들어있는 컨테이너)
+  const allBtns = Array.from(document.querySelectorAll('#gallery button'));
+  const allTabBtn = allBtns.find(b => b.textContent.includes('전체 보기'));
+  if (allTabBtn) {
+    // 숫자 129 -> 147 업데이트
+    allTabBtn.textContent = allTabBtn.textContent.replace('129', '147');
+    const tabBar = allTabBtn.parentElement;
+
+    // 2) 기존 메인 탭("전체 보기", "마이즈루", "국제컨퍼런스") 클릭 시 추모위령제 영역 숨기고 원래 그리드 복구
+    tabBar.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        if (riteSubTabs) riteSubTabs.style.display = 'none';
+        if (riteHolder)  riteHolder.style.display  = 'none';
+        if (mainGrid)    mainGrid.style.display    = '';
+      });
+    });
+
+    // 3) 메인 탭 줄에 '추모위령제 (18)' 버튼 깔끔하게 추가
+    if (!tabBar.querySelector('#btnRiteMainTab')) {
+      const riteBtn = document.createElement('button');
+      riteBtn.id = 'btnRiteMainTab';
+      riteBtn.type = 'button';
+      riteBtn.className = allTabBtn.className.replace(/\bactive\b/g, '').trim();
+      riteBtn.textContent = '추모위령제 (18)';
+      riteBtn.onclick = function() { openRiteMainTab(this); };
+      tabBar.appendChild(riteBtn);
+    }
+  }
+
+  // 4) 상단 아코디언 문구 "총 129장 · 2개 분야"를 "총 147장 · 3개 분야"로 자동 교체
+  const updateSummaryText = () => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.includes('총 129장')) {
+        node.nodeValue = node.nodeValue
+          .replace(/총\s*129장\s*·\s*2개\s*분야/g, '총 147장 · 3개 분야')
+          .replace(/129장/g, '147장');
+      }
+    }
+  };
+  updateSummaryText();
+  setTimeout(updateSummaryText, 300);
+});
+</script>
 </body>
 </html>
 
