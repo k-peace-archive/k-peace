@@ -2254,7 +2254,6 @@ header nav#kpPrimaryNav a.active::after {
 
 
 
-  </div>
 
   <div class="card" id="officeMapCard" style="margin-top:20px;">
     <span class="tag">LOCATION &amp; MAP · 오시는 길</span>
@@ -3125,14 +3124,14 @@ header nav#kpPrimaryNav a.active::after {
       <a href="https://www.youtube.com/watch?v=C58DJRptIiU" target="_blank" rel="noopener noreferrer">유튜브 시청 ↗</a>
     </div>
   </div>
-</article><article class="kp-video-card" data-video-cat="media">
+</article><article class="kp-video-card" data-video-cat="doc">
   <a class="kp-video-thumb" href="https://www.youtube.com/watch?v=ztGIBC0tmuM" target="_blank" rel="noopener noreferrer">
     <img src="https://img.youtube.com/vi/ztGIBC0tmuM/hqdefault.jpg" alt="우키시마호 탑승자 명부, 일본 정부가 보관해 왔다 [부산MBC 자갈치아지매 240531]" loading="lazy">
     <span class="kp-video-play" aria-hidden="true">▶</span>
   </a>
   <div class="kp-video-body">
     <div class="kp-video-meta">
-      <span class="kp-video-tag">③ 언론인터뷰·라디오</span>
+      <span class="kp-video-tag">언론·역사·다큐</span>
       <span class="kp-video-tag external">외부 기록</span>
     </div>
     <h4>우키시마호 탑승자 명부, 일본 정부가 보관해 왔다 [부산MBC 자갈치아지매 240531]</h4>
@@ -6319,67 +6318,92 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(updateSummaryText, 300);
 });
 </script>
+
+
 <script>
-// JS가 kpVideoGrid를 초기화/덮어쓰기한 뒤에도 3개 영상 카드가 반드시 보이도록 보장
-(function () {
-  var extraCards = [
-    {
-      id: "C58DJRptIiU",
-      cat: "rite",
-      tag: "① 위령제·추모행사",
-      title: "우키시마호 추모비 이전 봉안고유제 - 최옥주 공동대표 (2021.04.06)",
-      desc: "2021년 4월 6일 추모비 이전 봉안고유제 현장 발언 영상. 동북아 평화와 일본 전범 역사 왜곡 진상규명, 청소년 역사교육 및 희생자 원혼 위로 메시지 (2분 25초, 똑바로해라tv부산신문)."
-    },
-    {
-      id: "E5lshqQynFg",
-      cat: "rite",
-      tag: "① 위령제·추모행사",
-      title: "우키시마호 추모비 이전 봉안고유제 - 김문길 교수 (2021.04.06)",
-      desc: "2021년 4월 6일 추모비 이전 봉안고유제 현장 인사말. 1980년대 일본 유학 시절 자료 전달과 추모비 건립 유래, 20여 년간의 추모 회고 및 강제징용 역사자료관 이전 안내 (2분 5초, 똑바로해라tv부산신문)."
-    },
-    {
-      id: "ztGIBC0tmuM",
-      cat: "media",
-      tag: "③ 언론인터뷰·라디오",
-      title: "우키시마호 탑승자 명부, 일본 정부가 보관해 왔다 [부산MBC 자갈치아지매 240531]",
-      desc: "동북아평화·우키시마호희생자추모협회 김영주 회장 전화 인터뷰. 일본 정부 공개 승선자 명부의 작성 시기 한계, 외교부·행안부 차원 접수 및 한일 교섭단 구성 촉구, 해저 유해 발굴·사자 인권 회복 과제 논의 (8분 30초, 부산MBC 라디오)."
-    }
+(function(){
+  var extra = [
+    {id:"C58DJRptIiU",cat:"rite",tag:"① 위령제·추모행사",title:"우키시마호 추모비 이전 봉안고유제 - 최옥주 공동대표 (2021.04.06)",desc:"2021년 4월 6일 추모비 이전 봉안고유제 현장 발언 영상 (2분 25초, 똑바로해라tv부산신문)."},
+    {id:"E5lshqQynFg",cat:"rite",tag:"① 위령제·추모행사",title:"우키시마호 추모비 이전 봉안고유제 - 김문길 교수 (2021.04.06)",desc:"2021년 4월 6일 추모비 이전 봉안고유제 현장 인사말 (2분 5초, 똑바로해라tv부산신문)."},
+    {id:"ztGIBC0tmuM",cat:"doc",tag:"언론·역사·다큐",title:"우키시마호 탑승자 명부, 일본 정부가 보관해 왔다 [부산MBC 자갈치아지매 240531]",desc:"김영주 회장 전화 인터뷰. 일본 정부 공개 승선자 명부 한계 및 한일 교섭단 촉구 (8분 30초, 부산MBC 라디오)."}
   ];
 
-  function ensureExtraVideos() {
-    var grid = document.getElementById("kpVideoGrid");
-    if (!grid) return;
-
-    extraCards.forEach(function (v) {
-      if (grid.querySelector('a[href*="' + v.id + '"]')) return;
-      var article = document.createElement("article");
-      article.className = "kp-video-card";
-      article.setAttribute("data-video-cat", v.cat);
-      article.innerHTML =
-        '<a class="kp-video-thumb" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener noreferrer">' +
-          '<img src="https://img.youtube.com/vi/' + v.id + '/hqdefault.jpg" alt="' + v.title + '" loading="lazy">' +
-          '<span class="kp-video-play" aria-hidden="true">▶</span>' +
-        '</a>' +
-        '<div class="kp-video-body">' +
-          '<div class="kp-video-meta">' +
-            '<span class="kp-video-tag">' + v.tag + '</span>' +
-            '<span class="kp-video-tag external">외부 기록</span>' +
-          '</div>' +
-          '<h4>' + v.title + '</h4>' +
-          '<p>' + v.desc + '</p>' +
-          '<div class="kp-video-actions">' +
-            '<a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener noreferrer">유튜브 시청 ↗</a>' +
-          '</div>' +
-        '</div>';
-      grid.insertBefore(article, grid.firstChild);
-    });
+  function getActiveCat(){
+    var activeBtn = document.querySelector(
+      '#kpVideoTabs .active, [data-video-filter].active, [data-video-cat].active, ' +
+      '#archive .kp-tab.active, #archive button[aria-selected="true"]'
+    );
+    if(!activeBtn) return "all";
+    var val = (activeBtn.getAttribute("data-video-filter") ||
+               activeBtn.getAttribute("data-video-cat") ||
+               activeBtn.getAttribute("data-filter") ||
+               activeBtn.textContent || "").toLowerCase();
+    if(val.includes("all") || val.includes("전체")) return "all";
+    if(val.includes("rite") || val.includes("위령제") || val.includes("추모행사")) return "rite";
+    if(val.includes("doc") || val.includes("언론") || val.includes("역사") || val.includes("다큐") || val.includes("인터뷰") || val.includes("라디오") || val.includes("보도")) return "doc";
+    return "other";
   }
 
-  document.addEventListener("DOMContentLoaded", ensureExtraVideos);
-  window.addEventListener("load", function () {
-    ensureExtraVideos();
-    setTimeout(ensureExtraVideos, 300);
+  var lock = false;
+  function syncExtraVideos(){
+    if(lock) return;
+    var g = document.getElementById("kpVideoGrid");
+    if(!g) return;
+    lock = true;
+
+    var curCat = getActiveCat();
+
+    extra.forEach(function(v){
+      var existing = g.querySelector('a[href*="'+v.id+'"]');
+      var card = existing ? existing.closest('article.kp-video-card') : null;
+      var shouldShow = (curCat === "all" || curCat === v.cat);
+
+      if(shouldShow){
+        if(!card){
+          var a = document.createElement("article");
+          a.className = "kp-video-card kp-extra-card";
+          a.setAttribute("data-video-cat", v.cat);
+          a.innerHTML =
+            '<a class="kp-video-thumb" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener noreferrer">' +
+              '<img src="https://img.youtube.com/vi/'+v.id+'/hqdefault.jpg" alt="'+v.title+'" loading="lazy">' +
+              '<span class="kp-video-play">▶</span>' +
+            '</a>' +
+            '<div class="kp-video-body">' +
+              '<div class="kp-video-meta">' +
+                '<span class="kp-video-tag">'+v.tag+'</span>' +
+                '<span class="kp-video-tag external">외부 기록</span>' +
+              '</div>' +
+              '<h4>'+v.title+'</h4>' +
+              '<p>'+v.desc+'</p>' +
+              '<div class="kp-video-actions">' +
+                '<a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener noreferrer">유튜브 시청 ↗</a>' +
+              '</div>' +
+            '</div>';
+          g.appendChild(a);
+        } else {
+          card.style.display = "";
+        }
+      } else {
+        if(card && card.classList.contains("kp-extra-card")){
+          card.remove();
+        } else if(card){
+          card.style.display = "none";
+        }
+      }
+    });
+
+    lock = false;
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    syncExtraVideos();
+    var g = document.getElementById("kpVideoGrid");
+    if(g){
+      new MutationObserver(function(){ setTimeout(syncExtraVideos, 30); }).observe(g, {childList:true});
+    }
   });
+  window.addEventListener("load", syncExtraVideos);
+  document.addEventListener("click", function(){ setTimeout(syncExtraVideos, 80); });
 })();
 </script>
 </body>
