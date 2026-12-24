@@ -6549,6 +6549,26 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
+<style id="kp-fix-badge-dock">
+/* 1) 휴대폰: D-day 배지를 협회 이름 아랫줄로 */
+@media (max-width:760px){
+html body header .nav-wrap{display:flex!important;flex-wrap:wrap!important;align-items:center!important;row-gap:6px!important}
+html body header .brand{flex:0 0 100%!important;min-width:0!important}
+html body header .nav-wrap .kp-badge{order:20!important;flex:0 0 auto!important;margin:0 auto!important}
+}
+/* 2) 떠 있는 버튼 묶음 접기 */
+#kpDockToggle{width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,191,36,.6);background:#0f2342;color:#fff;font-size:22px;line-height:1;cursor:pointer;align-self:flex-end;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.kp-dock.kp-min>*:not(#kpDockToggle){display:none!important}
+</style>
+<script id="kp-dock-fold">
+window.addEventListener('load',function(){
+  var d=document.querySelector('.kp-dock'); if(!d) return;
+  var b=document.createElement('button'); b.type='button'; b.id='kpDockToggle';
+  function set(open){d.classList.toggle('kp-min',!open);b.textContent=open?'×':'⋯';b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'편의기능 닫기':'편의기능 열기');}
+  b.onclick=function(){set(d.classList.contains('kp-min'));};
+  d.appendChild(b); set(false);
+});
+</script>
 </body>
 </html>
 
