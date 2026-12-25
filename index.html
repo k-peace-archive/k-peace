@@ -432,6 +432,21 @@ section [id^="ab-"], section [id^="mm-"], section [id^="hs-"] { scroll-margin-to
     #conference .rh-table { min-width: 900px; }
     #conference .card { padding: 16px; }
   }
+
+  #conference .conf-year-tabs { margin: 14px 0 18px; }
+  #conference .conf-year-panel { padding: 18px; border: 1px solid var(--border, #dbe2ea); border-radius: 12px; background: var(--surface, #fff); }
+  #conference .conf-year-panel[hidden] { display: none !important; }
+  #conference .conf-year-panel .ry-head { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-bottom:12px; }
+  #conference .conf-year-panel .ry-no { display:inline-flex; align-items:center; justify-content:center; min-width:58px; padding:5px 10px; border-radius:7px; background:#102b4e; color:#fff; font-weight:800; }
+  #conference .conf-year-panel .ry-meta { color:var(--muted, #64748b); font-size:.88rem; font-weight:600; }
+  #conference .conf-year-panel .ry-sum { margin:0 0 13px; color:var(--text, #334155); line-height:1.8; }
+  #conference .conf-facts { display:grid; gap:7px; padding:13px 15px; border-radius:9px; background:var(--bg-soft, #f6f8fa); }
+  #conference .conf-facts p { margin:0; line-height:1.7; font-size:.91rem; }
+  #conference .conf-facts b { display:inline-block; min-width:82px; color:var(--navy, #102b4e); }
+  #conference .conf-year-panel .rh-src { margin:12px 0 0; font-size:.87rem; line-height:1.7; }
+  #kp-related-activities .timeline { margin-top:14px !important; }
+  #kp-related-activities .tl-item { opacity:1; transform:none; }
+  @media(max-width:640px){ #conference .conf-year-panel{padding:13px;} #conference .conf-facts{padding:11px;} #conference .conf-facts b{min-width:72px;} }
 </style>
 <style id="kp-page-bg">
 /* 징검다리 배경: 두 가지 바탕(A: 협회소개형 / B: 일본추모협회형)을 페이지마다 번갈아 사용. 눈 피로를 줄이기 위해 저채도·저대비 */
@@ -2682,9 +2697,12 @@ header nav#kpPrimaryNav a.active::after {
       </div>
 
       <div class="ry-detail" style="margin:14px 0 18px; padding:16px; border:1px solid var(--line, #d9e2ec); border-radius:10px; background:var(--surface-soft, rgba(148,163,184,.07));">
-        <h4 style="margin:0 0 9px;">제16회 추모 위령제 현장 영상</h4>
-        <p style="margin:0 0 12px;">2026년 8월 24일 봉행된 제16회 우키시마호 희생자 합동 추모 위령제의 영상 기록입니다. 영상은 협회가 제공한 유튜브 링크로 연결되며, 행사 현장의 모습과 추모의 의미를 영상으로 확인할 수 있습니다.</p>
-        <a class="ry-btn" href="https://youtu.be/IQpoHHjZ-5M" target="_blank" rel="noopener noreferrer">제16회 위령제 영상 보기 ↗</a>
+        <h4 style="margin:0 0 9px;">제16회 합동 추모 위령제 현장 영상 · 4대 종단 공동 추모</h4>
+        <p style="margin:0 0 10px;">협회 공식 유튜브 채널이 2026년 12월 24일 게시한 제16회 우키시마호 희생자 합동 추모 위령제 기록 영상입니다. 2026년 8월 24일 부산 남구 국립일제강제동원역사관 추모탑 앞에서 봉행된 행사로, 우키시마호 침몰 81주기를 맞아 천주교·불교·기독교·천도교 네 종단이 함께한 추모의식을 기록합니다.</p>
+        <p style="margin:0 0 10px;">영상 설명에 따르면 불교 천도재와 금강경 독송, 천주교 김계춘 신부의 기도, 기독교 정영진 목사의 기도, 천도교 박차귀 부산시교구장의 「우키시마호 희생동포 위령문」 낭독 등이 각 종단의 의례에 따라 진행됐습니다. 천도교 의식의 세부 순서는 예암 고봉섭 부산시교구 교화부장의 집례 아래 심고·청수봉전·주문 3회 병송·위령문 낭독·마치는 심고로 소개되어 있습니다.</p>
+        <p style="margin:0 0 12px;">이 영상은 종교와 교파의 차이를 넘어 희생자들을 함께 기억하고, 진실 규명과 명예 회복 및 유족에 대한 위로의 뜻을 나눈 제16회 행사의 현장 기록입니다. 영상 설명란의 행사 정보와 의식 세부 기록을 바탕으로 정리했으며, 개별 장면·발언의 확인은 원본 영상을 기준으로 합니다.</p>
+        <a class="ry-btn" href="https://www.youtube.com/watch?v=IQpoHHjZ-5M" target="_blank" rel="noopener noreferrer">제16회 위령제 영상 보기 ↗</a>
+        <p class="rh-note" style="margin:10px 0 0;">행사일: 2026. 8. 24. · 영상 게시일: 2026. 12. 24. · 주관: 동북아평화&amp;우키시마호희생자추모협회 · 후원: 부산광역시</p>
       </div>
 
       <div class="ry-cols">
@@ -2866,7 +2884,8 @@ header nav#kpPrimaryNav a.active::after {
           <li><a href="https://www.youtube.com/watch?v=gXGSkU__G40" target="_blank" rel="noopener">김효리구국방송3 — 제13회 전체 현장 생중계(1시간 8분 12초)</a></li>
           <li><a href="https://www.youtube.com/watch?v=uUGAParYquI" target="_blank" rel="noopener">김효리구국방송4 — 연화무 공연(1분 1초)</a></li>
           <li><a href="https://www.youtube.com/watch?v=sCnY0XPAKco" target="_blank" rel="noopener">박헌중 — 아리랑, 월드엔젤피스 합창단(4분 13초)</a></li>
-          <li><a href="https://www.youtube.com/watch?v=5ybVqOVWSok" target="_blank" rel="noopener">어울림공감TV — 2030 부산월드엑스포 유치송(1분 43초)</a><br><a href="https://www.youtube.com/watch?v=504G4Q0KqhQ" target="_blank" rel="noopener noreferrer">어울림공감TV: 특별공연 「1945~2023 고향의 봄」</a> — 월드엔젤피스예술단(단장 김충석, 정태희 외) 피날레 합창</li>
+          <li><a href="https://www.youtube.com/watch?v=5ybVqOVWSok" target="_blank" rel="noopener">어울림공감TV — 2030 부산월드엑스포 유치송(1분 43초)</a></li>
+          <li><a href="https://www.youtube.com/watch?v=504G4Q0KqhQ" target="_blank" rel="noopener noreferrer">어울림공감TV — 특별공연 「1945~2023 고향의 봄」</a><br><span class="rh-note">2023년 8월 24일 제13회 합동위령제 피날레 공연. 김충석 단장의 월드엔젤피스예술단 소속 정태희 및 어린이·청소년 단원들이 함께한 추모 합창 영상입니다. 2023년 8월 25일 게시.</span></li>
         </ul></div>
         <div class="ry-col"><h5>언론·단체 기록</h5><ul>
           <li><a href="https://ukishima.busan.com/pages/film3.php" target="_blank" rel="noopener">부산일보 디지털 아카이브 ‘마지막 항해’ — 2023.8.24 현장 사진</a></li>
@@ -3177,55 +3196,10 @@ header nav#kpPrimaryNav a.active::after {
       </div>
     </div>
   </div>
-</section>
-<!-- [SECTION 04: MEMORIAL | 추모사업] END -->
-
-<!-- [SECTION 05: CONFERENCE | 국제컨퍼런스] START -->
-<section id="conference">
-  <div class="sec-head"><small>05. INTERNATIONAL CONFERENCE</small><h2 data-i18n="sec4_title">제1~5회 동북아평화국제컨퍼런스</h2></div>
-
-  <div class="grid-3">
-    <div class="card"><span class="tag">CONFERENCE THEMES · 주요 의제</span><h3>이행기 정의와 한일 시민연대</h3><p>동북아 과거사 청산, 이행기 정의(Transitional Justice), 한·일 시민사회 공동 선언 및 평화도시 조례 제정 논의.</p></div>
-    <div class="card"><span class="tag">RESEARCH · 조사·검증</span><h3>승선자 명부와 역사 기록 검증</h3><p>일본 정부 보관 승선자 명부의 확인, 기록의 누락·불일치 검토, 한·일 연구자 및 시민사회의 공동 조사.</p></div>
-    <div class="card"><span class="tag">HUMAN RIGHTS · 사자인권</span><h3>유해 조사·발굴·봉환과 법제화</h3><p>희생자의 명예와 존엄 회복, 미수습 유해의 조사·발굴·봉환, 사자인권 회복을 위한 특별법 제정 논의.</p></div>
-  </div>
-
-  <div class="kp-stack">
-    <div class="card">
-      <span class="tag">CONFERENCE HISTORY · 제1회~제5회 개최 기록</span>
-      <h3>회차별 개최 기록</h3>
-      <div class="rh-wrap">
-        <table class="rh-table">
-          <thead><tr><th>회차</th><th>일시</th><th>장소</th><th>확인 출처·핵심 내용</th></tr></thead>
-          <tbody>
-            <tr>
-              <td class="rh-no">제1회</td><td class="rh-date">2021. 12. 17. 14:00</td><td>국립강제동원역사관 멀티미디어실(6층)</td>
-              <td><b>행사명:</b> 동북아평화국제학술컨퍼런스 창립포럼<br><b>주제:</b> 동북아평화 K-Peace범국민운동과 부산평화도시만들기<br><b>주최:</b> 우키시마호폭침한국희생자추모협회<br><b>후원:</b> 부산광역시·부산광역시의회·부산시교육청<br><b>사회:</b> 한창기 서부산시민협의회 사무처장<br><b>개회선언:</b> 안명석 부회장<br><b>대표인사:</b> 최옥주 공동대표<br><b>시낭송:</b> 김태경(시사위문화예술회 3대 회장)<br><b>좌장:</b> 정창식(동의대학교 명예교수)<br><b>발제1:</b> 김문길 교수(한일문화연구소 소장) — 우키시마마루 폭침은 조선인의 학살이다<br><b>발제2:</b> 히로세 유이치 교수(부산대학교 고고학과 박사과정) — 동북아평화를 위장한 일제하의 광산개발에 대한 강제징용, 징병역사와 한일 과제<br><b>발표3:</b> 김영주(동북아평화 &amp; 우키시마호희생자추모협회 공동회장) — 동북아평화를 위한 K-Peace범국민운동 그 의미와 목적<br><b>자유토론</b><br><b>폐회</b><br><span class="rh-src">동북아평화국제학술컨퍼런스 창립포럼 자료집(협회 소장) · <a href="assets/gallery/conf1-01.jpg" target="_blank" rel="noopener">자료집 표지 보기</a></span></td>
-            </tr>
-            <tr>
-              <td class="rh-no">제2회</td><td class="rh-date">2022. 12. 13. 14:00</td><td>국립일제강제동원역사관 멀티미디어실</td>
-              <td><b>주제:</b> 한일민간평화교류의 의의와 방향<br><b>기조연설:</b> 김문길 한일문화연구소장<br><b>좌장:</b> 김낭희 변호사<br><b>발표:</b> 김영주 회장, 시나다 시게루 회장<br><b>의제:</b> 유골봉환, 한일민간평화교류, 유텐지 봉안 유골 반환 추진<br><span class="rh-src"><a href="https://www.anewsa.com/detail.php?number=2729473" target="_blank" rel="noopener">아시아뉴스통신(2022.12.14)</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=2614608" target="_blank" rel="noopener">국제뉴스(2022.12.14)</a></span></td>
-            </tr>
-            <tr>
-              <td class="rh-no">제3회</td><td class="rh-date">2024. 11. 20. (오후)</td><td>부산광역시의회 2층 회의실</td>
-              <td><b>주제:</b> 우키시마호 희생자 사자 인권회복과 미래지향적 한일역사 재창조<br><b>핵심 의제:</b> 과거사 정리, 한일 민간교류·협력, 역사 치유 및 미래지향적 관계 모색<br><span class="rh-src"><a href="https://www.busan.com/view/busan/view.php?code=2024112013442276149" target="_blank" rel="noopener">부산일보(2024.11.20)</a> · <a href="https://n.news.naver.com/mnews/article/082/0001298733" target="_blank" rel="noopener">네이버뉴스</a></span></td>
-            </tr>
-            <tr class="rh-unsure">
-              <td class="rh-no">제4회</td><td class="rh-date">2025. 12. 04. 17:00</td><td>부산광역시의회</td>
-              <td><b>행사명:</b> 「8천영령 위령천도인문재 KJ-Peace 운동 - 제4회 동북아 평화 국제컨퍼런스」<br><b>주최:</b> 동북아평화&amp;우키시마호희생자추모협회<br><b>확인 단서:</b> 관련 유튜브 게시 기록(2025.12.07 업로드). 세부 발제 주제·발제자·참석자 및 원본 영상 URL은 내부 자료와 채널 원본 대조 필요.</td>
-            </tr>
-            <tr class="rh-unsure">
-              <td class="rh-no">제5회</td><td class="rh-date">2026. 11. 25. 14:00</td><td>국립일제강제동원역사관 6층 멀티미디어실<br>부산광역시 남구</td>
-              <td><b>주제:</b> 우키시마호희생자 사자인권회복 및 유해봉환에 관한 특별법 제정<br><b>주최:</b> 추모협회<br><b>후원:</b> 부산광역시·부산광역시의회·부산광역시교육청·남구청 등<br><b>영상 확인:</b> 김영주 공동회장 모두발언, 천부경 낭송, 안수현 교수 지명토론, 우명주 회장 자유토론 등<br><span class="rh-src"><a href="https://www.youtube.com/watch?v=8bJyq9hnioo" target="_blank" rel="noopener">김영주 공동회장 모두발언 영상(2026.11.27 게시)</a></span><br></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-</div>
-
-    <div class="card">
-      <span class="tag">RELATED ACTIVITIES · 국제교류·정책제안 연혁</span>
-      <h3>컨퍼런스 회차와 구분되는 주요 활동</h3>
+    <div class="card" id="kp-related-activities" style="border-left:4px solid var(--gold, #b89452);">
+      <span class="tag">MEMORIAL &amp; CIVIC ACTIONS · 국제교류·정책제안 연혁</span>
+      <h3>추모사업과 연계된 국제교류·정책제안 활동</h3>
+      <p class="sec-desc" style="margin:4px 0 12px;">희생자 유해 조사·봉환과 추모공간 조성, 한·일 시민사회 연대를 위해 추진한 현장 조사 및 정책 제안 기록입니다. 국제컨퍼런스 개최 회차와는 별도로 정리했습니다.</p>
       <div class="timeline" style="margin-top:16px;">
         <div class="tl-item in">
           <div class="tl-date">2023. 04. 18 · 부산 서구</div>
@@ -3240,11 +3214,104 @@ header nav#kpPrimaryNav a.active::after {
       </div>
       <p class="rh-note">※ 위 두 활동은 국제컨퍼런스 개최 회차에 포함하지 않고, 협회의 국제교류·정책제안 활동으로 별도 분류했습니다. 상세 보도 링크와 원본 문서는 추가 확보 시 연결합니다.</p>
     </div>
+</section>
+<!-- [SECTION 04: MEMORIAL | 추모사업] END -->
+
+<!-- [SECTION 05: CONFERENCE | 국제컨퍼런스] START -->
+<section id="conference">
+  <div class="sec-head"><small>05. INTERNATIONAL CONFERENCE</small><h2 data-i18n="sec4_title">제1~5회 동북아평화국제컨퍼런스</h2></div>
+
+  <div class="grid-3">
+    <div class="card"><span class="tag">CONFERENCE THEMES · 주요 의제</span><h3>이행기 정의와 한일 시민연대</h3><p>동북아 과거사 청산, 이행기 정의(Transitional Justice), 한·일 시민사회 공동 선언 및 평화도시 조례 제정 논의.</p></div>
+    <div class="card"><span class="tag">RESEARCH · 조사·검증</span><h3>승선자 명부와 역사 기록 검증</h3><p>일본 정부 보관 승선자 명부의 확인, 기록의 누락·불일치 검토, 한·일 연구자 및 시민사회의 공동 조사.</p></div>
+    <div class="card"><span class="tag">HUMAN RIGHTS · 사자인권</span><h3>유해 조사·발굴·봉환과 법제화</h3><p>희생자의 명예와 존엄 회복, 미수습 유해의 조사·발굴·봉환, 사자인권 회복을 위한 특별법 제정 논의.</p></div>
+  </div>
+
+  <div class="kp-stack">
+    <div class="card" id="conference-year-archive">
+      <span class="tag">ANNUAL CONFERENCE ARCHIVE · 연도별 국제컨퍼런스 기록</span>
+      <h3>연도별 동북아평화국제컨퍼런스</h3>
+      <p class="sec-desc" style="margin:6px 0 16px;">연도를 선택하면 해당 연도에 확인되는 국제컨퍼런스 개최 기록을 볼 수 있습니다. 개최 회차가 확인되지 않는 연도는 별도 활동 기록과 혼동하지 않도록 구분했습니다.</p>
+      <div class="ry-tabs conf-year-tabs" role="tablist" aria-label="국제컨퍼런스 연도 선택">
+        <button type="button" class="ry-tab active" data-conf-year="2026" onclick="conferenceYear('2026')" role="tab" aria-selected="true">2026</button>
+        <button type="button" class="ry-tab" data-conf-year="2025" onclick="conferenceYear('2025')" role="tab" aria-selected="false">2025</button>
+        <button type="button" class="ry-tab" data-conf-year="2024" onclick="conferenceYear('2024')" role="tab" aria-selected="false">2024</button>
+        <button type="button" class="ry-tab" data-conf-year="2023" onclick="conferenceYear('2023')" role="tab" aria-selected="false">2023</button>
+        <button type="button" class="ry-tab" data-conf-year="2022" onclick="conferenceYear('2022')" role="tab" aria-selected="false">2022</button>
+        <button type="button" class="ry-tab" data-conf-year="2021" onclick="conferenceYear('2021')" role="tab" aria-selected="false">2021</button>
+      </div>
+
+      <div class="conf-year-panel" id="conf-year-2026" role="tabpanel">
+        <div class="ry-head"><span class="ry-no">제5회</span><span class="ry-meta">2026. 11. 25. 14:00 · 국립일제강제동원역사관 6층 멀티미디어실 · 부산 남구</span></div>
+        <p class="ry-sum">우키시마호 희생자 사자인권 회복과 유해 봉환을 위한 특별법 제정을 주제로 개최된 제5회 동북아평화국제컨퍼런스입니다.</p>
+        <div class="conf-facts"><p><b>주제</b> 우키시마호희생자 사자인권회복 및 유해봉환에 관한 특별법 제정</p><p><b>주최</b> 동북아평화&amp;우키시마호희생자추모협회</p><p><b>후원</b> 부산광역시·부산광역시의회·부산광역시교육청·남구청 등</p><p><b>영상 기록</b> 김영주 공동회장 모두발언, 천부경 낭송, 안수현 교수 지명토론, 우명주 회장 자유토론 등</p></div>
+        <p class="rh-src"><a href="https://www.youtube.com/watch?v=8bJyq9hnioo" target="_blank" rel="noopener">김영주 공동회장 모두발언 영상(2026.11.27 게시) ↗</a></p>
+      </div>
+
+      <div class="conf-year-panel" id="conf-year-2025" role="tabpanel" hidden>
+        <div class="ry-head"><span class="ry-no">제4회</span><span class="ry-meta">2025. 12. 04. 17:00 · 부산광역시의회</span></div>
+        <p class="ry-sum">「8천영령 위령천도인문재 KJ-Peace 운동」을 내걸고 개최된 제4회 동북아평화국제컨퍼런스입니다.</p>
+        <div class="conf-facts"><p><b>행사명</b> 「8천영령 위령천도인문재 KJ-Peace 운동 - 제4회 동북아 평화 국제컨퍼런스」</p><p><b>주최</b> 동북아평화&amp;우키시마호희생자추모협회</p><p><b>확인 상태</b> 관련 유튜브 게시 기록(2025.12.07 업로드)을 개최 확인 단서로 보존합니다. 세부 발제 주제·발제자·참석자 및 원본 영상 URL은 추가 대조가 필요합니다.</p></div>
+        <p class="rh-note">세부 프로그램과 참석자 정보는 확인 자료가 확보되는 대로 보완합니다.</p>
+      </div>
+
+      <div class="conf-year-panel" id="conf-year-2024" role="tabpanel" hidden>
+        <div class="ry-head"><span class="ry-no">제3회</span><span class="ry-meta">2024. 11. 20. · 오후 · 부산광역시의회 2층 회의실</span></div>
+        <p class="ry-sum">우키시마호 희생자의 사자 인권 회복과 미래지향적 한일 역사 재창조를 주제로 열린 제3회 동북아평화국제컨퍼런스입니다.</p>
+        <div class="conf-facts"><p><b>주제</b> 우키시마호 희생자 사자 인권회복과 미래지향적 한일역사 재창조</p><p><b>핵심 의제</b> 과거사 정리, 한일 민간교류·협력, 역사 치유 및 미래지향적 관계 모색</p></div>
+        <p class="rh-src"><a href="https://www.busan.com/view/busan/view.php?code=2024112013442276149" target="_blank" rel="noopener">부산일보 보도(2024.11.20) ↗</a> · <a href="https://n.news.naver.com/mnews/article/082/0001298733" target="_blank" rel="noopener">네이버뉴스 ↗</a></p>
+      </div>
+
+      <div class="conf-year-panel" id="conf-year-2023" role="tabpanel" hidden>
+        <div class="ry-head"><span class="ry-no">별도 안내</span><span class="ry-meta">2023년 · 국제컨퍼런스 개최 회차 미확인</span></div>
+        <p class="ry-sum">현재 확인된 자료에서는 2023년 국제컨퍼런스 개최 회차를 확인하지 못했습니다. 다만 마이즈루 답사보고회와 부산시의회 기자회견·정책 제안 활동은 확인되어, 국제컨퍼런스 회차가 아닌 협회의 추모사업·국제교류 활동으로 분류했습니다.</p>
+        <p><a class="ry-btn" href="#kp-related-activities">2023년 국제교류·정책제안 활동 보기 ↓</a></p>
+      </div>
+
+      <div class="conf-year-panel" id="conf-year-2022" role="tabpanel" hidden>
+        <div class="ry-head"><span class="ry-no">제2회</span><span class="ry-meta">2022. 12. 13. 14:00 · 국립일제강제동원역사관 멀티미디어실</span></div>
+        <p class="ry-sum">한일 민간 평화교류의 의의와 방향을 주제로, 유골 봉환과 유텐지 봉안 유골 반환 추진 등을 논의한 제2회 동북아평화국제컨퍼런스입니다.</p>
+        <div class="conf-facts"><p><b>주제</b> 한일민간평화교류의 의의와 방향</p><p><b>기조연설</b> 김문길 한일문화연구소장</p><p><b>좌장</b> 김낭희 변호사</p><p><b>발표</b> 김영주 회장, 시나다 시게루 회장</p><p><b>주요 의제</b> 유골봉환, 한일민간평화교류, 유텐지 봉안 유골 반환 추진</p></div>
+        <p class="rh-src"><a href="https://www.anewsa.com/detail.php?number=2729473" target="_blank" rel="noopener">아시아뉴스통신(2022.12.14) ↗</a> · <a href="https://www.gukjenews.com/news/articleView.html?idxno=2614608" target="_blank" rel="noopener">국제뉴스(2022.12.14) ↗</a></p>
+      </div>
+
+      <div class="conf-year-panel" id="conf-year-2021" role="tabpanel" hidden>
+        <div class="ry-head"><span class="ry-no">제1회</span><span class="ry-meta">2021. 12. 17. 14:00 · 국립일제강제동원역사관 멀티미디어실(6층)</span></div>
+        <p class="ry-sum">「동북아평화 K-Peace 범국민운동과 부산평화도시 만들기」를 주제로 열린 동북아평화국제학술컨퍼런스 창립포럼입니다.</p>
+        <div class="conf-facts"><p><b>주최</b> 우키시마호폭침한국희생자추모협회</p><p><b>후원</b> 부산광역시·부산광역시의회·부산시교육청</p><p><b>사회·개회</b> 한창기 서부산시민협의회 사무처장 사회, 안명석 부회장 개회선언</p><p><b>대표인사·시낭송</b> 최옥주 공동대표 대표인사, 김태경 시사위문화예술회 3대 회장 시낭송</p><p><b>좌장</b> 정창식 동의대학교 명예교수</p><p><b>발제 1</b> 김문길 교수 — 우키시마마루 폭침은 조선인의 학살이다</p><p><b>발제 2</b> 히로세 유이치 교수 — 동북아평화를 위장한 일제하 광산개발에 대한 강제징용·징병 역사와 한일 과제</p><p><b>발표 3</b> 김영주 공동회장 — 동북아평화를 위한 K-Peace 범국민운동의 의미와 목적</p><p><b>기타</b> 자유토론 및 폐회</p></div>
+        <p class="rh-src">출처: 동북아평화국제학술컨퍼런스 창립포럼 자료집(협회 소장) · <a href="assets/gallery/conf1-01.jpg" target="_blank" rel="noopener">자료집 표지 보기 ↗</a></p>
+      </div>
+    </div>
+
+
 
     <div class="card">
       <span class="tag">CONFERENCE SCOPE · 주요 연구·활동 분야</span>
       <h3>동북아평화국제컨퍼런스 주요 분야</h3>
       <div class="kp-chips"><span class="kp-chip">전범역사 및 동북아평화역사 국제대회</span><span class="kp-chip">동북아인문학 연구</span><span class="kp-chip">동북아문화 및 경제권 공존과 공동번영</span><span class="kp-chip">한일민간평화교류</span><span class="kp-chip">사자인권 회복</span><span class="kp-chip">유해 조사·발굴·봉환</span></div>
+    </div>
+    <div class="conference-related-records" style="margin-top:24px;">
+      <div class="sec-head" style="margin-bottom:14px; border-bottom-width:1px;">
+        <small>RELATED RECORDS · 국제컨퍼런스 연계 자료</small>
+        <h3 style="font-size:1.2rem; color:var(--navy);">학술회의 본 행사와 구분해 보존하는 추모·문화 기록</h3>
+      </div>
+      <p class="sec-desc" style="margin:0 0 14px;">아래 두 영상은 국제컨퍼런스의 발표·토론 자료가 아닙니다. 협회의 평화·역사 활동과 맞닿아 있는 공동 추모의식 및 추모문화 기록으로, 국제컨퍼런스 영역의 연계 자료에 별도 수록합니다.</p>
+      <div class="grid-2">
+    <div class="card" style="border-left:4px solid #0f766e;">
+      <span class="tag">RELATED MEMORIAL RECORD · 종교 간 연대·공동 추모 자료</span>
+      <h3>제16회 합동 추모 위령제 — 4대 종단 공동 추모의식 (2026)</h3>
+      <p>국제컨퍼런스의 발표·토론 영상은 아니지만, 2026년 8월 24일 우키시마호 침몰 81주기를 맞아 부산 국립일제강제동원역사관 추모탑 앞에서 봉행된 제16회 합동 추모 위령제의 기록 영상입니다. 불교의 천도재와 금강경 독송, 천주교·기독교의 기도, 천도교의 위령문 낭독 등 네 종단의 의례가 하나의 추모 자리에서 이어졌다는 점에서 종교 간 연대와 시민 추모문화의 자료로 별도 보존합니다.</p>
+      <a class="ry-btn" href="https://www.youtube.com/watch?v=IQpoHHjZ-5M" target="_blank" rel="noopener noreferrer">제16회 위령제 영상 보기 ↗</a>
+      <p class="rh-note">자료 분류: 제16회 추모위령제 현장 기록 · 국제컨퍼런스 본 행사와 구분한 종교·추모문화 연계 자료 · 영상 게시일 2026. 12. 24.</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--gold, #b89452);">
+      <span class="tag">RELATED CULTURAL RECORD · 추모문화·세대기억 연계 자료</span>
+      <h3>「1945~2023 고향의 봄」 — 제13회 합동위령제 특별공연</h3>
+      <p>국제컨퍼런스 발표 영상은 아니지만, 우키시마호 희생자 추모와 평화교육의 문화예술 기록으로 함께 보존합니다. 2023년 8월 24일 제13회 합동위령제의 피날레에서 월드엔젤피스예술단(단장 김충석)의 정태희 및 어린이·청소년 단원들이 「고향의 봄」을 합창했습니다. 공연 영상은 2023년 8월 25일 어울림공감TV에 게시됐습니다.</p>
+      <a class="ry-btn" href="https://www.youtube.com/watch?v=504G4Q0KqhQ" target="_blank" rel="noopener noreferrer">특별공연 영상 보기 ↗</a>
+      <p class="rh-note">자료 분류: 제13회 추모위령제 공연 기록 · 국제컨퍼런스 본 행사 영상과 구분한 연계 문화자료</p>
+    </div>
+      </div>
     </div>
   </div>
 </section>
@@ -4216,6 +4283,37 @@ const ARCHIVE_DATA = [
     {"id":"2023-RITE-006","cat":"MEDIA","mediaType":"NEWS","title":"부산일보 디지털 아카이브 — 2023년 8월 24일 추모평화재 현장 사진","summary":"부산일보 ‘마지막 항해’ 디지털 아카이브에 수록된 2023년 8월 24일 국립일제강제동원역사관 추모공원 현장 사진 2건. 사진 설명은 광복 78주년 우키시마호 희생자 추모평화재와 합동위령제·추모식 현장을 기록한다.","date":"2023-08-24","source":"부산일보 디지털 아카이브 ‘마지막 항해’ · 이재찬 기자","lang":"KO","url":"https://ukishima.busan.com/pages/film3.php","fullText":"자료명: 부산일보 디지털 아카이브 ‘마지막 항해’ 현장 사진\n촬영·사진 제공 표기: 이재찬 기자 / 부산일보DB\n사진 설명: 24일 부산 국립일제강제동원역사관 추모공원에서 열린 광복 78주년 우키시마호 희생자 추모평화재의 합동위령제 및 추모식\n수록: 해당 페이지 사진 항목 23·24\n자료 성격: 언론사 디지털 아카이브에 수록된 현장 사진. 사진 설명의 ‘8천영령’ 표현은 행사 명칭·추모 측 표현으로 보존하며 확정 통계로 해석하지 않는다."},
     {"id":"2023-RITE-007","cat":"MEDIA","mediaType":"SNS","title":"한국자유총연맹 — 광복 78주년 우키시마호 희생자 추모평화제 참석 기록","summary":"한국자유총연맹 자유게시판에 게시된 2023년 8월 24일 제13회 추모평화제 참석 관련 단체 기록. 행사 참여 사실을 보완하는 자료로 연결한다.","date":"2023-08-24","source":"한국자유총연맹 자유게시판","lang":"KO","url":"http://www.koreaffbb.or.kr/bbs/board.php?bo_table=free_board&wr_id=26260","fullText":"자료명: 광복 78주년 우키시마호 희생자 추모평화제 참석\n기록 주체: 한국자유총연맹\n게시일: 2023년 8월 24일(제공된 검색 결과 기준)\n자료 성격: 행사 참석 관련 단체 게시 기록. 현재 웹 열람 도구에서 원문 본문을 직접 재확인하지 못했으므로 세부 참석자·활동 내용은 게시물 원문을 통해 확인할 필요가 있다."},
     {"id":"2023-RITE-008","cat":"MEDIA","mediaType":"NEWS","title":"행안부, 우키시마호 유족 DNA 조사 나서","summary":"부산일보 2023년 10월 11일 후속 보도. 8월 부산 추모공원에서 열린 광복 78주년 추모평화재 현장 사진을 함께 게재하고, 유족 DNA 조사와 유해 신원 확인·봉환 대비 조치를 보도했다.","date":"2023-10-11","source":"부산일보 · 이승훈 기자","lang":"KO","url":"https://www.busan.com/view/busan/view.php?code=2023101118481003383","fullText":"기사명: 행안부, ‘우키시마’ 유족 DNA 조사 나서\n기자: 이승훈\n입력: 2023년 10월 11일 18:52\n기사 사진 설명: 지난 8월 부산 국립일제강제동원역사관 추모공원에서 광복 78주년 우키시마호 희생자 추모평화재가 열려 8천영령 합동위령제와 추모식을 하고 있다.\n기사 내용: 행정안전부의 유족 유전자 검사 착수, 유해 신원 확인 및 봉환 대비 조치 등을 보도.\n주의: 기사에 실린 사진은 행사 현장을 보완 확인하는 자료이며, 사진 속 모든 인물의 신원이나 전체 식순을 확인하는 근거는 아니다."}
+
+    ,
+    {
+      id: "2023-RITE-013-VIDEO-02",
+      cat: "MEM",
+      mediaType: "YOUTUBE",
+      title: "제13회 특별공연 「1945~2023 고향의 봄」 — 월드엔젤피스예술단",
+      summary: "2023년 8월 24일 제13회 우키시마호 희생자 합동위령제의 마지막을 장식한 특별 추모공연 영상입니다. 김충석 단장이 이끄는 월드엔젤피스예술단의 정태희 및 어린이·청소년 단원들이 「고향의 봄」을 함께 노래했으며, 영상은 8월 25일 어울림공감TV에 게시됐습니다.",
+      date: "2023-08-25",
+      source: "유튜브 · 어울림공감TV",
+      lang: "KO",
+      url: "https://www.youtube.com/watch?v=504G4Q0KqhQ",
+      fullText: [
+        "[제13회 우키시마호 희생자 합동위령제 특별공연 영상 기록]",
+        "■ 공연명: 1945~2023 고향의 봄",
+        "■ 행사명: 2023 광복 78주년 제13회 우키시마호 희생자 합동위령제 특별공연",
+        "■ 공연일: 2023년 8월 24일",
+        "■ 영상 게시일: 2023년 8월 25일",
+        "■ 장소: 부산 남구 대연동 국립일제강제동원역사관 추모비 앞",
+        "■ 주최·주관: 동북아평화&우키시마호희생자추모협회",
+        "■ 후원: 부산광역시·부산광역시의회·부산 남구청·남구의회",
+        "■ 출연: 월드엔젤피스예술단(단장 김충석), 정태희 및 어린이·청소년 단원",
+        "■ 영상 채널: 어울림공감TV",
+        "■ 영상 URL: https://www.youtube.com/watch?v=504G4Q0KqhQ",
+        "",
+        "공연은 제13회 합동위령제의 마지막 피날레를 장식했습니다. 어린이·청소년 단원들이 부른 「고향의 봄」을 통해 고향으로 돌아가려다 희생된 이들을 기억하고, 추모의 기억을 다음 세대와 나누는 문화예술 기록으로 보존합니다.",
+        "",
+        "※ 영상 설명란의 행사·출연 정보에 근거해 등록했습니다. 공연의 의미에 관한 마지막 문장은 아카이브 편집 설명이며, 별도의 공식 발언으로 인용한 것이 아닙니다."
+      ].join("\n"),
+      videoGroup: "rite"
+    }
 ];
 let currentDoc = null;
 let curMediaTab = 'ALL';
@@ -5102,6 +5200,19 @@ html.kp-day .kp-btn.kp-snd{animation:none}
 html.kp-day #kpFl{animation:pulse 3.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){html.kp-day #kpFl{animation:none}}
 </style><script>
+/* 연도별 국제컨퍼런스 탭 */
+function conferenceYear(year){
+  document.querySelectorAll('#conference .conf-year-panel').forEach(panel => {
+    const active = panel.id === 'conf-year-' + year;
+    panel.hidden = !active;
+    panel.style.display = active ? 'block' : 'none';
+  });
+  document.querySelectorAll('#conference [data-conf-year]').forEach(button => {
+    const active = button.getAttribute('data-conf-year') === year;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+}
 /* 연도별 위령제 탭 */
 function riteYear(code){
   document.querySelectorAll('.ry-panel').forEach(p => p.style.display = (p.id === 'ry-' + code) ? 'block' : 'none');
@@ -5118,6 +5229,7 @@ function riteOpenArchive(){
   if (typeof setMediaTab === 'function') setMediaTab('ALL'); else if (typeof renderTable === 'function') renderTable();
 }
 riteYear('2026');
+conferenceYear('2026');
 </script>
 
 <style id="kp-extras-css">
@@ -6279,7 +6391,7 @@ body:not(.dark):not(.kp-dark) section:not(#home) table tbody tr:nth-child(even)>
   "use strict";
   if (typeof ARCHIVE_DATA === "undefined") return;
   /* 신규 후보를 기존 자료 DB에 병합하되, 동일 YouTube 영상 ID는 한 번만 등록 */
-  var extraItems = [{"id":"2026-RITE-016-VIDEO","cat":"MEM","mediaType":"YOUTUBE","title":"제16회 우키시마호 희생자 합동 추모 위령제 현장 영상 (2026. 8. 24)","summary":"2026년 8월 24일 부산 남구 국립일제강제동원역사관 추모탑 앞에서 봉행된 제16회 우키시마호 희생자 합동 추모 위령제의 현장 영상 기록입니다. 4대 종단 합동 추모의식과 희생자 추모 현장을 확인할 수 있도록 협회가 제공한 유튜브 영상 링크를 등록했습니다.","date":"2026-08-24","source":"동북아평화&우키시마호희생자추모협회 제공 유튜브 영상","lang":"KO","url":"https://youtu.be/IQpoHHjZ-5M","fullText":"[제16회 추모 위령제 현장 영상 기록]\n■ 행사명: 제16회 우키시마호 희생자 합동 추모 위령제\n■ 행사일: 2026년 8월 24일\n■ 장소: 부산 남구 국립일제강제동원역사관 추모탑 앞\n■ 주관: 동북아평화&우키시마호희생자추모협회\n■ 후원: 부산광역시\n■ 기록: 협회가 제공한 유튜브 현장 영상 링크\n■ 영상 URL: https://youtu.be/IQpoHHjZ-5M\n\n본 항목은 제16회 추모 위령제의 영상 자료를 언론보도 자료실에서 검색·열람할 수 있도록 등록한 것입니다. 영상의 세부 식순·발언·참석자 등은 실제 영상에 나타나는 내용에 따라 확인하며, 확인되지 않은 정보는 임의로 덧붙이지 않습니다.","videoGroup":"rite"},
+  var extraItems = [{"id":"2026-RITE-016-VIDEO","cat":"MEM","mediaType":"YOUTUBE","title":"[제16회] 2026 우키시마호 희생자 합동 추모 위령제 — 침몰 81주기·4대 종단 공동 추모의식","summary":"동북아평화&우키시마호희생자추모협회 공식 유튜브 채널이 2026년 12월 24일 게시한 제16회 합동 추모 위령제 현장 기록입니다. 2026년 8월 24일 부산 국립일제강제동원역사관 추모탑 앞에서 봉행된 행사로, 불교·천주교·기독교·천도교 네 종단이 함께한 공동 추모의식을 기록합니다.","date":"2026-12-24","source":"동북아평화&우키시마호희생자추모협회 공식 유튜브 채널","lang":"KO","url":"https://www.youtube.com/watch?v=IQpoHHjZ-5M","fullText":"[제16회 우키시마호 희생자 합동 추모 위령제 영상 기록]\n■ 영상 제목: [제16회] 2026 우키시마호 희생자 합동 추모 위령제｜침몰 81주기·4대 종단 합동 추모의식\n■ 채널: 동북아평화&우키시마호추모협회\n■ 영상 게시일: 2026년 12월 24일\n■ 행사명: 제16회 우키시마호 희생자 합동 추모 위령제\n■ 행사일: 2026년 8월 24일\n■ 장소: 부산광역시 남구 국립일제강제동원역사관 추모탑 앞\n■ 주관: 동북아평화&우키시마호희생자추모협회\n■ 후원: 부산광역시\n■ 추모 의미: 1945년 8월 24일 우키시마호 침몰 81주기 희생자 합동 추모\n\n[4대 종단 공동 추모의식 — 영상 설명란에 기재된 내용]\n① 불교: 천도재 봉행 및 금강경 독송. 희생자들의 극락왕생과 영면을 기원하는 의식으로 소개됨.\n② 천주교: 김계춘 신부의 기도와 추모 의식.\n③ 기독교: 정영진 목사의 기도와 추모 의식.\n④ 천도교: 박차귀 부산시교구장의 「우키시마호 희생동포 위령문」 낭독. 예암 고봉섭 부산시교구 교화부장의 집례로 심고, 청수봉전, 주문 3회 병송, 위령문 낭독, 마치는 심고 순으로 진행된 것으로 설명됨. 성강현 대동교구장과 부산·대구지역 교인들도 함께한 것으로 기록됨.\n\n[역사적 쟁점과 자료 이용 유의]\n영상 설명란에 등장하는 ‘8,000여 명’은 협회 측의 추산·추모 표현으로, 확정된 승선자 또는 희생자 통계와 구분해야 함. 실제 승선자와 희생자 규모, 사고 경위 및 침몰 원인은 명부·정부 자료·생존자와 유족 증언 등 관련 사료를 통해 계속 검증해야 할 과제임.\n\n[아카이브 편집 안내]\n본 자료는 협회가 게시한 행사 기록 영상과 영상 설명란의 정보를 정리한 것입니다. 종단별 의례의 세부 순서와 참석자 직함은 설명란에 기재된 기록을 옮긴 것이며, 실제 영상 장면 및 발언과는 구분해 참고합니다. 영상 URL: https://www.youtube.com/watch?v=IQpoHHjZ-5M","videoGroup":"rite"},
 {"id": "2025-RITE-015-VIDEO", "cat": "MEM", "mediaType": "YOUTUBE", "title": "제15회 우키시마호 희생자 진혼위령제 추모식 — 광복 80주년·한일 국교정상화 60주년 (2025)", "summary": "2025년 8월 25일 국립일제강제동원역사관 추모공원에서 열린 제15회 위령제 전체 현장 기록(1시간 24분 20초). 실제 식순·발언자·공연·천도재 협의 경과를 확인할 수 있습니다.", "date": "2025-08-25", "source": "환희통신TV 현장 전체 영상(2025. 8. 26. 게시)", "lang": "KO", "url": "https://www.youtube.com/watch?v=BMwIe1jIVeI", "fullText": "제15회 우키시마호 희생자 진혼위령제 및 추모식 전체 현장 영상. 2025년 8월 25일 개최. 사전 헌화와 고려순 부산 아코디언 원장 연주, 남광 김영주 헌시, 최상기 개회 선언, 최옥주 내빈 소개, 박헌중 경과보고, 김영주 대회사, 김문길 추모사, 서정모 부산시 총무과장 축사 대독, 김창주 진혼 제문, 윤원순 원장 외 2인 살풀이, 박희동 평화 선언문, 참석자 합창 등을 기록. 영상 진행 멘트에서 부산해군군악대는 사령부 사정으로 불참했다고 안내됨. 행사 경과보고에는 2025년 8월 22일 문수사 지원 스님과 2026년부터 천도재를 함께 봉행하기로 협의한 내용이 포함됨.", "videoGroup": "rite"}, {"id": "2024-CONF-03-PART1-VIDEO", "cat": "CONF", "mediaType": "YOUTUBE", "title": "제3회 동북아평화국제컨퍼런스 1부 (2024)", "summary": "우키시마호 희생자 사자인권 회복과 UN 이행기 정의 등을 주제로 열린 제3회 국제컨퍼런스 1부 영상입니다.", "date": "2024-11-20", "source": "협회 국제컨퍼런스(제공된 후보 목록)", "lang": "KO", "url": "https://www.youtube.com/watch?v=pxRDM2NEJ5c", "fullText": "제3회 동북아평화국제컨퍼런스 1부 영상. 2부 영상은 별도 URL이 확인되지 않아 추가하지 않았습니다.", "videoGroup": "conference"}, {"id": "2026-KB-UKISHIMA-KO-01", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "우키시마호, 우리가 기억할 이야기 (2026) · 한국어", "summary": "서경덕 교수 기획, 배우 류승룡 내레이션으로 사건의 배경과 진상규명·유해 수습 과제를 소개하는 외부 제작 영상입니다.", "date": "2026-06", "source": "서경덕 교수·KB금융그룹 캠페인", "lang": "KO", "url": "https://youtu.be/3yItnu-k2Nw", "fullText": "외부 제작 역사 소개 영상. 협회 공식 행사 영상이 아니라 관련 역사자료로 분류합니다. 제공된 후보 목록에 기재된 제작 설명을 반영했습니다.", "videoGroup": "history"}, {"id": "2026-KB-UKISHIMA-EN-01", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "우키시마호, 우리가 기억할 이야기 (2026) · 영어", "summary": "한국어판과 같은 캠페인의 영어 영상입니다.", "date": "2026-06", "source": "서경덕 교수·KB금융그룹 캠페인", "lang": "EN", "url": "https://youtu.be/0OgnSLMBGbs", "fullText": "외부 제작 역사 소개 영상의 영어판. 협회 공식 행사 영상과 구분해 관련 역사자료로 분류합니다.", "videoGroup": "history"}, {"id": "2026-KB-MAIZURU-KO-02", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "마이즈루가 기억하는 그날의 역사 (2026) · 한국어", "summary": "마이즈루 사고 해역과 추모공원·위령비·현지 추모 활동을 조명하는 외부 제작 현장 기록 영상입니다.", "date": "2026-08", "source": "서경덕 교수·KB금융그룹 캠페인", "lang": "KO", "url": "https://www.youtube.com/watch?v=xuF_ZDJDrA8", "fullText": "외부 제작 현장 기록 영상. 마이즈루 현장답사 참고자료로 분류하며 협회 공식 답사 영상과 구분합니다.", "videoGroup": "maizuru"}, {"id": "2026-KB-MAIZURU-EN-02", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "마이즈루가 기억하는 그날의 역사 (2026) · 영어", "summary": "마이즈루 현장 기록 캠페인의 영어 영상입니다.", "date": "2026-08", "source": "서경덕 교수·KB금융그룹 캠페인", "lang": "EN", "url": "https://www.youtube.com/watch?v=Pu8C_ikFx2c", "fullText": "외부 제작 현장 기록 영상의 영어판. 협회 공식 답사 영상과 구분해 관련 역사자료로 분류합니다.", "videoGroup": "maizuru"}, {"id": "2026-KB-RETURN-KO-03", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "우키시마호, 아직 끝나지 않은 귀향 (2026) · 한국어", "summary": "도쿄 유텐지 유골 안치 현황과 마이즈루 시민들의 추모 활동, 유족들의 유해 봉환 염원을 다루는 외부 제작 영상입니다.", "date": "2026-11", "source": "서경덕 교수·KB금융그룹 캠페인", "lang": "KO", "url": "https://youtu.be/i9xKvrKAEe8", "fullText": "외부 제작 캠페인 영상. 유텐지 유골과 유해 봉환 문제를 다루는 참고자료로 분류합니다.", "videoGroup": "remains"}, {"id": "2026-KB-RETURN-EN-03", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "우키시마호, 아직 끝나지 않은 귀향 (2026) · 영어", "summary": "유해 봉환 캠페인의 영어 영상입니다.", "date": "2026-11", "source": "서경덕 교수·KB금융그룹 캠페인", "lang": "EN", "url": "https://youtu.be/au7Lc-z9sks", "fullText": "외부 제작 캠페인 영상의 영어판. 유텐지 유골과 유해 봉환 문제를 다루는 참고자료로 분류합니다.", "videoGroup": "remains"}, {"id": "1996-KBS-SPECIAL-VIDEO", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "KBS 일요스페셜 — 귀국선 우키시마, 부산을 향하지 않았다 (1996 방송)", "summary": "1996년 KBS 일요스페셜에서 방송된 우키시마호 관련 역사 다큐멘터리 영상입니다.", "date": "1996", "source": "KBS 일요스페셜 · KBS 히스토리 채널 재게시", "lang": "KO", "url": "https://www.youtube.com/watch?v=hcG6XN_p8T0", "fullText": "1996년 방송된 KBS 일요스페셜 다큐멘터리의 유튜브 재게시 영상. 당시 방송의 설명과 이후 확인된 자료·연구는 구분해 참고하도록 안내합니다.", "videoGroup": "history"}, {"id": "2024-SBS-UKISHIMA-NEWS", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "SBS 8뉴스 — 우키시마호 승선자 명부 15권 확인 보도", "summary": "일본 정부가 승선자 명부가 사라졌다고 설명해 온 가운데 관련 명부 15권의 존재가 확인된 경위와 진상규명 과제를 다룬 SBS 보도 영상입니다.", "date": "2024", "source": "SBS 뉴스", "lang": "KO", "url": "https://www.youtube.com/watch?v=Z56Re3gzd7k", "fullText": "SBS 8뉴스의 우키시마호 관련 보도. 승선자 명부 자료의 존재 및 공개 문제를 다룹니다. 보도 내용은 당시 취재 시점의 설명이며 명부 원본의 구성·중복 여부 등은 별도 자료 대조가 필요합니다.", "videoGroup": "remains"}, {"id": "2023-KBS-MASS-GRAVE", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "KBS — 우키시마호 희생자 집단매장지 현장 확인 보도", "summary": "일본 마이즈루 현지에서 우키시마호 희생자 집단 매장지로 추정되는 장소와 현지 증언을 취재한 KBS 보도입니다.", "date": "2023", "source": "KBS 뉴스", "lang": "KO", "url": "https://www.youtube.com/watch?v=tIVd9ZRc0rI", "fullText": "KBS의 마이즈루 현장 취재 영상. 희생자 매장지로 추정되는 장소와 현지 증언을 소개합니다. 장소의 성격과 매장 규모에 관한 내용은 영상 속 취재·증언의 표현과 확정된 조사 결과를 구분해 읽어야 합니다.", "videoGroup": "maizuru"}, {"id": "KBS-HISTORY-UKISHIMA", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "KBS 역사저널 그날 — 우키시마호 사건과 풀리지 않은 의문", "summary": "우키시마호 사건의 역사적 배경과 주요 쟁점을 대중 역사 프로그램 형식으로 소개하는 KBS 영상입니다.", "date": "", "source": "KBS", "lang": "KO", "url": "https://www.youtube.com/watch?v=GO4Yzs0SOBI", "fullText": "KBS 역사 프로그램의 우키시마호 관련 영상 후보입니다. 구체적인 방송일과 세부 구성은 원본 영상에서 추가 확인이 필요합니다.", "videoGroup": "history"}, {"id": "2024-JP-DIET-QUESTION", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "일본 참의원 질의 — 우키시마호 명부·유해 반환 문제", "summary": "일본 참의원 후생노동위원회에서 우키시마호 관련 승선자 명부와 유해 반환 문제를 제기한 국회 질의 영상입니다.", "date": "2024", "source": "일본 참의원 / 구라바야시 아키코 의원", "lang": "JA", "url": "https://www.youtube.com/watch?v=C1FVWnWHOhY", "fullText": "일본 참의원 후생노동위원회에서 우키시마호 관련 자료와 유해 반환 문제를 다룬 질의 영상입니다. 일본 내 의회에서 제기된 문제와 정부 답변을 확인할 수 있는 1차 의정 기록으로 분류합니다.", "videoGroup": "remains"}, {"id": "2024-NOHATETV-OMARAIL", "cat": "MEDIA", "mediaType": "YOUTUBE", "title": "NoHateTV — 오마 철도와 우키시마호 사건 현장 취재", "summary": "아오모리현 시모키타반도의 철도·군사시설 건설과 조선인 노동 동원 문제를 우키시마호 사건과 연결해 다룬 일본어 현장 취재 영상입니다.", "date": "2024", "source": "NoHateTV", "lang": "JA", "url": "https://www.youtube.com/watch?v=32P3YLkSPdQ", "fullText": "일본어 현장 취재 영상. 시모키타반도 오마 철도 및 군사시설 건설과 조선인 노동 동원 문제를 우키시마호 사건의 배경과 연결해 다룹니다. 제작자의 해석과 확인된 사료는 구분해 참고해야 합니다.", "videoGroup": "history"}, {"id": "2009-JP-MEMORIAL-GATHERING", "cat": "MEM", "mediaType": "YOUTUBE", "title": "일본 마이즈루 — 우키시마마루 순난 64주년 추도집회 (2009)", "summary": "일본 현지 ‘우키시마마루 순난자를 추도하는 모임’이 주관한 64주년 추도집회 현장 기록입니다. 마이즈루 순난의 비 공원에서 열린 추모 행사의 분위기와 참석자들을 확인할 수 있습니다.", "date": "2009-08-24", "source": "浮島丸殉難者を追悼する会 관련 현장 기록 · Kiichi Saito", "lang": "JA", "url": "https://www.youtube.com/watch?v=TUexg7OfgCo", "fullText": "2009년 8월 24일 마이즈루시 사바카의 ‘순난의 비 공원’에서 열린 우키시마마루 순난 64주년 추도집회 기록. 영상 게시자는 Kiichi Saito이며, 일본 추모모임이 이어 온 연례 추도활동을 보여주는 현장 영상으로 별도 분류합니다.", "videoGroup": "japan"}, {"id": "2017-JP-MEMORIAL-DANCE", "cat": "MEM", "mediaType": "YOUTUBE", "title": "일본 마이즈루 — 우키시마마루 순난 72주년 추도집회 한국 전통 추모무용 (2017)", "summary": "2017년 일본 마이즈루 추도집회에서 한국 전통무용예술단이 공연한 추모무용 기록입니다.", "date": "2017-08-24", "source": "浮島丸殉難者を追悼する会 추도집회 관련 기록", "lang": "KO", "url": "https://www.youtube.com/watch?v=9WiJ_WjCvDA", "fullText": "2017년 마이즈루 우키시마마루 순난 72주년 추도집회에서 한국 전통무용예술단이 선보인 추모무용 영상. 일본 현지 추도집회 관련 영상으로 분류하며, 공식 단체 채널의 직접 업로드 여부와는 구분합니다.", "videoGroup": "japan"}, {"id": "2017-JP-MEMORIAL-SCHOOL", "cat": "MEM", "mediaType": "YOUTUBE", "title": "일본 마이즈루 — 우키시마마루 순난 72주년 추도집회 교토조선중고급학교 공연 (2017)", "summary": "교토조선중고급학교 학생들이 마이즈루 추도집회에서 참여한 공연 기록입니다.", "date": "2017-08-24", "source": "浮島丸殉難者を追悼する会 추도집회 관련 기록", "lang": "KO", "url": "https://www.youtube.com/watch?v=ooMc3WGSZQo", "fullText": "2017년 마이즈루 우키시마마루 순난 72주년 추도집회에서 교토조선중고급학교 학생들이 참여한 공연 기록. 일본 추도집회의 연대·문화행사 기록으로 분류합니다.", "videoGroup": "japan"}, {"id": "2023-JP-MEMORIAL-78", "cat": "MEM", "mediaType": "YOUTUBE", "title": "일본 마이즈루 — 우키시마마루 순난 78주년 추도집회 (2023)", "summary": "2023년 8월 24일 일본 마이즈루에서 열린 78주년 추도집회 현장 영상입니다. 일본 추모모임의 연례 추도활동을 기록합니다.", "date": "2023-08-24", "source": "浮島丸殉難者を追悼する会 추도집회 기록", "lang": "JA", "url": "https://www.youtube.com/watch?v=_xYxKKZuI6k", "fullText": "2023년 마이즈루 우키시마마루 순난 78주년 추도집회 현장 영상. 추도사·헌화 등 집회 진행 기록을 담은 영상으로, 일본 현지 추모모임 관련 자료에 별도 편성합니다.", "videoGroup": "japan"}, {"id": "2024-JP-MEMORIAL-79-SONG", "cat": "MEM", "mediaType": "YOUTUBE", "title": "일본 마이즈루 — 우키시마마루 순난 79주년 추도집회 추도곡 합창 (2024)", "summary": "2024년 추도집회에서 교토조선중고급학교 학생들이 추도곡을 합창한 영상입니다.", "date": "2024-08-24", "source": "浮島丸殉難者を追悼する会 추도집회 기록", "lang": "JA", "url": "https://www.youtube.com/watch?v=iM0hzx9DXkI", "fullText": "2024년 마이즈루 79주년 추도집회에서 교토조선중고급학교 학생들이 부른 추도곡 합창 영상. 일본 추도모임 연례 행사 관련 기록으로 분류합니다.", "videoGroup": "japan"}, {"id": "2024-JP-MEMORIAL-79-DANCE", "cat": "MEM", "mediaType": "YOUTUBE", "title": "일본 마이즈루 — 우키시마마루 순난 79주년 추도집회 추모무용 (2024)", "summary": "2024년 추도집회에 참석한 한국 측 교사들이 봉헌한 진혼무 공연 기록입니다.", "date": "2024-08-24", "source": "浮島丸殉難者を追悼する会 추도집회 기록", "lang": "KO", "url": "https://www.youtube.com/watch?v=nfoSqLHPPrI", "fullText": "2024년 마이즈루 79주년 추도집회에서 한국 측 방문단이 봉헌한 추모무용 영상. 일본 현지 추도집회와 한·일 민간 교류의 기록으로 별도 분류합니다.", "videoGroup": "japan"}, {"id": "2025-JP-MEMORIAL-80", "cat": "MEM", "mediaType": "YOUTUBE", "title": "일본 마이즈루 — 우키시마마루 순난 80주년 추도집회 (2025)", "summary": "일본 추모모임 공식 홈페이지의 80주년 추도집회 기록 페이지에 연결된 영상입니다. 추도곡 합창과 현장 분위기를 담은 기록입니다.", "date": "2025-08-24", "source": "浮島丸殉難者を追悼する会 80周年追悼集会 기록 페이지", "lang": "JA", "url": "https://www.youtube.com/watch?v=BFVIZkN9Ucs", "fullText": "일본 ‘浮島丸殉難者を追悼する会’의 80주년 추도집회 기록 페이지에 삽입된 영상. 2025년 8월 24일 마이즈루에서 열린 80주년 집회 중 추도곡 ‘はまなすの花咲きそめて’ 합창 장면과 관련된 영상으로 분류합니다.", "videoGroup": "japan"}];
   var known = new Set(ARCHIVE_DATA.filter(function(x){return x.mediaType==="YOUTUBE";}).map(function(x){
     var m=(x.url||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);return m?m[1]:null;
