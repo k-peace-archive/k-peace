@@ -6840,17 +6840,45 @@ window.addEventListener('hashchange',reveal);render();reveal();
 </script>
 <script id="kp591-gallery">(()=>{
 const body=document.body,  base='https://ukishimamaru.org/';
-const groups={R:[],M:[],C:[]};
-for(const g of GALLERY_ITEMS){
- const name=g.src.split('/').pop(),n=Number(name.match(/(\d+)\.jpg$/i)?.[1]);
- const type=g.cat.startsWith('01_')?'R':g.cat.startsWith('03_')&&n<=24?'M':g.cat.startsWith('04_')&&/CONF0[34]|conf_202611/.test(name)&&n<=19?'C':'';
- if(!type)continue;
- const year=type==='R'?name.slice(0,4):type==='M'?'2023':name.includes('202611')?'2026':name.slice(0,4);
- const title={R:['부산 추모위령제','釜山追悼慰霊祭','Busan memorial'],M:['마이즈루 현장 답사','舞鶴現地調査','Maizuru visit'],C:['동북아평화 국제컨퍼런스','国際会議','Peace conference']}[type];
- const rel=[g.src,g.alt].filter(Boolean),online=rel.map(x=>base+x);
- const urls=[...new Set((rel.concat(online)).map(u=>new URL(u,location.href).href))];
- groups[type].push({urls,name,year,title})
+// === [K-PEACE AUTO-SLIDE RULE START] ===
+// ※ 갤러리 원본(GALLERY_ITEMS)은 건드리지 않고, 자동 넘김에서만 제외/선별합니다.
+const SLIDE_EXCLUDE_RE = /conf_2026/i; // 리셉션 사진(conf_202611 등) 전면 차단 ('2026-CONF'는 통과)
+const SLIDE_EXCLUDE_FILES = new Set([
+  // 추가로 자동 넘김에서 빼고 싶은 파일명이 있으면 아래처럼 한 줄씩 추가하세요:
+  // '2026-CONF05-040.jpg',
+]);
+
+const groups = { R: [], M: [], C: [] };
+for (const g of GALLERY_ITEMS) {
+  if (!g || !g.src) continue;
+  const cat = String(g.cat || '');
+  const name = g.src.split('/').pop();
+  if (SLIDE_EXCLUDE_RE.test(g.src) || SLIDE_EXCLUDE_RE.test(g.alt || '') || SLIDE_EXCLUDE_FILES.has(name)) {
+    continue;
+  }
+
+  const n = Number(name.match(/(\d+)\.jpe?g$/i)?.[1]);
+  const isR = cat.startsWith('01_');
+  const isM = cat.startsWith('03_') && n <= 24;
+  const isC = cat.startsWith('04_') && (
+    (/CONF0[34]/i.test(name) && n <= 19) ||
+    /^2026-CONF05-\d+\.jpe?g$/i.test(name)
+  );
+  const type = isR ? 'R' : isM ? 'M' : isC ? 'C' : '';
+  if (!type) continue;
+
+  const year = type === 'M' ? '2023' : (name.match(/^(20\d{2})/)?.[1] || name.slice(0, 4));
+  const title = {
+    R: ['부산 추모위령제', '釜山追悼慰霊祭', 'Busan memorial'],
+    M: ['마이즈루 현장 답사', '舞鶴現地調査', 'Maizuru visit'],
+    C: ['동북아평화 국제컨퍼런스', '国際会議', 'Peace conference']
+  }[type];
+  const rel = [g.src, g.alt].filter(Boolean);
+  const online = rel.map(x => base + x);
+  const urls = [...new Set(rel.concat(online).map(u => new URL(u, location.href).href))];
+  groups[type].push({ urls, name, year, title });
 }
+// === [K-PEACE AUTO-SLIDE RULE END] ===
 const themes={home:'RMC',about:'CRMRC',history:'M',rite:'R',memorial:'RMR',conference:'C',gallery:'MCR',archive:'CMRCM',notice:'RCMCR',sns:'CRCM',support:'RRM',japan:'M'};
 function pool(id){
  const pattern=themes[id],offset=Object.keys(themes).indexOf(id);
