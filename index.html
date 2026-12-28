@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- K-PEACE DIGITAL ARCHIVE v6.2.8 · 2026-12-28 -->
+<!-- K-PEACE DIGITAL ARCHIVE v6.2.9 · 2026-12-28 -->
 <!-- [HEAD] START : 메타데이터 · SEO/OG 태그 · 스타일시트 -->
 <head>
 <meta charset="UTF-8">
@@ -3008,6 +3008,79 @@ html.kp-dark #mast .kp-nav-sub{filter:none!important}
 #mast .kp-nav-sub[inert]{pointer-events:none}
 @media(prefers-reduced-motion:reduce){#mast .kp-nav-group .kp-nav-parent,#mast .kp-nav-group .kp-nav-sub a,#mast .kp-nav-chevron,#mast #paths .kp-nav-parent::after{transition:none!important}}
 </style>
+<style id="kp-v629-all-menu">
+
+/* v6.2.9 — lightweight all-menu disclosure, preserving the six desktop roots */
+#mast .kp-mobile-toggle{
+ display:inline-flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
+ gap:7px!important;width:auto!important;min-width:92px;height:40px!important;padding:0 11px!important;
+ border:1px solid #aab9a9!important;border-radius:5px!important;background:#f2f2e8!important;color:#244b40!important;
+ font:700 13px/1.2 'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif!important;
+ white-space:nowrap;box-shadow:none!important;flex-shrink:0!important;cursor:pointer;
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+#mast .kp-mobile-toggle b{font:inherit;letter-spacing:-.025em}
+#mast .kp-mobile-toggle:hover,#mast .kp-mobile-toggle[aria-expanded=true]{background:#294e43!important;color:#fffdf4!important;border-color:#294e43!important}
+#mast .kp-menu-grid-icon{width:15px;height:15px;flex:none;display:block;position:relative;font-style:normal;
+ background:linear-gradient(currentColor,currentColor) 0 0/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/6px 6px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/6px 6px no-repeat;border-radius:1px}
+#mast .kp-mobile-toggle[aria-expanded=true] .kp-menu-grid-icon{background:none}
+#mast .kp-mobile-toggle[aria-expanded=true] .kp-menu-grid-icon:before,#mast .kp-mobile-toggle[aria-expanded=true] .kp-menu-grid-icon:after{content:"";position:absolute;top:7px;left:0;width:15px;height:1.5px;background:currentColor;transform:rotate(45deg)}
+#mast .kp-mobile-toggle[aria-expanded=true] .kp-menu-grid-icon:after{transform:rotate(-45deg)}
+#mast #kpPrimaryNav.kp-nav-open{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;
+ width:min(730px,94vw)!important;right:0!important;left:auto!important;max-height:min(72vh,650px)!important;
+ max-height:min(72dvh,650px)!important;padding:16px!important;
+ background:#fbf9f1!important;border:1px solid #c9d1c2!important;border-top:3px solid #567466!important;
+ border-radius:0 0 9px 9px!important;box-shadow:0 13px 30px #173f3d22!important;
+ align-items:start;align-content:start;box-sizing:border-box;overscroll-behavior:contain;
+ animation:kpAllMenuIn .18s ease-out both;
+}
+@keyframes kpAllMenuIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+#mast #kpPrimaryNav > a,#mast #kpPrimaryNav > .kp-nav-group{
+ min-width:0;border:1px solid #d9ddcf!important;border-radius:5px!important;background:#fffdf7!important;
+ box-sizing:border-box;margin:0!important;overflow:hidden;
+}
+#mast #kpPrimaryNav > a,#mast #kpPrimaryNav > .kp-nav-group > .kp-nav-parent{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;text-align:left!important;
+ min-height:50px!important;padding:10px 12px!important;font-size:14px!important;line-height:1.4!important;
+ white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;text-decoration:none!important;
+}
+#mast #kpPrimaryNav > a{color:#315246!important;font-weight:650!important;box-shadow:inset 3px 0 var(--kp-all-line,#9baea0)!important}
+#mast #kpPrimaryNav > a::after{content:"›";font-size:19px;line-height:1;color:#7c8b7e;position:static!important;display:block!important;transform:none!important;background:none!important;opacity:1!important;width:auto!important;height:auto!important;margin-left:4px;flex:none}
+#mast #kpPrimaryNav > a:hover,#mast #kpPrimaryNav > a[aria-current]{background:#edf1e7!important;color:#26483d!important}
+#mast #kpPrimaryNav > a[href="#memorial"]{--kp-all-line:#ab9477}
+#mast #kpPrimaryNav > a[href="#gallery"]{--kp-all-line:#9c8c74}
+#mast #kpPrimaryNav > a[href="#sns"]{--kp-all-line:#809ca6}
+#mast #kpPrimaryNav > a[href="#support"]{--kp-all-line:#90a681}
+#mast #kpPrimaryNav > a[href="#japan"]{--kp-all-line:#b29a87}
+#mast #kpPrimaryNav .kp-nav-group.kp-open{grid-column:1/-1}
+#mast #kpPrimaryNav .kp-nav-group.kp-open .kp-nav-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+#mast #kpPrimaryNav .kp-nav-group.kp-open .kp-sub-overview{grid-column:1/-1}
+#mast #kpPrimaryNav .kp-nav-sub a{min-height:44px!important}
+@media(min-width:1261px){
+ #mast{gap:clamp(8px,1vw,16px)}
+ #mast #paths .kp-nav-group+.kp-nav-group{margin-left:clamp(5px,.65vw,12px)}
+ #mast .brand div{font-size:clamp(16px,1.25vw,20px)!important}
+}
+@media(max-width:760px){
+ #mast{grid-template-columns:minmax(0,1fr) auto!important}
+ #mast .kp-mobile-toggle{min-width:88px;height:40px!important;padding:0 8px!important;justify-self:end}
+ #mast .brand div{white-space:normal!important;overflow-wrap:anywhere}
+ #mast #kpPrimaryNav.kp-nav-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-height:calc(100vh - 128px)!important;max-height:calc(100dvh - 128px)!important;padding:10px!important;gap:6px!important}
+ #mast #kpPrimaryNav > a,#mast #kpPrimaryNav > .kp-nav-group > .kp-nav-parent{font-size:14px!important;min-height:48px!important;padding:9px 9px!important}
+ #mast #kpPrimaryNav .kp-nav-group.kp-open .kp-nav-sub{grid-template-columns:minmax(0,1fr)}
+}
+html.kp-dark #mast .kp-mobile-toggle{background:#203d33!important;color:#ecede2!important;border-color:#758a77!important}
+html.kp-dark #mast .kp-mobile-toggle:hover,html.kp-dark #mast .kp-mobile-toggle[aria-expanded=true]{background:#375e4d!important}
+html.kp-dark #mast #kpPrimaryNav.kp-nav-open{background:#1e342b!important;border-color:#617465!important}
+html.kp-dark #mast #kpPrimaryNav > a,html.kp-dark #mast #kpPrimaryNav > .kp-nav-group{background:#293e34!important;border-color:#52685a!important}
+html.kp-dark #mast #kpPrimaryNav > a,html.kp-dark #mast #kpPrimaryNav > .kp-nav-group > .kp-nav-parent{color:#e7ecdf!important}
+html.kp-dark #mast #kpPrimaryNav > a:hover,html.kp-dark #mast #kpPrimaryNav > .kp-nav-group > .kp-nav-parent:hover,html.kp-dark #mast #kpPrimaryNav > .kp-nav-group > .kp-nav-parent[aria-expanded=true]{background:#3b5545!important;color:#fffdf5!important}
+html.kp-dark #mast #kpPrimaryNav .kp-nav-sub{background:#263d31!important}
+html.kp-dark #mast #kpPrimaryNav .kp-nav-sub a{color:#e6ece0!important}
+html.kp-dark #mast #kpPrimaryNav .kp-nav-sub a:hover{background:#3b5545!important;color:#fffdf5!important}
+@media(prefers-reduced-motion:reduce){#mast .kp-mobile-toggle{transition:none!important}#mast #kpPrimaryNav.kp-nav-open{animation:none!important}}
+</style>
 </head>
 <!-- [HEAD] END -->
 <body class="paged on-home" data-page="home">
@@ -3021,8 +3094,8 @@ html.kp-dark #mast .kp-nav-sub{filter:none!important}
       <p class="brand-en">UKISHIMA MARU VICTIMS MEMORIAL ASSOCIATION</p>
     </div>
     <div id="paths"><div class="kp-nav-group" data-kp-root="about"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-desktop-about"><span data-i18n="nav_1">협회소개</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-desktop-about" hidden><a href="#about" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#ab-greeting"><span data-i18n="sub_ab_greeting">인사말</span></a><a href="#ab-intro"><span data-i18n="sub_ab_intro">협회 소개</span></a><a href="#kp-early-origins"><span data-i18n="sub_kp_early_origins">창립 연혁</span></a><a href="#ab-org"><span data-i18n="sub_ab_org">조직도·임원</span></a><a href="#ab-purpose"><span data-i18n="sub_ab_purpose">설립 목적</span></a><a href="#ab-orgs"><span data-i18n="sub_ab_orgs">주관·참여단체</span></a><a href="#ab-partners"><span data-i18n="sub_ab_partners">K-Peace 파트너즈</span></a><a href="#ab-people"><span data-i18n="sub_ab_people">인물 열전</span></a><a href="#ab-site"><span data-i18n="sub_ab_site">홈페이지 안내</span></a><a href="#officeMapCard"><span data-i18n="sub_officeMapCard">오시는 길</span></a></div></div><div class="kp-nav-group" data-kp-root="history"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-desktop-history"><span data-i18n="nav_2">우키시마호 역사</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-desktop-history" hidden><a href="#history" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#hs-overview"><span data-i18n="sub_hs_overview">사건 개요·선박 제원</span></a><a href="#hs-compare"><span data-i18n="sub_hs_compare">승선자·희생자 규모</span></a><a href="#hs-chrono"><span data-i18n="sub_hs_chrono">사건의 전말</span></a><a href="#hs-issues"><span data-i18n="sub_hs_issues">핵심 쟁점·진상규명</span></a><a href="#hs-timeline"><span data-i18n="sub_hs_timeline">사건·추모 연표</span></a><a href="#hs-monument"><span data-i18n="sub_hs_monument">마이즈루 순난의 비</span></a></div></div><div class="kp-nav-group" data-kp-root="rite"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-desktop-rite"><span data-i18n="nav_3">추모위령제</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-desktop-rite" hidden><a href="#rite" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#kp-rite-summary"><span data-i18n="sub_kp_rite_summary">합동 추모위령제 개요</span></a><a href="#rite-history"><span data-i18n="sub_rite_history">연도별 위령제 전체</span></a><a href="#ry-2026"><span data-i18n="sub_ry_2026">제16회 · 2026년</span></a><a href="#ry-2025"><span data-i18n="sub_ry_2025">제15회 · 2025년</span></a><a href="#ry-2024"><span data-i18n="sub_ry_2024">제14회 · 2024년</span></a><a href="#ry-2023"><span data-i18n="sub_ry_2023">제13회 · 2023년</span></a><a href="#ry-2022"><span data-i18n="sub_ry_2022">제12회 · 2022년</span></a><a href="#ry-prev"><span data-i18n="sub_ry_prev">이전 회차 · 2012~2021</span></a><a href="#kp-early-rite"><span data-i18n="sub_kp_early_rite">초기 위령제 사료</span></a><a href="#kp-rite-publications"><span data-i18n="sub_kp_rite_publications">발간물·기증도서</span></a></div></div><div class="kp-nav-group" data-kp-root="conference"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-desktop-conference"><span data-i18n="nav_5">국제컨퍼런스</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-desktop-conference" hidden><a href="#conference" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#kp-conf-themes"><span data-i18n="sub_kp_conf_themes">주요 의제·연구 과제</span></a><a href="#conference-year-archive"><span data-i18n="sub_conference_year_archive">연도별 컨퍼런스 전체</span></a><a href="#conf-year-2026"><span data-i18n="sub_conf_year_2026">제5회 · 2026년</span></a><a href="#conf-year-2025"><span data-i18n="sub_conf_year_2025">제4회 · 2025년</span></a><a href="#conf-year-2024"><span data-i18n="sub_conf_year_2024">제3회 · 2024년</span></a><a href="#conf-year-2022"><span data-i18n="sub_conf_year_2022">제2회 · 2022년</span></a><a href="#conf-year-2021"><span data-i18n="sub_conf_year_2021">제1회 · 2021년</span></a><a href="#kp-early-seminars"><span data-i18n="sub_kp_early_seminars">선행 국제세미나 · 2012·2015</span></a></div></div><div class="kp-nav-group" data-kp-root="archive"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-desktop-archive"><span data-i18n="nav_6">기록자료실</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-desktop-archive" hidden><a href="#archive" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#kpFind"><span data-i18n="sub_kpFind">전체 기록 검색</span></a><a href="#kp-busan-archive-title"><span data-i18n="sub_kp_busan_archive_title">부산일보 · 마지막 항해</span></a><a href="#kpVideoTitle"><span data-i18n="sub_kpVideoTitle">추모·역사 영상 아카이브</span></a><a href="#kp-early-archive-title"><span data-i18n="sub_kp_early_archive_title">협회 초기 기록 아카이브</span></a><a href="#kp-archive-NEWS"><span data-i18n="sub_kp_archive_NEWS">언론·신문보도</span></a><a href="#kp-archive-STATEMENT"><span data-i18n="sub_kp_archive_STATEMENT">성명·정책자료</span></a><a href="#kp-archive-YOUTUBE"><span data-i18n="sub_kp_archive_YOUTUBE">유튜브·방송영상</span></a><a href="#kp-archive-BLOG"><span data-i18n="sub_kp_archive_BLOG">블로그·칼럼</span></a><a href="#kp-archive-PUBLICATIONS"><span data-i18n="sub_kp_archive_PUBLICATIONS">발간물·기증도서</span></a><a href="#kp-archive-RECORD"><span data-i18n="sub_kp_archive_RECORD">단체 활동기록</span></a></div></div><div class="kp-nav-group" data-kp-root="notice"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-desktop-notice"><span data-i18n="nav_8">공지사항</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-desktop-notice" hidden><a href="#notice" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#kp-notice-all"><span data-i18n="sub_kp_notice_all">전체 공지 보기</span></a><a href="#kp-notice-association"><span data-i18n="sub_kp_notice_association">협회 소식</span></a><a href="#kp-notice-site"><span data-i18n="sub_kp_notice_site">홈페이지 업데이트</span></a></div></div></div><div class="nav-right">
-    <button class="kp-mobile-toggle" type="button" aria-expanded="false" aria-controls="kpPrimaryNav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
-      <nav id="kpPrimaryNav">
+    <button class="kp-mobile-toggle" type="button" aria-expanded="false" aria-controls="kpPrimaryNav" aria-label="전체 메뉴 열기"><i class="kp-menu-grid-icon" aria-hidden="true"></i><b data-i18n="kp_all_menu">전체 메뉴</b></button>
+      <nav id="kpPrimaryNav" aria-label="전체 메뉴">
         <a href="#home" data-i18n="nav_0">홈</a>
         <div class="kp-nav-group" data-kp-root="about"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-menu-about"><span data-i18n="nav_1">협회소개</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-menu-about" hidden><a href="#about" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#ab-greeting"><span data-i18n="sub_ab_greeting">인사말</span></a><a href="#ab-intro"><span data-i18n="sub_ab_intro">협회 소개</span></a><a href="#kp-early-origins"><span data-i18n="sub_kp_early_origins">창립 연혁</span></a><a href="#ab-org"><span data-i18n="sub_ab_org">조직도·임원</span></a><a href="#ab-purpose"><span data-i18n="sub_ab_purpose">설립 목적</span></a><a href="#ab-orgs"><span data-i18n="sub_ab_orgs">주관·참여단체</span></a><a href="#ab-partners"><span data-i18n="sub_ab_partners">K-Peace 파트너즈</span></a><a href="#ab-people"><span data-i18n="sub_ab_people">인물 열전</span></a><a href="#ab-site"><span data-i18n="sub_ab_site">홈페이지 안내</span></a><a href="#officeMapCard"><span data-i18n="sub_officeMapCard">오시는 길</span></a></div></div>
         <div class="kp-nav-group" data-kp-root="history"><button type="button" class="kp-nav-parent" aria-expanded="false" aria-controls="kp-sub-menu-history"><span data-i18n="nav_2">우키시마호 역사</span><i class="kp-nav-chevron" aria-hidden="true"></i></button><div class="kp-nav-sub" id="kp-sub-menu-history" hidden><a href="#history" class="kp-sub-overview"><span data-i18n="sub_overview">전체 페이지 보기</span></a><a href="#hs-overview"><span data-i18n="sub_hs_overview">사건 개요·선박 제원</span></a><a href="#hs-compare"><span data-i18n="sub_hs_compare">승선자·희생자 규모</span></a><a href="#hs-chrono"><span data-i18n="sub_hs_chrono">사건의 전말</span></a><a href="#hs-issues"><span data-i18n="sub_hs_issues">핵심 쟁점·진상규명</span></a><a href="#hs-timeline"><span data-i18n="sub_hs_timeline">사건·추모 연표</span></a><a href="#hs-monument"><span data-i18n="sub_hs_monument">마이즈루 순난의 비</span></a></div></div>
@@ -5015,6 +5088,7 @@ Object.assign(I18N.ko,{"archive_lang_ja": "일본어"});
 Object.assign(I18N.ko,{"archive_lang_ko": "한국어"});
 Object.assign(I18N.ko,{"archive_lang_all": "전체 언어"});
 Object.assign(I18N.ko, {
+  kp_all_menu: "전체 메뉴",
   nav_0: "홈", nav_1: "협회소개", nav_2: "우키시마호 역사", nav_3: "추모위령제", nav_4: "추모사업",
   nav_5: "국제컨퍼런스", nav_6: "언론보도 자료실", nav_7: "사진첩", nav_8: "공지사항", nav_9: "SNS 채널", nav_10: "후원·참여안내", nav_11: "일본 추모협회",
   menu_title: "홈페이지 안내",
@@ -5031,6 +5105,7 @@ Object.assign(I18N.ja,{"archive_lang_ja": "日本語"});
 Object.assign(I18N.ja,{"archive_lang_ko": "韓国語"});
 Object.assign(I18N.ja,{"archive_lang_all": "すべての言語"});
 Object.assign(I18N.ja, {
+  kp_all_menu: "全メニュー",
   nav_0: "ホーム", nav_1: "協会紹介", nav_2: "浮島丸の歴史", nav_3: "追悼慰霊祭", nav_4: "追悼事業",
   nav_5: "国際カンファレンス", nav_6: "報道・資料室", nav_7: "フォト", nav_8: "お知らせ", nav_9: "SNS", nav_10: "後援・参加案内", nav_11: "日本追悼協会",
   menu_title: "ホームページ案内",
@@ -5047,6 +5122,7 @@ Object.assign(I18N.en,{"archive_lang_ja": "Japanese"});
 Object.assign(I18N.en,{"archive_lang_ko": "Korean"});
 Object.assign(I18N.en,{"archive_lang_all": "All languages"});
 Object.assign(I18N.en, {
+  kp_all_menu: "All menus",
   nav_0: "Home", nav_1: "About", nav_2: "History", nav_3: "Memorial Rite", nav_4: "Projects",
   nav_5: "Conference", nav_6: "Archive", nav_7: "Photos", nav_8: "Notice", nav_9: "SNS", nav_10: "Support", nav_11: "Japan Partner",
   menu_title: "Site Guide",
@@ -6636,11 +6712,17 @@ document.addEventListener('DOMContentLoaded', () => {
     var nav=document.getElementById('kpPrimaryNav');
     var toggle=document.querySelector('.kp-mobile-toggle');
     if(!nav||!toggle)return;
-    function close(){nav.classList.remove('kp-nav-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');}
-    toggle.addEventListener('click',function(){var open=!nav.classList.contains('kp-nav-open');nav.classList.toggle('kp-nav-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');});
-    nav.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',close);});
+    function updateLabel(){
+      var labels={ko:['전체 메뉴','전체 메뉴 열기','전체 메뉴 닫기'],ja:['全メニュー','全メニューを開く','全メニューを閉じる'],en:['All menus','Open all menus','Close all menus']};
+      var label=labels[document.documentElement.lang]||labels.ko;
+      nav.setAttribute('aria-label',label[0]);toggle.setAttribute('aria-label',label[nav.classList.contains('kp-nav-open')?2:1]);
+    }
+    function close(){nav.classList.remove('kp-nav-open');toggle.setAttribute('aria-expanded','false');updateLabel();}
+    toggle.addEventListener('click',function(){var open=!nav.classList.contains('kp-nav-open');nav.classList.toggle('kp-nav-open',open);toggle.setAttribute('aria-expanded',String(open));updateLabel();if(open)nav.scrollTop=0;});
+    document.addEventListener('kp:lang',updateLabel);updateLabel();
+    nav.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){close();toggle.focus({preventScroll:true});});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('kp-nav-open')){close();toggle.focus()}});
-    window.addEventListener('resize',function(){if(window.innerWidth>980)close();},{passive:true});
+    window.addEventListener('resize',function(){close();},{passive:true});
     document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))close()});
     var targets=Array.from(document.querySelectorAll('section[id],#home'));
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;var id=entry.target.id;nav.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});});},{rootMargin:'-25% 0px -65% 0px',threshold:0});targets.forEach(function(el){io.observe(el);});}
