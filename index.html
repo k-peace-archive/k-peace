@@ -2288,9 +2288,9 @@ html body #home .kp-hero-inner{padding-bottom:114px!important}
 html:not([lang=ko]) body header .nav-wrap .kp-badge .a,html:not([lang=ko]) body header .nav-wrap .kp-badge .sep{display:none!important}
 }
 </style><style id="kp-hero-statue-lock-and-no-reception">
-/* [자동 패치] 1. 메인 화면(#home) 동상 사진 고정 (자동 슬라이드 정지) */
+/* [자동 패치] 메인 화면(#home) 대표 융합 사진 고정 (동상 + 추모비) */
 #home .kp-hero-photo {
-  background-image: url('assets/gallery/2013-memorial-01.jpg') !important;
+  background-image: url('assets/gallery/main-banner.jpg') !important;
   background-size: cover !important;
   background-position: center 35% !important;
   opacity: 1 !important;
@@ -2304,7 +2304,7 @@ html:not([lang=ko]) body header .nav-wrap .kp-badge .a,html:not([lang=ko]) body 
   pointer-events: none !important;
 }
 
-/* [자동 패치] 2. 카테고리 자동 사진 넘김에서 리셉션/식사 사진 노출 차단 */
+/* [자동 패치] 카테고리 자동 사진 넘김에서 리셉션/식사 사진 노출 차단 */
 .lm-frame img[alt*="리셉션"],
 .lm-frame img[alt*="식사"],
 .lm-frame img[alt*="만찬"],
@@ -6960,23 +6960,23 @@ new MutationObserver(mount).observe(body,{attributes:true,attributeFilter:['data
 </script><script id="kp-hero-statue-runtime-guard">
 (function () {
   var BAN_RE = /(리셉션|만찬|식사|오찬|건배|reception|dinner|banquet|meal|party)/i;
-  var STATUE_SRC = 'assets/gallery/2013-memorial-01.jpg';
+  var HERO_SRC = 'assets/gallery/main-banner.jpg';
 
   function applyFixes() {
-    // 1) 메인 화면 동상 배경 고정 및 슬라이드 요소 제거
+    // 1) 메인 화면 대표 융합 사진 고정 및 페리호/슬라이드 요소 제거
     var heroPhoto = document.querySelector('#home .kp-hero-photo');
     if (heroPhoto) {
-      heroPhoto.style.backgroundImage = "url('" + STATUE_SRC + "')";
+      heroPhoto.style.backgroundImage = "url('" + HERO_SRC + "')";
       heroPhoto.style.backgroundSize = "cover";
       heroPhoto.style.backgroundPosition = "center 35%";
     }
     var homeFrames = document.querySelectorAll('#home .lm-frame, #home .lm-bar, #home .hero-bg');
     homeFrames.forEach(function (el) { el.remove(); });
 
-    // 2) 카테고리 배너 슬라이드(.lm-frame img)에서 리셉션/식사 사진 제거 및 대체
+    // 2) 카테고리 배너 슬라이드에서 리셉션/식사 사진 제거 및 대체
     var validFallback = Array.prototype.slice.call(document.querySelectorAll('.gallery-grid img, .lm-frame img'))
       .map(function (img) { return img.getAttribute('src') || ''; })
-      .find(function (src) { return src && !BAN_RE.test(src); }) || STATUE_SRC;
+      .find(function (src) { return src && !BAN_RE.test(src); }) || HERO_SRC;
 
     document.querySelectorAll('.lm-frame img, .page-banner .pb-bg .slide').forEach(function (el) {
       var src = (el.getAttribute('src') || el.getAttribute('style') || '');
@@ -6997,7 +6997,6 @@ new MutationObserver(mount).observe(body,{attributes:true,attributeFilter:['data
   } else {
     applyFixes();
   }
-  // 동적 슬라이드 스크립트가 뒤늦게 DOM을 생성하는 경우까지 보정
   setTimeout(applyFixes, 800);
   setTimeout(applyFixes, 2000);
 })();
